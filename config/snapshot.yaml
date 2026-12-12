@@ -2,7 +2,7 @@
 # Chỉ dùng khi dựng với cờ --snapshot. Khi pipeline chạy dữ liệu thật thì bỏ cờ này.
 asof: "2026-12-11"
 indices:
-  - {key: VNINDEX, name: "VN-Index", last: 1660.10, pts_1d: -11.93}
+  - {key: VNINDEX, name: "VN-Index", last: 1660.10, pts_1d: -11.93, prev_year_close: 1784.49}
   - {key: VN30, name: "VN30", last: 1755.96, pts_1d: -16.93}
   - {key: HNX, name: "HNX-Index", last: 226.83, pts_1d: -0.81}
   - {key: UPCOM, name: "UPCoM-Index", last: 119.24, pts_1d: 0.06}
@@ -10,7 +10,7 @@ gold: {name: "Vàng miếng SJC", buy: 131300000, sell: 135300000, chg_1d: -1200
 usd: {buy: 25840, sell: 26250}
 deposit: {rate_12m: 6.8}
 sources:
-  - "Chỉ số: đóng cửa phiên 11/12/2026 (Thời báo Tài chính Việt Nam, Báo Công Luận)"
+  - "Chỉ số: đóng cửa phiên 11/12/2026 (Thời báo Tài chính Việt Nam, Báo Công Luận); VN-Index cuối 2025: 1.784,49 điểm"
   - "Vàng SJC: niêm yết của SJC chiều 11/12/2026 (Người Đưa Tin)"
   - "USD: niêm yết Vietcombank kết tuần 7–11/12/2026 (Thời báo Tài chính Việt Nam)"
   - "Tiền gửi: lãi suất trực tuyến 12 tháng nhóm Big4 (Báo Lâm Đồng, 7/10/2026)"

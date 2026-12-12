@@ -22,8 +22,11 @@ def board(snap: dict) -> dict:
     for r in snap.get("indices") or []:
         last, pts = float(r["last"]), float(r.get("pts_1d") or 0.0)
         prev = last - pts
-        idx.append({"key": r.get("key", r["name"]), "name": r["name"], "last": last, "pts_1d": pts,
-                    "chg_1d": (pts / prev) if prev else 0.0})
+        rec = {"key": r.get("key", r["name"]), "name": r["name"], "last": last, "pts_1d": pts,
+               "chg_1d": (pts / prev) if prev else 0.0}
+        if r.get("prev_year_close"):
+            rec["ytd"] = last / float(r["prev_year_close"]) - 1.0
+        idx.append(rec)
     spot = {}
     if snap.get("gold"):
         spot["gold"] = dict(snap["gold"])
