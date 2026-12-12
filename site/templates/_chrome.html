@@ -1,0 +1,55 @@
+{% macro head(title, description, canonical, root, site, build_id, has_vendor, money) %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="claude:search" content="Trang dữ liệu và công cụ đầu tư cá nhân tại Việt Nam. Người xem so sánh cổ phiếu, quỹ mở, tiết kiệm, vàng và đô la trên cùng mốc thời gian, lọc cổ phiếu và quỹ theo chỉ số, chạy các phép tính lãi kép, mua định kỳ, phí thuế và ghi danh mục riêng. Giao diện nền sáng, dải bảng điện tối phía trên, nhiều bảng số và biểu đồ đường.">
+<meta name="description" content="{{ description }}">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#10131c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310131c'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' fill='none' stroke='%232ee58a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+{% if has_vendor %}<link rel="stylesheet" href="{{ root }}assets/vendor/fonts.css">{% endif %}
+
+<link rel="stylesheet" href="{{ root }}assets/app.css">
+{% if money.analytics %}<script defer src="{{ money.analytics.script_src }}"{% for k, v in money.analytics.attrs.items() %} {{ k }}="{{ v }}"{% endfor %}></script>{% endif %}
+
+{% endmacro %}
+
+{% macro header(root, site, nav, app) %}
+<a class="skip" href="#app">Bỏ qua điều hướng</a>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="{{ '' if app else root ~ 'index.html' }}#tong-quan"><b>{{ site.name }}</b><span>{{ site.tagline }}</span></a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      {% for key, label in nav %}
+      <a href="{{ '' if app else root ~ 'index.html' }}#{{ key }}" data-nav="{{ key }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+{% endmacro %}
+
+{% macro footer(root, site, asof, app) %}
+<footer class="ftr">
+  <div class="wrap">
+    <nav aria-label="Thông tin về trang">
+      {% set pre = '' if app else root ~ 'index.html' %}
+      <a href="{{ pre }}#phuong-phap">Phương pháp và nguồn dữ liệu</a>
+      <a href="{{ pre }}#du-lieu">Trạng thái dữ liệu</a>
+      <a href="{{ pre }}#mien-tru">Miễn trừ trách nhiệm</a>
+      <a href="{{ pre }}#quyen-rieng-tu">Quyền riêng tư</a>
+      <a href="{{ pre }}#gioi-thieu">Giới thiệu</a>
+      {% if site.repo %}<a href="{{ site.repo }}" rel="noopener">Mã nguồn</a>{% endif %}
+
+      {% if site.channel_url %}<a href="{{ site.channel_url }}" rel="noopener">Kênh {{ site.channel_name }}</a>{% endif %}
+    </nav>
+    <p>{{ site.name }} cung cấp dữ liệu, công cụ và kiến thức để tham khảo; không phải khuyến nghị mua bán hay tư vấn đầu tư. Số liệu là giá cuối ngày, có thể chậm hoặc sai sót; kết quả quá khứ không báo trước tương lai. Bạn tự chịu trách nhiệm với quyết định của mình.</p>
+    <p>Số liệu cập nhật đến <span id="asof">{{ asof[8:10] }}/{{ asof[5:7] }}/{{ asof[0:4] }}</span>. © {{ asof[0:4] }} {{ site.author }}.</p>
+  </div>
+</footer>
+{% endmacro %}

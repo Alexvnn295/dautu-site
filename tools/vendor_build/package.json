@@ -1,0 +1,12 @@
+{
+  "name": "dautu-site-vendor",
+  "private": true,
+  "description": "Thư viện bên thứ ba được ghim phiên bản và tự host (không gọi CDN lúc chạy).",
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "5.2.5",
+    "echarts": "6.1.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3"
+  }
+}

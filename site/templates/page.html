@@ -1,0 +1,44 @@
+{% import "_chrome.html" as chrome %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+{% set desc = item.summary if item.summary is defined and item.summary else (item.text[:155] if item.text is defined else site.description) %}
+{% set path = ('kien-thuc/' if kind == 'article' else '') ~ item.slug ~ '.html' %}
+{{ chrome.head(item.title ~ ' | ' ~ site.name, desc, site.url ~ path, root, site, build_id, has_vendor, money) }}
+{% if kind == 'article' %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Article", "headline": item.title, "description": desc,
+  "inLanguage": "vi", "dateModified": item.updated, "author": {"@type": "Person", "name": site.author},
+  "mainEntityOfPage": site.url ~ path} | tojson }}</script>
+{% endif %}
+</head>
+<body>
+{{ chrome.header(root, site, nav, false) }}
+<main class="wrap" id="app">
+  <article class="view">
+    {% if kind == 'article' %}<p class="small"><a href="{{ root }}index.html#kien-thuc">‹ Kiến thức đầu tư</a></p>{% endif %}
+
+    <header>
+      <h1>{{ item.title }}</h1>
+      {% if item.summary is defined and item.summary %}<p class="lede">{{ item.summary }}</p>{% endif %}
+
+    </header>
+    <div class="prose">
+{{ item.html | safe }}
+    </div>
+    {% if item.updated is defined %}<p class="note" style="margin-top:18px">Cập nhật {{ item.updated[8:10] }}/{{ item.updated[5:7] }}/{{ item.updated[0:4] }}.</p>{% endif %}
+
+    {% if kind == 'article' %}
+    <section class="sec">
+      <h2>Thử trên số liệu</h2>
+      <div class="alist">
+        <a href="{{ root }}index.html#kenh-dau-tu"><b>So sánh kênh đầu tư</b><span>Lợi nhuận từng năm và mức sụt giảm của từng kênh.</span></a>
+        <a href="{{ root }}index.html#cong-cu"><b>Công cụ tính</b><span>Lãi kép, mua định kỳ, phí và thuế giao dịch.</span></a>
+      </div>
+    </section>
+    {% endif %}
+
+  </article>
+</main>
+{{ chrome.footer(root, site, asof, false) }}
+</body>
+</html>

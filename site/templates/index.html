@@ -1,0 +1,45 @@
+{% import "_chrome.html" as chrome %}
+<!DOCTYPE html>
+<html lang="vi" data-build="{{ build_id }}">
+<head>
+{{ chrome.head(site.name ~ ' | ' ~ site.tagline, site.description, '' if standalone else site.url, root, site, build_id, has_vendor, money) }}
+</head>
+<body>
+{{ chrome.header(root, site, nav, true) }}
+<section class="board" id="board" aria-label="Chỉ số và giá tham chiếu"><div class="wrap" tabindex="0" role="group" aria-label="Dải số liệu, cuộn ngang được"><div class="cell"><span class="k">Thị trường</span><span class="v">Đang tải…</span></div></div></section>
+<aside class="demo-flag" id="demo-flag" aria-label="Ghi chú về dữ liệu" {{ '' if mode == 'demo' else 'hidden' }}><div class="wrap"><b>Dữ liệu mẫu.</b> Mọi mã, quỹ và con số trên trang này đang là mô phỏng để chạy thử giao diện, không phải số liệu thị trường.</div></aside>
+<main class="wrap" id="app" tabindex="-1">
+  <section class="view">
+    <header>
+      <h1>{{ site.name }}</h1>
+      <p class="lede">{{ site.description }}</p>
+    </header>
+    {% if standalone %}
+    <noscript><p class="empty">Trang cần bật JavaScript để hiện bảng số liệu và biểu đồ.</p></noscript>
+    {% else %}
+    <noscript><p class="empty">Trang cần bật JavaScript để hiện bảng số liệu và biểu đồ. Các bài kiến thức bên dưới đọc được không cần JavaScript.</p></noscript>
+    <section class="sec">
+      <h2>Kiến thức đầu tư</h2>
+      <div class="alist">
+        {% for a in articles %}
+        <a href="kien-thuc/{{ a.slug }}.html"><b>{{ a.title }}</b><span>{{ a.summary }}</span></a>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="sec">
+      <h2>Về trang này</h2>
+      <div class="alist">
+        {% for p in pages %}
+        <a href="{{ p.slug }}.html"><b>{{ p.title }}</b><span>{{ p.text[:110] }}…</span></a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </section>
+</main>
+{{ chrome.footer(root, site, asof, true) }}
+{% if has_vendor %}<script src="assets/vendor/echarts.min.js" defer></script>{% elif cdn_echarts %}<script src="{{ cdn_echarts.src }}"{% if cdn_echarts.integrity %} integrity="{{ cdn_echarts.integrity }}" crossorigin="anonymous"{% endif %} defer></script>{% endif %}
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
