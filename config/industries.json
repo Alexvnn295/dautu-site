@@ -1,0 +1,546 @@
+{
+ "_nguon": "Phân ngành 24 nhóm của dự án dlck-vn (MIT, © 2026 dulieuchungkhoan.vn contributors), tệp backend/etl/data/industry-mapping.json, đo ngày 2026-08-27. Giữ nguyên mã và tên; bỏ cột ghi chú.",
+ "industries": [
+  {
+   "code": "NGANHANG",
+   "name_vi": "Ngân hàng và Tín dụng"
+  },
+  {
+   "code": "CHUNGKHOAN",
+   "name_vi": "Công ty Chứng khoán"
+  },
+  {
+   "code": "BAOHIEM",
+   "name_vi": "Kinh doanh Bảo hiểm"
+  },
+  {
+   "code": "DANDUNG",
+   "name_vi": "Bất động sản Dân dụng"
+  },
+  {
+   "code": "KHUCONGNGHIEP",
+   "name_vi": "Bất động sản Khu công nghiệp"
+  },
+  {
+   "code": "XAYDUNG",
+   "name_vi": "Thi công Xây dựng"
+  },
+  {
+   "code": "VATLIEU",
+   "name_vi": "Vật liệu Xây dựng"
+  },
+  {
+   "code": "KIMLOAI",
+   "name_vi": "Kim loại Công nghiệp"
+  },
+  {
+   "code": "KHOANGSAN",
+   "name_vi": "Than và Khoáng sản"
+  },
+  {
+   "code": "HOACHAT",
+   "name_vi": "Hóa chất và Phân bón"
+  },
+  {
+   "code": "NHUA",
+   "name_vi": "Nhựa, Bao bì và Giấy"
+  },
+  {
+   "code": "THIETBI",
+   "name_vi": "Thiết bị Điện và Máy móc"
+  },
+  {
+   "code": "NONGNGHIEP",
+   "name_vi": "Nông nghiệp và Chăn nuôi"
+  },
+  {
+   "code": "THUYSAN",
+   "name_vi": "Chế biến Thủy sản"
+  },
+  {
+   "code": "DETMAY",
+   "name_vi": "Dệt may, Gỗ và Gia dụng"
+  },
+  {
+   "code": "CAOSU",
+   "name_vi": "Cao su và Săm lốp"
+  },
+  {
+   "code": "BANLE",
+   "name_vi": "Bán buôn và Bán lẻ"
+  },
+  {
+   "code": "THUCPHAM",
+   "name_vi": "Thực phẩm và Đồ uống"
+  },
+  {
+   "code": "DULICH",
+   "name_vi": "Hàng không, Du lịch và Truyền thông"
+  },
+  {
+   "code": "YTE",
+   "name_vi": "Y tế, Giáo dục và Xuất bản"
+  },
+  {
+   "code": "TIENICH",
+   "name_vi": "Điện, Nước và Môi trường"
+  },
+  {
+   "code": "DAUKHI",
+   "name_vi": "Dầu mỏ và Khí đốt"
+  },
+  {
+   "code": "VANTAI",
+   "name_vi": "Vận tải, Cảng biển và Kho bãi"
+  },
+  {
+   "code": "CONGNGHE",
+   "name_vi": "Công nghệ Thông tin và Viễn thông"
+  }
+ ],
+ "icb": [
+  {
+   "icb_code": "0530",
+   "icb_level": 3,
+   "industry_code": "DAUKHI"
+  },
+  {
+   "icb_code": "0570",
+   "icb_level": 3,
+   "industry_code": "DAUKHI"
+  },
+  {
+   "icb_code": "0580",
+   "icb_level": 3,
+   "industry_code": "TIENICH"
+  },
+  {
+   "icb_code": "1350",
+   "icb_level": 3,
+   "industry_code": "HOACHAT"
+  },
+  {
+   "icb_code": "1353",
+   "icb_level": 4,
+   "industry_code": "NHUA"
+  },
+  {
+   "icb_code": "1730",
+   "icb_level": 3,
+   "industry_code": "DETMAY"
+  },
+  {
+   "icb_code": "1737",
+   "icb_level": 4,
+   "industry_code": "NHUA"
+  },
+  {
+   "icb_code": "1750",
+   "icb_level": 3,
+   "industry_code": "KIMLOAI"
+  },
+  {
+   "icb_code": "1770",
+   "icb_level": 3,
+   "industry_code": "KHOANGSAN"
+  },
+  {
+   "icb_code": "2350",
+   "icb_level": 3,
+   "industry_code": "XAYDUNG"
+  },
+  {
+   "icb_code": "2353",
+   "icb_level": 4,
+   "industry_code": "VATLIEU"
+  },
+  {
+   "icb_code": "2710",
+   "icb_level": 3,
+   "industry_code": "THIETBI"
+  },
+  {
+   "icb_code": "2720",
+   "icb_level": 3,
+   "industry_code": "NHUA"
+  },
+  {
+   "icb_code": "2727",
+   "icb_level": 4,
+   "industry_code": "THIETBI"
+  },
+  {
+   "icb_code": "2730",
+   "icb_level": 3,
+   "industry_code": "THIETBI"
+  },
+  {
+   "icb_code": "2750",
+   "icb_level": 3,
+   "industry_code": "THIETBI"
+  },
+  {
+   "icb_code": "2770",
+   "icb_level": 3,
+   "industry_code": "VANTAI"
+  },
+  {
+   "icb_code": "2790",
+   "icb_level": 3,
+   "industry_code": "TIENICH"
+  },
+  {
+   "icb_code": "2791",
+   "icb_level": 4,
+   "industry_code": "XAYDUNG"
+  },
+  {
+   "icb_code": "2793",
+   "icb_level": 4,
+   "industry_code": "YTE"
+  },
+  {
+   "icb_code": "2797",
+   "icb_level": 4,
+   "industry_code": "THIETBI"
+  },
+  {
+   "icb_code": "3350",
+   "icb_level": 3,
+   "industry_code": "BANLE"
+  },
+  {
+   "icb_code": "3355",
+   "icb_level": 4,
+   "industry_code": "THIETBI"
+  },
+  {
+   "icb_code": "3357",
+   "icb_level": 4,
+   "industry_code": "CAOSU"
+  },
+  {
+   "icb_code": "3530",
+   "icb_level": 3,
+   "industry_code": "THUCPHAM"
+  },
+  {
+   "icb_code": "3570",
+   "icb_level": 3,
+   "industry_code": "THUCPHAM"
+  },
+  {
+   "icb_code": "3573",
+   "icb_level": 4,
+   "industry_code": "THUYSAN"
+  },
+  {
+   "icb_code": "3720",
+   "icb_level": 3,
+   "industry_code": "DETMAY"
+  },
+  {
+   "icb_code": "3740",
+   "icb_level": 3,
+   "industry_code": "DETMAY"
+  },
+  {
+   "icb_code": "3743",
+   "icb_level": 4,
+   "industry_code": "THIETBI"
+  },
+  {
+   "icb_code": "3760",
+   "icb_level": 3,
+   "industry_code": "DETMAY"
+  },
+  {
+   "icb_code": "3780",
+   "icb_level": 3,
+   "industry_code": "THUCPHAM"
+  },
+  {
+   "icb_code": "4530",
+   "icb_level": 3,
+   "industry_code": "YTE"
+  },
+  {
+   "icb_code": "4570",
+   "icb_level": 3,
+   "industry_code": "YTE"
+  },
+  {
+   "icb_code": "5330",
+   "icb_level": 3,
+   "industry_code": "BANLE"
+  },
+  {
+   "icb_code": "5370",
+   "icb_level": 3,
+   "industry_code": "BANLE"
+  },
+  {
+   "icb_code": "5550",
+   "icb_level": 3,
+   "industry_code": "YTE"
+  },
+  {
+   "icb_code": "5553",
+   "icb_level": 4,
+   "industry_code": "DULICH"
+  },
+  {
+   "icb_code": "5555",
+   "icb_level": 4,
+   "industry_code": "DULICH"
+  },
+  {
+   "icb_code": "5750",
+   "icb_level": 3,
+   "industry_code": "DULICH"
+  },
+  {
+   "icb_code": "6530",
+   "icb_level": 3,
+   "industry_code": "CONGNGHE"
+  },
+  {
+   "icb_code": "6570",
+   "icb_level": 3,
+   "industry_code": "CONGNGHE"
+  },
+  {
+   "icb_code": "7530",
+   "icb_level": 3,
+   "industry_code": "TIENICH"
+  },
+  {
+   "icb_code": "7570",
+   "icb_level": 3,
+   "industry_code": "TIENICH"
+  },
+  {
+   "icb_code": "7573",
+   "icb_level": 4,
+   "industry_code": "DAUKHI"
+  },
+  {
+   "icb_code": "8350",
+   "icb_level": 3,
+   "industry_code": "NGANHANG"
+  },
+  {
+   "icb_code": "8530",
+   "icb_level": 3,
+   "industry_code": "BAOHIEM"
+  },
+  {
+   "icb_code": "8570",
+   "icb_level": 3,
+   "industry_code": "BAOHIEM"
+  },
+  {
+   "icb_code": "8630",
+   "icb_level": 3,
+   "industry_code": "DANDUNG"
+  },
+  {
+   "icb_code": "8670",
+   "icb_level": 3,
+   "industry_code": "DANDUNG"
+  },
+  {
+   "icb_code": "8770",
+   "icb_level": 3,
+   "industry_code": "CHUNGKHOAN"
+  },
+  {
+   "icb_code": "8773",
+   "icb_level": 4,
+   "industry_code": "NGANHANG"
+  },
+  {
+   "icb_code": "8775",
+   "icb_level": 4,
+   "industry_code": "NGANHANG"
+  },
+  {
+   "icb_code": "8980",
+   "icb_level": 3,
+   "industry_code": null
+  },
+  {
+   "icb_code": "9530",
+   "icb_level": 3,
+   "industry_code": "CONGNGHE"
+  },
+  {
+   "icb_code": "9570",
+   "icb_level": 3,
+   "industry_code": "CONGNGHE"
+  }
+ ],
+ "tickers": {
+  "AAN": "NONGNGHIEP",
+  "ACC": "XAYDUNG",
+  "ACV": "DULICH",
+  "AFX": "NONGNGHIEP",
+  "AGM": "NONGNGHIEP",
+  "AMS": "XAYDUNG",
+  "APC": "NONGNGHIEP",
+  "AST": "DULICH",
+  "BAF": "NONGNGHIEP",
+  "BAX": "KHUCONGNGHIEP",
+  "BCM": "KHUCONGNGHIEP",
+  "BDT": "XAYDUNG",
+  "BIG": "XAYDUNG",
+  "BMP": "NHUA",
+  "BRC": "CAOSU",
+  "BRR": "CAOSU",
+  "CCL": "KHUCONGNGHIEP",
+  "CET": "NONGNGHIEP",
+  "CIA": "DULICH",
+  "CIG": "DANDUNG",
+  "CMM": "THUYSAN",
+  "CNA": "NONGNGHIEP",
+  "CRE": "KHUCONGNGHIEP",
+  "CSC": "DANDUNG",
+  "CTR": "CONGNGHE",
+  "CVN": "XAYDUNG",
+  "D2D": "KHUCONGNGHIEP",
+  "DBC": "NONGNGHIEP",
+  "DCV": "DANDUNG",
+  "DDB": "DETMAY",
+  "DDG": "TIENICH",
+  "DGT": "XAYDUNG",
+  "DID": "XAYDUNG",
+  "DLG": "DANDUNG",
+  "DMN": "NONGNGHIEP",
+  "DPR": "KHUCONGNGHIEP",
+  "DQC": "THIETBI",
+  "DRG": "CAOSU",
+  "DRH": "KHUCONGNGHIEP",
+  "DRI": "CAOSU",
+  "DTD": "KHUCONGNGHIEP",
+  "DTI": "DANDUNG",
+  "EIN": "DANDUNG",
+  "F88": "BANLE",
+  "FID": "DANDUNG",
+  "FIT": "DANDUNG",
+  "FOC": "CONGNGHE",
+  "GEL": "DANDUNG",
+  "GPC": "NONGNGHIEP",
+  "GSP": "DAUKHI",
+  "GVR": "KHUCONGNGHIEP",
+  "HAG": "NONGNGHIEP",
+  "HAR": "KHUCONGNGHIEP",
+  "HHG": "VANTAI",
+  "HHS": "DANDUNG",
+  "HKB": "NONGNGHIEP",
+  "HMR": "KHOANGSAN",
+  "HNG": "NONGNGHIEP",
+  "HPA": "NONGNGHIEP",
+  "HPI": "KHUCONGNGHIEP",
+  "HRC": "CAOSU",
+  "HSL": "NONGNGHIEP",
+  "HVA": "CONGNGHE",
+  "IDC": "KHUCONGNGHIEP",
+  "IDV": "KHUCONGNGHIEP",
+  "ILA": "NONGNGHIEP",
+  "IPA": "DANDUNG",
+  "IRC": "CAOSU",
+  "ITA": "KHUCONGNGHIEP",
+  "KBC": "KHUCONGNGHIEP",
+  "KGM": "NONGNGHIEP",
+  "KOS": "KHUCONGNGHIEP",
+  "KPF": "DANDUNG",
+  "KSB": "KHOANGSAN",
+  "L14": "DANDUNG",
+  "LAI": "DANDUNG",
+  "LHG": "KHUCONGNGHIEP",
+  "LIX": "HOACHAT",
+  "MAC": "VANTAI",
+  "MBG": "THIETBI",
+  "MH3": "KHUCONGNGHIEP",
+  "MLS": "NONGNGHIEP",
+  "NCG": "NONGNGHIEP",
+  "NDF": "NONGNGHIEP",
+  "NET": "HOACHAT",
+  "NHA": "DANDUNG",
+  "NHV": "NONGNGHIEP",
+  "NSC": "NONGNGHIEP",
+  "NSS": "NONGNGHIEP",
+  "NTC": "KHUCONGNGHIEP",
+  "NTL": "KHUCONGNGHIEP",
+  "NTP": "NHUA",
+  "OCH": "DULICH",
+  "OGC": "DANDUNG",
+  "PC1": "TIENICH",
+  "PFL": "DANDUNG",
+  "PGN": "HOACHAT",
+  "PGT": "DANDUNG",
+  "PHR": "KHUCONGNGHIEP",
+  "PLC": "DAUKHI",
+  "PNJ": "BANLE",
+  "PSL": "NONGNGHIEP",
+  "PSP": "DAUKHI",
+  "PTB": "VATLIEU",
+  "PVM": "DAUKHI",
+  "PVO": "DAUKHI",
+  "PVP": "DAUKHI",
+  "PVT": "DAUKHI",
+  "PVV": "DAUKHI",
+  "PVX": "DAUKHI",
+  "PXL": "KHUCONGNGHIEP",
+  "RBC": "CAOSU",
+  "RTB": "CAOSU",
+  "SAS": "DULICH",
+  "SBB": "DETMAY",
+  "SBR": "CAOSU",
+  "SBV": "NHUA",
+  "SGI": "DANDUNG",
+  "SHN": "BANLE",
+  "SIP": "KHUCONGNGHIEP",
+  "SKG": "VANTAI",
+  "SNZ": "KHUCONGNGHIEP",
+  "SSC": "NONGNGHIEP",
+  "STH": "BANLE",
+  "SVT": "THIETBI",
+  "SZB": "KHUCONGNGHIEP",
+  "SZC": "KHUCONGNGHIEP",
+  "SZG": "KHUCONGNGHIEP",
+  "SZL": "KHUCONGNGHIEP",
+  "TAR": "NONGNGHIEP",
+  "TCJ": "NONGNGHIEP",
+  "TCO": "VANTAI",
+  "THG": "XAYDUNG",
+  "TID": "KHUCONGNGHIEP",
+  "TIN": "NGANHANG",
+  "TIP": "KHUCONGNGHIEP",
+  "TIX": "KHUCONGNGHIEP",
+  "TLD": "XAYDUNG",
+  "TLG": "YTE",
+  "TNC": "CAOSU",
+  "TRC": "CAOSU",
+  "TT6": "NONGNGHIEP",
+  "TTH": "BANLE",
+  "TTZ": "KHOANGSAN",
+  "TV1": "TIENICH",
+  "TV2": "TIENICH",
+  "TV3": "TIENICH",
+  "TVC": "DANDUNG",
+  "VC3": "KHUCONGNGHIEP",
+  "VGC": "KHUCONGNGHIEP",
+  "VHG": "DANDUNG",
+  "VIW": "TIENICH",
+  "VKC": "NHUA",
+  "VLC": "NONGNGHIEP",
+  "VNS": "VANTAI",
+  "VRG": "KHUCONGNGHIEP",
+  "VTK": "CONGNGHE",
+  "VTV": "KHOANGSAN",
+  "VVS": "THIETBI",
+  "XMC": "XAYDUNG",
+  "XPH": "HOACHAT"
+ }
+}
