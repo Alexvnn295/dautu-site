@@ -1,0 +1,36 @@
+Đầu Tư Tỉnh Táo (dautu-site)
+Copyright (c) 2026 Trieu Cao (Alex). Mã nguồn phát hành theo giấy phép MIT (xem LICENSE).
+
+GIẤY PHÉP MIT CHỈ ÁP DỤNG CHO MÃ NGUỒN VÀ NỘI DUNG DO DỰ ÁN TỰ SOẠN.
+Dữ liệu thị trường mà pipeline lấy về KHÔNG thuộc dự án này; quyền đối với dữ liệu thuộc về từng nguồn.
+
+1. Mã nguồn tham khảo
+   Tên điểm cuối và cấu trúc phản hồi của các nguồn dữ liệu được đối chiếu từ bốn dự án mã nguồn mở dưới đây.
+   Dự án này không chép mã của họ; phần đọc dữ liệu được viết lại bằng Python.
+   - vnstock-js — tác giả ttqteo và cộng tác viên — Apache License 2.0 — https://github.com/ttqteo/vnstock-js
+     Ngoài ra pipeline đọc hai tệp dữ liệu công khai của dự án này (data/symbols.json, data/ratios.json) làm nguồn dự phòng;
+     tests/fixtures/symbols_sample.json và ratios_sample.json là trích đoạn nhỏ của hai tệp đó dùng cho kiểm thử.
+   - vn-finance-mentor — Copyright (c) 2026 claude-finance-kit contributors — MIT License — https://github.com/hongbietcode/vn-finance-mentor
+   - lotusmarket — Copyright (c) 2026 lotusmarket contributors — MIT License — https://github.com/ducnhd/lotusmarket
+   - dlck-vn — Copyright (c) 2026 dulieuchungkhoan.vn contributors — MIT License — https://github.com/twan507/dlck-vn
+     Dùng để đối chiếu tên trường của Vietcap IQ, VNDirect FInfo, Yahoo Finance, Binance và nhịp gọi an toàn cho từng máy chủ.
+     config/industries.json là bảng phân ngành 24 nhóm lấy từ backend/etl/data/industry-mapping.json của dự án này
+     (giữ nguyên mã và tên nhóm, bỏ cột ghi chú), dùng theo giấy phép MIT.
+
+2. Thư viện đi kèm bản dựng website (tự host, xem site/assets/vendor/THIRD-PARTY.txt sau khi chạy tools/vendor.py)
+   - Apache ECharts — Apache License 2.0 — https://echarts.apache.org
+   - Be Vietnam Pro (qua @fontsource) — SIL Open Font License 1.1 — https://github.com/bettergui/BeVietnamPro
+
+3. Thư viện Python: requests (Apache-2.0), pandas (BSD-3-Clause), numpy (BSD-3-Clause), Jinja2 (BSD-3-Clause), PyYAML (MIT).
+   Chỉ dùng cho kiểm thử: pytest (MIT), Playwright (Apache-2.0), axe-core (MPL-2.0, không đi kèm bản dựng).
+
+4. Nguồn dữ liệu (tên nguồn luôn hiện trên website cạnh số liệu)
+   - Giá cổ phiếu, chỉ số, chỉ số cơ bản: Vietcap; dự phòng DNSE Entrade, VNDirect.
+   - NAV và danh mục quỹ mở: công bố của các công ty quản lý quỹ, tổng hợp qua Fmarket.
+   - Giá vàng: Bảo Tín Minh Châu, GiaVang.net; vàng thế giới và tỷ giá lịch sử: Yahoo Finance; tỷ giá niêm yết: Vietcombank.
+   - Lãi suất tiền gửi và lạm phát theo năm: World Bank Open Data, giấy phép CC BY 4.0.
+   - Bitcoin: Binance public market data.
+   Đây là các điểm cuối công khai nhưng không phải API được cam kết; điều khoản sử dụng của từng nguồn có thể hạn chế
+   việc phân phối lại. Website chỉ hiển thị số liệu cuối ngày và phép tính dẫn xuất, có ghi nguồn. Chủ sở hữu dữ liệu muốn
+   điều chỉnh hoặc gỡ phần của mình: mở Issue tại kho mã nguồn hoặc gửi về địa chỉ liên hệ ghi trên website.
+   Trước khi thu tiền từ website ở quy mô đáng kể, cần chuyển sang nguồn dữ liệu có hợp đồng cấp phép (xem docs/KIEM-TIEN-PHAP-LY.md).

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+node_modules/
+/build/
+/data/raw/
+/data/store/
+/site/assets/vendor/
+/e2e/shots/
+.DS_Store
+/probe/
+/prev/
+build.log

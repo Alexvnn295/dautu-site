@@ -1,0 +1,39 @@
+# Cấu hình website. Đổi tên thương hiệu, đường dẫn và bật/tắt tính năng tại đây — không cần sửa mã.
+site:
+  name: "Đầu Tư Tỉnh Táo"            # TÊN TẠM — đổi khi chốt thương hiệu
+  tagline: "Số liệu trước, cảm xúc sau"
+  description: "Dữ liệu, công cụ và kiến thức để so sánh cổ phiếu, quỹ mở và các kênh đầu tư tại Việt Nam. Không phải khuyến nghị đầu tư."
+  url: "https://alexvnn295.github.io/dautu-site/"
+  author: "Trieu Cao – Alex"
+  repo: "https://github.com/Alexvnn295/dautu-site"
+  contact: ""                         # email liên hệ/gỡ dữ liệu — điền trước khi quảng bá
+  channel_name: "Trieu Cao & Talks"
+  channel_url: ""                     # link kênh YouTube/TikTok — để trống thì không hiện
+
+analysis:
+  start_year: 2012                    # mốc đầu của trang so sánh kênh
+  risk_free_fallback: 0.05            # dùng khi chưa có lãi suất tiền gửi
+
+universe:
+  indices: [VNINDEX, VN30, HNX, UPCOM]
+  group: VN100                        # rổ cổ phiếu theo dõi
+  extra: []                           # mã muốn thêm ngoài rổ
+  max_stocks: 130
+  history_bars: 1300                  # ~5 năm phiên
+  index_bars: 6600                    # từ năm 2000
+
+features:
+  btc: true                           # hiện Bitcoin trong so sánh kênh
+
+# Kiếm tiền và đo lường — TẮT hết theo mặc định. Bật mục nào thì trang Quyền riêng tư / Miễn trừ tự đổi nội dung theo.
+monetization:
+  analytics:
+    enabled: false
+    script_src: ""                    # URL script do nhà cung cấp đưa (Plausible, GoatCounter, Umami, Cloudflare Web Analytics…)
+    attrs: {}                         # thuộc tính kèm theo, ví dụ {data-domain: "tenmien.vn"}
+    cookieless: true                  # công cụ có cookie (GA4…) cần hộp đồng ý: chưa hỗ trợ, bản dựng sẽ dừng nếu đặt false
+  affiliates: []                      # liên kết giới thiệu, luôn hiện kèm nhãn. Mỗi mục:
+  #  - name: "Tên đối tác"
+  #    url: "https://…"
+  #    text: "Mô tả ngắn, trung tính, không lời khuyên"
+  #    where: [funds, stocks, tools]   # hiện ở trang nào

@@ -1,0 +1,39 @@
+# Số liệu tham chiếu do người vận hành cập nhật tay. Mỗi mục phải có nguồn và ngày đối chiếu.
+updated: "2026-12-12"
+
+deposit_now:                          # dùng làm lãi suất phi rủi ro và cho năm hiện tại của kênh tiết kiệm
+  rate_12m: 6.8                       # %/năm
+  label: "Tiền gửi trực tuyến 12 tháng, nhóm 4 ngân hàng quốc doanh"
+  source: "Lãi suất trực tuyến 12 tháng nhóm Big4, ghi nhận 7/10/2026; mặt bằng đầu tháng 12/2026 phổ biến 4,75–7,5%/năm"
+  checked: "2026-12-12"
+
+taxes:
+  - item: "Bán cổ phiếu, chứng chỉ quỹ niêm yết"
+    rule: "0,1% trên giá trị bán của từng lần chuyển nhượng"
+    basis: "Luật Thuế thu nhập cá nhân số 109/2025/QH15, hiệu lực 01/7/2026"
+  - item: "Bán chứng chỉ quỹ mở đã nắm giữ từ 2 năm"
+    rule: "Miễn thuế thu nhập cá nhân"
+    basis: "Luật Thuế thu nhập cá nhân số 109/2025/QH15, hiệu lực 01/7/2026"
+  - item: "Cổ tức tiền mặt, lãi cho vay"
+    rule: "5% trên thu nhập nhận được"
+    basis: "Luật Thuế thu nhập cá nhân số 109/2025/QH15 (thu nhập từ đầu tư vốn)"
+  - item: "Lợi tức được chia từ chứng chỉ quỹ mở"
+    rule: "Giảm 50% số thuế phải nộp"
+    basis: "Luật Thuế thu nhập cá nhân số 109/2025/QH15, hiệu lực 01/7/2026"
+  - item: "Lãi tiền gửi tại tổ chức tín dụng"
+    rule: "Miễn thuế thu nhập cá nhân"
+    basis: "Luật Thuế thu nhập cá nhân số 109/2025/QH15 (thu nhập được miễn thuế)"
+  - item: "Chứng khoán phái sinh"
+    rule: "0,1% trên giá chuyển nhượng từng lần"
+    basis: "Thông tư 87/2026/TT-BTC, hiệu lực 01/7/2026"
+  - item: "Bán vàng miếng"
+    rule: "Luật quy định 0,1% trên giá chuyển nhượng; ngưỡng chịu thuế và thời điểm thu do Chính phủ quy định"
+    basis: "Luật Thuế thu nhập cá nhân số 109/2025/QH15"
+  - item: "Chuyển nhượng tài sản số"
+    rule: "0,1% trên giá chuyển nhượng từng lần"
+    basis: "Luật Thuế thu nhập cá nhân số 109/2025/QH15, hiệu lực 01/7/2026"
+
+calculator_defaults:
+  stock_sell_tax: 0.001               # 0,1%
+  stock_fee: 0.0015                   # phí môi giới giả định 0,15% mỗi chiều — người dùng tự sửa
+  fund_sell_tax: 0.001

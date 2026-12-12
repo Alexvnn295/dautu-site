@@ -1,0 +1,6 @@
+# Phiên bản đã kiểm thử (Python 3.13). Dùng cho GitHub Actions và máy cá nhân.
+requests==2.34.2
+pandas==3.0.5
+numpy==2.5.3
+jinja2==3.1.6
+pyyaml==6.0.3
