@@ -1,0 +1,112 @@
+"""Dòng lệnh ``dautu``.
+
+    dautu build --mode demo            dựng website bằng dữ liệu mẫu (không cần mạng)
+    dautu build --mode real            lấy dữ liệu thật rồi dựng (chạy trong GitHub Actions)
+    dautu check --dir build/site       soát lại bản đã dựng: tuân thủ nội dung, liên kết, JSON
+    dautu build --mode demo --standalone --no-repo-link --out build/artifact     bản một trang cho Artifact
+
+Mã thoát: 0 = xong; 2 = dữ liệu không đủ để xuất bản (giữ nguyên bản đang chạy); 3 = vi phạm bộ lọc tuân thủ
+hoặc bản dựng lỗi.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from . import compliance, demo, pipeline, sitegen, validate, snapshot
+from .http import Fetcher
+
+
+def cmd_build(args) -> int:
+    root = Path(args.root).resolve()
+    out = Path(args.out).resolve()
+    cfg = pipeline.load_config(root)
+    if args.site_url:
+        cfg["site"]["url"] = args.site_url
+    if args.standalone:
+        cfg["site"]["standalone"] = True
+    if args.no_repo_link:
+        cfg["site"]["repo"] = ""
+    prev = Path(args.prev).resolve() / "data" / "store" if args.prev else None
+    if args.mode == "demo":
+        ds = demo.build(today=args.today)
+    else:
+        ds = pipeline.collect_real(cfg, Fetcher(offline=args.offline, budget_seconds=args.budget or None), prev)
+    issues = validate.check_dataset(ds)
+    dropped = validate.drop_errors(ds, issues)
+    packs = pipeline.analyze(ds, cfg)
+    if args.snapshot:
+        snapshot.apply(packs, snapshot.load(root))
+    pack_issues = validate.check_packs(packs)
+    packs["meta.json"]["quality"] = validate.summarize(issues + pack_issues)
+    packs["meta.json"]["quality"]["dropped"] = dropped
+    ok, why = pipeline.is_publishable(packs)
+    print(f"[dautu] chế độ={ds.mode} ngày={ds.asof} số liệu={packs['meta.json']['counts']} "
+          f"lỗi={packs['meta.json']['quality']['errors']} cảnh báo={packs['meta.json']['quality']['warnings']}")
+    for note in ds.notes[:40]:
+        print("  ghi chú:", note)
+    if not ok or any(i.level == "error" for i in pack_issues):
+        print("[dautu] KHÔNG XUẤT BẢN:", why if not ok else "; ".join(i.msg for i in pack_issues if i.level == "error"))
+        return 2
+    extra = {}
+    store = pipeline.gold_store_frame(ds)
+    if store is not None:
+        extra["data/store/gold_sjc.csv"] = store.to_csv(index=False)
+    stats = sitegen.build_site(packs, cfg, root, out, extra)
+    hits = compliance.scan_dir(out)
+    links = sitegen.check_links(out)
+    for h in hits:
+        print(f"[tuân thủ] {h.file}: “{h.phrase}” … {h.context}")
+    for bad in links:
+        print("[liên kết hỏng]", bad)
+    print(f"[dautu] đã dựng {stats['files']} tệp, {stats['bytes'] / 1e6:.2f} MB, bản {stats['build_id']} → {out}")
+    if not stats["has_vendor"] and not cfg["site"].get("standalone"):
+        print("[dautu] CẢNH BÁO: chưa có thư viện biểu đồ và phông chữ tự host nên website chỉ hiện bảng số liệu. "
+              "Chạy: npm ci --prefix tools/vendor_build && python tools/vendor.py rồi dựng lại.")
+    return 3 if hits or links else 0
+
+
+def cmd_check(args) -> int:
+    out = Path(args.dir).resolve()
+    problems = [f"tuân thủ: {h.file}: {h.phrase}" for h in compliance.scan_dir(out)]
+    problems += [f"liên kết: {x}" for x in sitegen.check_links(out)]
+    for p in sorted((out / "data").glob("*.json")):
+        try:
+            json.loads(p.read_text(encoding="utf-8"), parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        except ValueError as exc:
+            problems.append(f"json: {p.name}: {exc}")
+    for p in problems:
+        print("[lỗi]", p)
+    print(f"[dautu] soát {out}: {len(problems)} vấn đề")
+    return 3 if problems else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="dautu", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build", help="thu thập (hoặc sinh mẫu), phân tích và dựng website")
+    b.add_argument("--mode", choices=["demo", "real"], default="demo")
+    b.add_argument("--out", default="build/site")
+    b.add_argument("--root", default=str(pipeline.ROOT))
+    b.add_argument("--prev", help="thư mục bản đã xuất bản lần trước (để cộng dồn chuỗi lưu trữ)")
+    b.add_argument("--today", help="ngày giả định cho dữ liệu mẫu (YYYY-MM-DD)")
+    b.add_argument("--site-url", help="ghi đè URL gốc của website")
+    b.add_argument("--offline", action="store_true", help="không gọi mạng (kiểm thử)")
+    b.add_argument("--snapshot", action="store_true",
+                   help="thay dải giá trên cùng bằng số liệu thật nhập tay trong config/snapshot.yaml")
+    b.add_argument("--standalone", action="store_true",
+                   help="chỉ dựng ứng dụng một trang (index.html + assets + data), dùng khi xuất bản làm Artifact")
+    b.add_argument("--no-repo-link", action="store_true", help="bỏ liên kết “Mã nguồn” ở chân trang")
+    b.add_argument("--budget", type=float, default=1500, help="số giây tối đa cho việc thu thập dữ liệu thật (0 = không giới hạn)")
+    b.set_defaults(fn=cmd_build)
+    k = sub.add_parser("check", help="soát bản đã dựng")
+    k.add_argument("--dir", default="build/site")
+    k.set_defaults(fn=cmd_check)
+    args = ap.parse_args(argv)
+    return args.fn(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
