@@ -37,9 +37,38 @@ def board(snap: dict) -> dict:
     return {"indices": idx, "spot": spot, "asof": str(snap.get("asof", "")), "real": True}
 
 
+HIDDEN = ("channels", "funds", "stocks")
+
+
+def hide_demo(packs: dict) -> dict:
+    """Bỏ toàn bộ dữ liệu mẫu khỏi bản dựng, chỉ giữ số liệu thật nhập tay (dải giá, thời tiết).
+
+    Chạy SAU kiểm tra xuất bản: các gói vẫn đủ khoá nhưng rỗng, trang tự ẩn mục Kênh đầu tư, Quỹ mở, Cổ phiếu.
+    """
+    packs["stocks.json"] = {"asof": None, "rows": []}
+    packs["funds.json"] = {"asof": None, "rows": [], "details": {}}
+    packs["channels.json"] = {"channels": [], "years": [], "yearly": {}, "months": [], "levels": {}, "corr": None,
+                              "cpi": {}, "ytd_year": None}
+    for k in ("series_stocks.json", "series_funds.json", "series_indices.json"):
+        packs[k] = {}
+    board = packs["market.json"].get("board")
+    packs["market.json"] = {"indices": [], "breadth": {}, "spot": {}, **({"board": board} if board else {})}
+    meta = packs["meta.json"]
+    meta["hidden"] = list(HIDDEN)
+    meta["counts"] = {k: 0 for k in meta.get("counts", {})}
+    meta["datasets"] = {k: {"asof": None, "source": "Chưa chạy lượt lấy dữ liệu tự động"} for k in meta.get("datasets", {})}
+    if meta.get("snapshot", {}).get("asof"):
+        meta["asof"] = meta["snapshot"]["asof"]                 # ngày của số liệu thật, không phải ngày của bộ mẫu
+    meta["notes"], meta["health"] = [], {}
+    meta["quality"] = {"errors": 0, "warnings": 0, "items": [], "dropped": 0}
+    return packs
+
+
 def apply(packs: dict, snap: dict | None) -> dict:
     if not snap:
         return packs
     packs["market.json"]["board"] = board(snap)
     packs["meta.json"]["snapshot"] = {"asof": str(snap.get("asof", "")), "sources": list(snap.get("sources") or [])}
+    if snap.get("climate") and not packs["meta.json"].get("climate"):
+        packs["meta.json"]["climate"] = snap["climate"]        # dự báo nhập tay, chỉ khi lượt dựng chưa lấy được
     return packs

@@ -27,6 +27,7 @@ class Dataset:
     deposit_rates: dict[int, float] = field(default_factory=dict)       # năm → %/năm
     cpi: dict[int, float] = field(default_factory=dict)                 # năm → %
     btc_usd: pd.Series = field(default_factory=lambda: pd.Series(dtype=float))
+    climate: dict = field(default_factory=dict)  # dự báo thời tiết theo thành phố cho giao diện theo mùa
     health: dict = field(default_factory=dict)  # nguồn → {calls, ok, last_error}
     notes: list[str] = field(default_factory=list)
     sources: dict[str, str] = field(default_factory=dict)               # bộ dữ liệu → nguồn đã dùng
