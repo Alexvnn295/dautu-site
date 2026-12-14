@@ -24,6 +24,7 @@ from dautu.http import FetchError, Fetcher  # noqa: E402
 from dautu.sources import funds as F  # noqa: E402
 from dautu.sources import macro as M  # noqa: E402
 from dautu.sources import market as K  # noqa: E402
+from dautu.sources import weather as W  # noqa: E402
 
 
 def shape(obj, depth: int = 0):
@@ -113,6 +114,7 @@ def build_checks(f: Fetcher, symbol: str, fund_id_arg: int, today: str):
         ("Lãi suất tiền gửi (World Bank)", "deposit", lambda: M.fetch_worldbank(f, M.WB_DEPOSIT_RATE)),
         ("Lạm phát (World Bank)", "cpi", lambda: M.fetch_worldbank(f, M.WB_CPI)),
         ("Bitcoin (Binance)", "btc", lambda: M.fetch_btc(f, max_calls=1)),
+        ("Thời tiết (MET Norway)", "weather", lambda: W.fetch(f).get("cities", {})),
     ]
 
 
