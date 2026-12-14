@@ -3,7 +3,7 @@
     dautu build --mode demo            dựng website bằng dữ liệu mẫu (không cần mạng)
     dautu build --mode real            lấy dữ liệu thật rồi dựng (chạy trong GitHub Actions)
     dautu check --dir build/site       soát lại bản đã dựng: tuân thủ nội dung, liên kết, JSON
-    dautu build --mode demo --standalone --no-repo-link --out build/artifact     bản một trang cho Artifact
+    dautu build --mode demo --standalone --no-repo-link --snapshot --hide-demo --out build/artifact     bản một trang cho Artifact
 
 Mã thoát: 0 = xong; 2 = dữ liệu không đủ để xuất bản (giữ nguyên bản đang chạy); 3 = vi phạm bộ lọc tuân thủ
 hoặc bản dựng lỗi.
@@ -54,6 +54,12 @@ def cmd_build(args) -> int:
     store = pipeline.gold_store_frame(ds)
     if store is not None:
         extra["data/store/gold_sjc.csv"] = store.to_csv(index=False)
+    if args.hide_demo:
+        if ds.mode != "demo":
+            print("[dautu] --hide-demo chỉ dùng với --mode demo")
+            return 3
+        snapshot.hide_demo(packs)
+        extra = {}
     stats = sitegen.build_site(packs, cfg, root, out, extra)
     hits = compliance.scan_dir(out)
     links = sitegen.check_links(out)
@@ -96,6 +102,8 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--offline", action="store_true", help="không gọi mạng (kiểm thử)")
     b.add_argument("--snapshot", action="store_true",
                    help="thay dải giá trên cùng bằng số liệu thật nhập tay trong config/snapshot.yaml")
+    b.add_argument("--hide-demo", action="store_true",
+                   help="bỏ toàn bộ dữ liệu mẫu, ẩn mục Kênh đầu tư, Quỹ mở, Cổ phiếu (dùng kèm --snapshot cho bản xem trước)")
     b.add_argument("--standalone", action="store_true",
                    help="chỉ dựng ứng dụng một trang (index.html + assets + data), dùng khi xuất bản làm Artifact")
     b.add_argument("--no-repo-link", action="store_true", help="bỏ liên kết “Mã nguồn” ở chân trang")
