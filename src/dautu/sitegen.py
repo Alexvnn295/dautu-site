@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-JS_ORDER = ["finance.js", "core.js", "charts.js", "view-home.js", "view-channels.js", "view-funds.js",
+JS_ORDER = ["finance.js", "core.js", "ambient.js", "art.js", "charts.js", "view-home.js", "view-channels.js", "view-funds.js",
             "view-stocks.js", "view-tools.js", "view-portfolio.js", "view-info.js", "main.js"]
 NAV = [("tong-quan", "Tổng quan"), ("kenh-dau-tu", "Kênh đầu tư"), ("quy-mo", "Quỹ mở"), ("co-phieu", "Cổ phiếu"),
        ("cong-cu", "Công cụ"), ("danh-muc", "Danh mục"), ("kien-thuc", "Kiến thức")]
@@ -139,7 +139,7 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
     env = Environment(loader=FileSystemLoader(site_dir / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     meta = packs["meta.json"]
-    ctx = {"site": cfg["site"], "nav": NAV, "build_id": build_id, "mode": meta["mode"], "asof": meta["asof"],
+    ctx = {"site": cfg["site"], "nav": NAV, "build_id": build_id, "mode": "preview" if meta.get("hidden") else meta["mode"], "asof": meta["asof"],
            "has_vendor": has_vendor, "year": meta["asof"][:4], "features": cfg["features"], "money": money,
            "articles": content["articles"], "pages": content["pages"]}
     # Bản "một ứng dụng" (dùng làm Artifact trong Claude): chỉ index.html + assets + data, không có trang tĩnh phụ.
