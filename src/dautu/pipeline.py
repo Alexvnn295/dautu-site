@@ -21,6 +21,7 @@ from .model import Dataset
 from .sources import funds as src_funds
 from .sources import macro as src_macro
 from .sources import market as src_market
+from .sources import weather as src_weather
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX_NAMES = {"VNINDEX": "VN-Index", "VN30": "VN30", "HNX": "HNX-Index", "UPCOM": "UPCoM-Index"}
@@ -155,6 +156,8 @@ def collect_real(cfg: dict, f: Fetcher, prev_store: Path | None = None) -> Datas
         if btc is not None and len(btc) > 200:
             ds.btc_usd = btc
             ds.sources["btc"] = "Binance"
+
+    ds.climate = attempt("Thời tiết (MET Norway)", src_weather.fetch, f) or {}
 
     # 6) Chỉ số cơ bản (gọi sau cùng vì nhiều lượt gọi nhất và ít quan trọng nhất)
     got = attempt("Chỉ số cơ bản (GitHub)", src_market.fetch_ratios_json, f)
@@ -336,6 +339,8 @@ def analyze(ds: Dataset, cfg: dict) -> dict[str, dict]:
         },
         "health": ds.health, "notes": ds.notes[:60],
     }
+    if ds.climate:
+        out["meta.json"]["climate"] = ds.climate
     return out
 
 
