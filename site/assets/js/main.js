@@ -1,0 +1,114 @@
+// Khởi động: điều hướng theo #tên-trang, dải bảng điện, nhãn dữ liệu mẫu.
+(function () {
+  "use strict";
+  var DT = window.DT, el = DT.el, fmt = DT.fmt;
+  var app = document.getElementById("app");
+  DT.build = document.documentElement.getAttribute("data-build") || "";
+  var NAV_OF = { home: "tong-quan", channels: "kenh-dau-tu", funds: "quy-mo", fund: "quy-mo", stocks: "co-phieu", stock: "co-phieu",
+    tools: "cong-cu", portfolio: "danh-muc", knowledge: "kien-thuc", article: "kien-thuc" };
+
+  function parse() {
+    var h = "";
+    try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (e) { h = ""; }
+    if (!h || h === "tong-quan") return ["home", null];
+    if (h === "kenh-dau-tu") return ["channels", null];
+    if (h === "quy-mo") return ["funds", null];
+    if (h.indexOf("quy-mo-") === 0) return ["fund", h.slice(7)];
+    if (h === "co-phieu") return ["stocks", null];
+    if (h.indexOf("co-phieu-") === 0) return ["stock", h.slice(9)];
+    if (h === "cong-cu") return ["tools", null];
+    if (h === "danh-muc") return ["portfolio", null];
+    if (h === "kien-thuc") return ["knowledge", null];
+    if (h.indexOf("bai-") === 0) return ["article", h.slice(4)];
+    if (h === "du-lieu") return ["status", null];
+    return ["page", h];
+  }
+
+  var VIEW_DATA = { channels: "channels", funds: "funds", fund: "funds", stocks: "stocks", stock: "stocks" };
+  DT.isHidden = function (key) { return !!(DT.meta && DT.meta.hidden && DT.meta.hidden.indexOf(key) >= 0); };
+  function waitingView() {
+    return el("section", { class: "view" }, [el("header", {}, [el("h1", { text: "Mục này mở khi có dữ liệu thật" }),
+      el("p", { class: "lede", text: "Trang chỉ hiển thị số liệu đã kiểm chứng. Bảng quỹ mở, cổ phiếu và so sánh kênh đầu tư sẽ xuất hiện sau lượt lấy dữ liệu tự động đầu tiên." })]),
+      el("p", {}, el("a", { href: "#tong-quan", text: "Về trang Tổng quan" }))]);
+  }
+
+  var token = 0;
+  function render() {
+    var r = parse(), my = ++token, navKey = NAV_OF[r[0]];
+    if (VIEW_DATA[r[0]] && DT.isHidden(VIEW_DATA[r[0]])) r = ["waiting", null];
+    DT.themeListeners.length = 0;
+    document.querySelectorAll(".nav a").forEach(function (a) {
+      if (a.getAttribute("data-nav") === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    app.replaceChildren(el("p", { class: "muted", text: "Đang tải dữ liệu…" }));
+    Promise.resolve().then(function () { return r[0] === "waiting" ? waitingView() : DT.views[r[0]](r[1]); }).then(function (node) {
+      if (my !== token) return;
+      app.replaceChildren(node);
+      DT.sweepCharts();
+      var h1 = node.querySelector("h1");
+      document.title = (h1 ? h1.textContent + " | " : "") + DT.siteName;
+      window.scrollTo(0, 0);
+    }).catch(function (e) {
+      if (my !== token) return;
+      app.replaceChildren(el("div", { class: "empty" }, [
+        el("p", { text: "Không hiển thị được trang này: " + (e && e.message ? e.message : "lỗi không rõ") + "." }),
+        el("p", { style: { "margin-top": "10px" } }, el("button", { type: "button", class: "btn", text: "Tải lại", onclick: render }))]));
+    });
+  }
+
+  function boardCell(label, value, change, cls) {
+    return el("div", { class: "cell" }, [el("span", { class: "k", text: label }), el("span", { class: "v " + (cls || ""), text: value }),
+      change ? el("span", { class: "c " + (cls || ""), text: change }) : null]);
+  }
+  function drawBoard(market) {
+    var wrap = document.querySelector("#board .wrap"), cells = [];
+    if (market.board) market = market.board;          // số liệu thật nhập tay, khi trang còn chạy dữ liệu mẫu
+    market.indices.forEach(function (ix) {
+      var c = ix.chg_1d, cls = c > 0 ? "b-up" : c < 0 ? "b-down" : "b-ref";
+      cells.push(boardCell(ix.name, fmt.num(ix.last, 2), (c > 0 ? "▲ " : c < 0 ? "▼ " : "") + fmt.num(Math.abs(ix.pts_1d), 2) + " (" + fmt.pct(c, 2) + ")", cls));
+    });
+    var s = market.spot || {};
+    if (s.gold) {
+      var g = s.gold.chg_1d || 0, gc = g > 0 ? "b-up" : g < 0 ? "b-down" : "b-ref";
+      cells.push(boardCell(s.gold.name + " · bán ra", fmt.num(s.gold.sell / 1e6, 2) + " tr/lượng",
+        g ? (g > 0 ? "▲ " : "▼ ") + fmt.num(Math.abs(g) / 1e6, 1) + " tr" : "", g ? gc : "b-ref"));
+    }
+    if (s.usd) cells.push(boardCell("USD · bán ra", fmt.num(s.usd.sell, 0) + " ₫", "", "b-ref"));
+    if (s.deposit) cells.push(boardCell("Tiền gửi 12 tháng", fmt.num(s.deposit.rate_12m, 1) + "%/năm", "", "b-ref"));
+    if (!cells.length) cells.push(boardCell("Thị trường", "Chưa có dữ liệu", "", "b-ref"));
+    wrap.replaceChildren.apply(wrap, cells);
+  }
+
+  DT.loadAll(["meta", "market"]).then(function (r) {
+    var meta = r[0];
+    DT.meta = meta; DT.siteName = meta.site.name;
+    if (DT.ambient && DT.ambient.setClimate) DT.ambient.setClimate(meta.climate);
+    var NAV_DATA = { "kenh-dau-tu": "channels", "quy-mo": "funds", "co-phieu": "stocks" };
+    document.querySelectorAll(".nav a").forEach(function (a) { if (DT.isHidden(NAV_DATA[a.getAttribute("data-nav")])) a.hidden = true; });
+    if (meta.hidden && meta.hidden.length) {
+      var hf = document.getElementById("demo-flag");
+      hf.hidden = false; hf.classList.add("preview");
+      hf.querySelector(".wrap").replaceChildren(
+        el("b", { text: "Bản xem trước: chỉ hiện số liệu thật đã kiểm chứng" + (meta.snapshot ? ", cập nhật ngày " + fmt.date(meta.snapshot.asof) : "") + "." }),
+        document.createTextNode(" Quỹ mở, cổ phiếu và so sánh kênh sẽ mở khi hệ thống lấy dữ liệu tự động chạy. "),
+        meta.snapshot ? el("details", { class: "src" }, [el("summary", { text: "Nguồn số liệu" }),
+          el("ul", {}, meta.snapshot.sources.map(function (s) { return el("li", { text: s }); }))]) : null);
+    } else if (meta.mode === "demo") {
+      var flag = document.getElementById("demo-flag");
+      flag.hidden = false;
+      if (meta.snapshot && meta.snapshot.asof) {
+        flag.querySelector(".wrap").replaceChildren(
+          el("b", { text: "Dải giá trên cùng và khối Thị trường cổ phiếu là số liệu thật ngày " + fmt.date(meta.snapshot.asof) + "." }),
+          document.createTextNode(" Biểu đồ so sánh kênh, danh sách mã và quỹ vẫn là dữ liệu mẫu cho tới khi hệ thống lấy dữ liệu tự động chạy lần đầu. "),
+          el("details", { class: "src" }, [el("summary", { text: "Nguồn số liệu thật" }),
+            el("ul", {}, meta.snapshot.sources.map(function (s) { return el("li", { text: s }); }))]));
+      }
+    }
+    var asof = document.getElementById("asof");
+    if (asof) asof.textContent = fmt.date(meta.asof);
+    drawBoard(r[1]);
+  }).catch(function () { DT.siteName = document.title; }).then(function () {
+    window.addEventListener("hashchange", render);
+    render();
+  });
+})();
