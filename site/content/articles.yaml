@@ -1,0 +1,238 @@
+articles:
+  - slug: lai-kep
+    title: Lãi kép là gì
+    summary: Tiền lãi tiếp tục sinh lãi. Hiệu ứng nhỏ trong vài năm đầu và rất lớn sau vài chục năm.
+    updated: "2026-12-10"
+    html: |
+      <p>Lãi kép là khi tiền lãi của kỳ trước được cộng vào gốc để tính lãi cho kỳ sau. Với lãi đơn, 100 triệu ở mức 8%/năm sau 20 năm thành 260 triệu. Với lãi kép, con số là khoảng 466 triệu.</p>
+      <div class="formula">Giá trị sau n năm = Vốn ban đầu × (1 + lãi suất)<sup>n</sup></div>
+      <h2>Ba điều rút ra từ công thức</h2>
+      <ul>
+        <li><b>Thời gian quan trọng hơn số tiền.</b> Phần lớn lợi ích đến ở những năm cuối, nên bắt đầu sớm 10 năm thường có giá trị hơn góp gấp đôi.</li>
+        <li><b>Chênh 1–2 điểm phần trăm là rất nhiều.</b> 100 triệu sau 30 năm ở mức 6% thành khoảng 574 triệu, ở mức 8% thành khoảng 1 tỷ.</li>
+        <li><b>Phí cũng ghép lãi.</b> Phí quản lý 1,5%/năm trừ vào tài sản mỗi năm làm giá trị cuối kỳ giảm đáng kể sau vài chục năm.</li>
+      </ul>
+      <h2>Quy tắc 72</h2>
+      <p>Lấy 72 chia cho lãi suất phần trăm mỗi năm sẽ ra số năm gần đúng để tiền tăng gấp đôi: 8%/năm thì khoảng 9 năm, 6%/năm thì khoảng 12 năm.</p>
+      <p>Lưu ý: lãi kép chỉ đều đặn như công thức với tiền gửi lãi suất cố định. Với cổ phiếu và quỹ, mức sinh lời mỗi năm lên xuống thất thường; con số bình quân chỉ thấy được khi nhìn lại.</p>
+
+  - slug: loi-nhuan-binh-quan-nam
+    title: Lợi nhuận bình quân năm (CAGR) và cái bẫy trung bình cộng
+    summary: Vì sao tăng 100% rồi giảm 50% là hoà vốn chứ không phải lãi 25% mỗi năm.
+    updated: "2026-12-10"
+    html: |
+      <p>Một khoản đầu tư tăng 100% năm đầu rồi giảm 50% năm sau. Trung bình cộng hai năm là +25%, nhưng số tiền quay về đúng mức ban đầu. Con số phản ánh đúng là lợi nhuận kép bình quân năm, viết tắt CAGR.</p>
+      <div class="formula">CAGR = (Giá trị cuối ÷ Giá trị đầu)<sup>1 ÷ số năm</sup> − 1</div>
+      <p>CAGR trả lời câu hỏi: nếu năm nào cũng sinh lời đều một mức thì mức đó phải là bao nhiêu để từ giá trị đầu đi đến giá trị cuối. Trên trang này, mọi cột “bình quân/năm” đều là CAGR.</p>
+      <h2>Khi đọc CAGR</h2>
+      <ul>
+        <li>CAGR che mất đường đi. Hai kênh cùng 8%/năm có thể một bên đi đều, một bên từng mất một nửa giữa chừng. Hãy xem kèm mức sụt giảm sâu nhất.</li>
+        <li>CAGR phụ thuộc mạnh vào điểm đầu và điểm cuối. Bắt đầu đo từ đáy thị trường sẽ cho con số đẹp hơn hẳn bắt đầu từ đỉnh. Thử đổi năm bắt đầu ở trang Tổng quan để thấy.</li>
+        <li>Dưới 1 năm thì không quy năm, vì nhân một tháng may mắn lên 12 lần cho ra con số vô nghĩa.</li>
+      </ul>
+
+  - slug: do-bien-dong
+    title: Độ biến động nói lên điều gì
+    summary: Thước đo mức lên xuống của giá. Biến động cao nghĩa là kết quả có thể lệch xa mức bình quân theo cả hai chiều.
+    updated: "2026-12-10"
+    html: |
+      <p>Độ biến động là độ lệch chuẩn của lợi nhuận, quy về một năm. Một tài sản có lợi nhuận bình quân 10%/năm và biến động 20%/năm thì phần lớn các năm sẽ rơi vào khoảng từ −10% đến +30%, và thỉnh thoảng lệch ra ngoài khoảng đó.</p>
+      <div class="formula">Biến động năm = Độ lệch chuẩn lợi nhuận ngày × √252</div>
+      <h2>Mức thường gặp</h2>
+      <table>
+        <tr><th>Kênh</th><th>Biến động thường thấy</th></tr>
+        <tr><td>Tiền gửi ngân hàng</td><td>Gần 0</td></tr>
+        <tr><td>Quỹ trái phiếu</td><td>Thấp</td></tr>
+        <tr><td>Vàng, quỹ cân bằng</td><td>Trung bình</td></tr>
+        <tr><td>Chỉ số cổ phiếu, quỹ cổ phiếu</td><td>Cao</td></tr>
+        <tr><td>Từng cổ phiếu riêng lẻ, tài sản số</td><td>Rất cao</td></tr>
+      </table>
+      <p>Con số cụ thể của từng kênh nằm ở trang Kênh đầu tư.</p>
+      <h2>Chỗ dễ hiểu sai</h2>
+      <ul>
+        <li>Biến động thấp không có nghĩa là không thể mất tiền. Nó chỉ đo dao động đã xảy ra, không đo rủi ro mất khả năng thanh toán hay mất thanh khoản.</li>
+        <li>Biến động đo cả chiều lên. Với người nắm giữ dài hạn, mức sụt giảm sâu nhất và thời gian hồi phục thường sát với trải nghiệm thật hơn.</li>
+      </ul>
+
+  - slug: muc-sut-giam
+    title: Mức sụt giảm từ đỉnh
+    summary: Đã có lúc khoản đầu tư mất bao nhiêu so với đỉnh, và cần tăng bao nhiêu để về lại.
+    updated: "2026-12-10"
+    html: |
+      <p>Mức sụt giảm (drawdown) là khoảng cách từ đỉnh cao nhất trước đó xuống giá hiện tại. Mức sụt giảm sâu nhất là lần tệ nhất trong lịch sử của tài sản.</p>
+      <h2>Lỗ và lãi không đối xứng</h2>
+      <table>
+        <tr><th>Đã giảm</th><th>Cần tăng để về mức cũ</th></tr>
+        <tr><td>10%</td><td>11%</td></tr>
+        <tr><td>20%</td><td>25%</td></tr>
+        <tr><td>33%</td><td>50%</td></tr>
+        <tr><td>50%</td><td>100%</td></tr>
+        <tr><td>70%</td><td>233%</td></tr>
+      </table>
+      <p>Vì thế một kênh từng giảm 50% đòi hỏi sức chịu đựng rất khác một kênh chỉ từng giảm 15%, kể cả khi lợi nhuận bình quân của hai kênh bằng nhau.</p>
+      <h2>Dùng con số này thế nào</h2>
+      <ul>
+        <li>Tự hỏi: nếu khoản tiền của mình giảm đúng mức đó và mất vài năm mới hồi, mình có giữ được không. Câu trả lời giúp chọn tỷ trọng hợp với bản thân.</li>
+        <li>Lịch sử chỉ cho biết điều đã xảy ra. Lần giảm tiếp theo có thể sâu hơn kỷ lục cũ.</li>
+        <li>Trên trang này mức sụt giảm của kênh tính theo số liệu cuối tháng, của cổ phiếu và quỹ tính theo số liệu ngày, nên con số theo ngày thường sâu hơn.</li>
+      </ul>
+
+  - slug: he-so-sharpe
+    title: Hệ số Sharpe
+    summary: Lợi nhuận kiếm thêm so với gửi tiết kiệm, tính trên mỗi đơn vị biến động phải chịu.
+    updated: "2026-12-10"
+    html: |
+      <p>Hệ số Sharpe so sánh phần lợi nhuận vượt lãi suất phi rủi ro với độ biến động của khoản đầu tư.</p>
+      <div class="formula">Sharpe = (Lợi nhuận − Lãi suất phi rủi ro) ÷ Độ biến động</div>
+      <p>Trên trang này lãi suất phi rủi ro lấy theo lãi suất tiền gửi 12 tháng tham chiếu, ghi ở cuối bảng Kênh đầu tư. Sharpe bằng 0 nghĩa là không hơn gì gửi tiết kiệm; âm nghĩa là kém hơn gửi tiết kiệm trong giai đoạn đo.</p>
+      <h2>Giới hạn</h2>
+      <ul>
+        <li>Sharpe thay đổi theo giai đoạn đo. Ba năm thị trường thuận lợi cho con số cao, không nói được gì về ba năm sau.</li>
+        <li>Quỹ có ít hơn khoảng ba năm số liệu thì để trống, vì mẫu quá ngắn.</li>
+        <li>Tài sản ít giao dịch hoặc định giá thưa có biến động trông thấp giả tạo, làm Sharpe trông cao.</li>
+      </ul>
+      <p>Hãy dùng Sharpe để so các quỹ cùng loại trong cùng một giai đoạn, không dùng để so quỹ trái phiếu với quỹ cổ phiếu.</p>
+
+  - slug: pe-pb-roe
+    title: Đọc P/E, P/B và ROE
+    summary: Ba chỉ số hay gặp nhất khi xem cổ phiếu, liên hệ với nhau qua một phép chia.
+    updated: "2026-12-10"
+    html: |
+      <table>
+        <tr><th>Chỉ số</th><th>Công thức</th><th>Ý nghĩa</th></tr>
+        <tr><td>P/E</td><td>Giá ÷ lợi nhuận mỗi cổ phiếu</td><td>Trả bao nhiêu đồng cho một đồng lợi nhuận hằng năm</td></tr>
+        <tr><td>P/B</td><td>Giá ÷ giá trị sổ sách mỗi cổ phiếu</td><td>Trả bao nhiêu đồng cho một đồng vốn chủ sở hữu</td></tr>
+        <tr><td>ROE</td><td>Lợi nhuận ÷ vốn chủ sở hữu</td><td>Một đồng vốn chủ làm ra bao nhiêu lợi nhuận mỗi năm</td></tr>
+      </table>
+      <div class="formula">ROE ≈ P/B ÷ P/E</div>
+      <p>Vì thế P/B cao chưa chắc là đắt nếu ROE cũng cao, và P/E thấp chưa chắc là rẻ nếu lợi nhuận sắp giảm.</p>
+      <h2>Khi so sánh</h2>
+      <ul>
+        <li>So trong cùng ngành. Ngân hàng, bất động sản, bán lẻ có mặt bằng P/E, P/B và đòn bẩy rất khác nhau.</li>
+        <li>Lợi nhuận một năm có thể bất thường do bán tài sản hay hoàn nhập dự phòng. Khi P/E thấp lạ thường, hãy xem lợi nhuận đến từ đâu.</li>
+        <li>P/E âm hoặc trống nghĩa là doanh nghiệp đang lỗ hoặc chưa có số liệu; trang không xếp hạng định giá theo P/E cho các mã đó.</li>
+        <li>Chỉ số cơ bản cập nhật theo báo cáo tài chính quý, nên chậm hơn giá.</li>
+      </ul>
+
+  - slug: nav-quy-mo
+    title: Quỹ mở và NAV
+    summary: Quỹ mở gom tiền nhiều người để đầu tư theo danh mục. NAV là giá của mỗi chứng chỉ quỹ.
+    updated: "2026-12-10"
+    html: |
+      <p>Quỹ mở do công ty quản lý quỹ điều hành và ngân hàng giám sát giữ tài sản. Nhà đầu tư mua, bán chứng chỉ quỹ trực tiếp với quỹ theo giá trị tài sản ròng.</p>
+      <div class="formula">NAV mỗi chứng chỉ quỹ = (Tổng tài sản − Nợ phải trả) ÷ Số chứng chỉ quỹ đang lưu hành</div>
+      <h2>Các loại chính</h2>
+      <ul>
+        <li><b>Quỹ cổ phiếu:</b> phần lớn tài sản là cổ phiếu; lên xuống gần với thị trường.</li>
+        <li><b>Quỹ trái phiếu:</b> trái phiếu và tiền gửi; dao động thấp hơn nhiều.</li>
+        <li><b>Quỹ cân bằng:</b> pha trộn hai loại trên.</li>
+      </ul>
+      <h2>Chi phí và thuế</h2>
+      <ul>
+        <li>Phí quản lý đã trừ sẵn vào NAV hằng ngày, nên lợi nhuận tính từ NAV là sau phí quản lý.</li>
+        <li>Phí mua và phí bán (nếu có) trả riêng mỗi lần giao dịch; nhiều quỹ giảm phí bán theo thời gian nắm giữ.</li>
+        <li>Từ 01/7/2026, bán chứng chỉ quỹ mở đã nắm giữ từ 2 năm kể từ ngày mua được miễn thuế thu nhập cá nhân; các trường hợp khác chịu 0,1% trên giá trị bán. Lợi tức quỹ chia được giảm 50% số thuế phải nộp.</li>
+      </ul>
+      <h2>Quỹ mở khác ETF ở đâu</h2>
+      <p>ETF cũng là quỹ nhưng niêm yết trên sàn và mua bán như cổ phiếu, thường bám theo một chỉ số. Quỹ mở giao dịch với quỹ theo NAV cuối ngày và phần lớn do người quản lý chủ động chọn danh mục.</p>
+
+  - slug: mua-dinh-ky
+    title: Mua định kỳ (DCA)
+    summary: Chia tiền mua đều hằng tháng thay vì chọn thời điểm. Giảm rủi ro mua đúng đỉnh, không làm tăng lợi nhuận kỳ vọng.
+    updated: "2026-12-10"
+    html: |
+      <p>Mua định kỳ là góp một số tiền cố định theo lịch, bất kể giá cao hay thấp. Giá thấp thì cùng số tiền mua được nhiều đơn vị hơn, giá cao thì mua được ít hơn.</p>
+      <h2>Điều DCA làm được</h2>
+      <ul>
+        <li>Tránh kịch bản bỏ toàn bộ tiền ngay trước một đợt giảm sâu.</li>
+        <li>Biến việc đầu tư thành thói quen, hợp với người có thu nhập đều hằng tháng.</li>
+        <li>Giảm áp lực phải đoán thị trường.</li>
+      </ul>
+      <h2>Điều DCA không làm được</h2>
+      <ul>
+        <li>Không biến một tài sản kém thành tốt. Mua đều một thứ đi xuống mãi vẫn lỗ.</li>
+        <li>Không thắng việc bỏ một lần trong thị trường đi lên. Khi giá tăng dần, tiền vào sớm được hưởng nhiều hơn.</li>
+      </ul>
+      <p>Công cụ “Mua định kỳ trên số liệu quá khứ” ở trang Công cụ cho thấy cả hai kết quả cạnh nhau trên từng kênh và từng mốc bắt đầu.</p>
+
+  - slug: tuong-quan-da-dang-hoa
+    title: Tương quan và đa dạng hoá
+    summary: Ghép các tài sản không cùng lên xuống giúp danh mục bớt dao động mà không nhất thiết giảm lợi nhuận.
+    updated: "2026-12-10"
+    html: |
+      <p>Hệ số tương quan đo mức hai tài sản tăng giảm cùng nhau, nằm trong khoảng từ −1 đến +1.</p>
+      <table>
+        <tr><th>Tương quan</th><th>Nghĩa là</th></tr>
+        <tr><td>Gần +1</td><td>Gần như luôn đi cùng chiều; ghép lại ít tác dụng giảm dao động</td></tr>
+        <tr><td>Quanh 0</td><td>Không liên quan rõ rệt; ghép lại giảm dao động đáng kể</td></tr>
+        <tr><td>Âm</td><td>Hay đi ngược chiều; cái này giảm thì cái kia thường đỡ lại</td></tr>
+      </table>
+      <h2>Đa dạng hoá thật và giả</h2>
+      <ul>
+        <li>Mười cổ phiếu cùng ngành vẫn là một canh bạc. Hai quỹ cổ phiếu thường có tương quan rất cao với nhau.</li>
+        <li>Đa dạng hoá có ý nghĩa nhất là giữa các loại tài sản khác bản chất: cổ phiếu, trái phiếu hoặc tiền gửi, vàng.</li>
+        <li>Tương quan không cố định. Trong khủng hoảng nhiều tài sản rủi ro giảm cùng lúc, đúng khi cần sự phân tán nhất.</li>
+      </ul>
+      <p>Bảng tương quan giữa các kênh nằm ở trang Kênh đầu tư, tính trên lợi nhuận tháng của khoảng 10 năm gần nhất.</p>
+
+  - slug: lam-phat-lai-suat-thuc
+    title: Lạm phát và lãi suất thực
+    summary: Lãi 6% khi giá cả tăng 4% thì sức mua chỉ tăng khoảng 2%.
+    updated: "2026-12-10"
+    html: |
+      <p>Lãi suất ghi trên sổ tiết kiệm là lãi suất danh nghĩa. Thứ quyết định bạn mua được nhiều hàng hơn hay ít hơn là lãi suất thực, tức sau khi trừ lạm phát.</p>
+      <div class="formula">Lãi suất thực = (1 + lãi suất danh nghĩa) ÷ (1 + lạm phát) − 1</div>
+      <p>Với lãi suất 6% và lạm phát 4%, lãi suất thực là khoảng 1,9%. Phép trừ thẳng 6 − 4 = 2 cho kết quả gần đúng khi các con số còn nhỏ.</p>
+      <h2>Vì sao cần nhìn theo sức mua</h2>
+      <ul>
+        <li>Ở mức lạm phát 4%/năm, 1 tỷ đồng sau 20 năm chỉ mua được lượng hàng tương đương khoảng 456 triệu hôm nay.</li>
+        <li>Mục tiêu dài hạn như nghỉ hưu hay học phí nên tính theo sức mua, nếu không sẽ đặt mục tiêu quá thấp.</li>
+        <li>Lạm phát chung là bình quân cả rổ hàng hoá. Học phí, y tế, nhà ở có thể tăng nhanh hơn mức bình quân.</li>
+      </ul>
+      <p>Ở trang Tổng quan, bật ô “Trừ lạm phát” để xem mọi kênh theo sức mua. Công cụ Mục tiêu tích luỹ cũng có cột tính theo sức mua.</p>
+
+  - slug: thue-va-phi
+    title: Thuế và phí khi đầu tư
+    summary: Những khoản trừ vào kết quả mà bảng lợi nhuận thường chưa tính.
+    updated: "2026-12-10"
+    html: |
+      <h2>Thuế thu nhập cá nhân</h2>
+      <table>
+        <tr><th>Khoản</th><th>Mức</th></tr>
+        <tr><td>Bán cổ phiếu, chứng chỉ quỹ niêm yết</td><td>0,1% trên giá trị bán mỗi lần, lãi hay lỗ đều nộp</td></tr>
+        <tr><td>Bán chứng chỉ quỹ mở nắm giữ từ 2 năm</td><td>Miễn thuế</td></tr>
+        <tr><td>Cổ tức tiền mặt</td><td>5%</td></tr>
+        <tr><td>Lợi tức được chia từ chứng chỉ quỹ mở</td><td>Giảm 50% số thuế phải nộp</td></tr>
+        <tr><td>Lãi tiền gửi ngân hàng</td><td>Miễn thuế</td></tr>
+        <tr><td>Chuyển nhượng tài sản số</td><td>0,1% trên giá chuyển nhượng mỗi lần</td></tr>
+        <tr><td>Bán vàng miếng</td><td>Luật quy định 0,1%; ngưỡng chịu thuế và thời điểm thu do Chính phủ quy định</td></tr>
+      </table>
+      <p>Các mức trên theo Luật Thuế thu nhập cá nhân số 109/2025/QH15, hiệu lực từ 01/7/2026. Đây là tóm tắt để tham khảo; trường hợp cụ thể hãy hỏi cơ quan thuế hoặc người làm thuế chuyên nghiệp.</p>
+      <h2>Phí</h2>
+      <ul>
+        <li><b>Phí môi giới chứng khoán:</b> mỗi công ty một biểu phí, tính trên giá trị mỗi lệnh mua và bán.</li>
+        <li><b>Phí quỹ mở:</b> phí quản lý trừ vào NAV; phí mua, phí bán trả theo giao dịch.</li>
+        <li><b>Chênh lệch mua bán:</b> với vàng và ngoại tệ, giá mua vào và bán ra của cửa hàng, ngân hàng chênh nhau; khoản chênh này là chi phí ngay khi bạn mua.</li>
+      </ul>
+      <p>Mua đi bán lại càng nhiều thì thuế và phí càng ăn vào kết quả. Công cụ “Phí và thuế của một vòng mua bán” tính giá bán hoà vốn sau các khoản này.</p>
+
+  - slug: doc-so-lieu-qua-khu
+    title: Đọc số liệu quá khứ cho tỉnh táo
+    summary: Bốn cái bẫy khiến bảng thành tích trông đẹp hơn thực tế.
+    updated: "2026-12-10"
+    html: |
+      <h2>1. Thiên lệch sống sót</h2>
+      <p>Bảng xếp hạng chỉ có những quỹ và doanh nghiệp còn tồn tại. Quỹ kém đã giải thể, cổ phiếu tệ đã huỷ niêm yết đều biến mất khỏi số liệu, kéo mức bình quân lên.</p>
+      <h2>2. Chọn mốc thời gian</h2>
+      <p>Đo từ đáy lên đỉnh thì kênh nào cũng xuất sắc. Một con số lợi nhuận chỉ có nghĩa khi biết nó tính từ ngày nào đến ngày nào. Hãy thử nhiều mốc bắt đầu khác nhau.</p>
+      <h2>3. Nhìn kết quả rồi kể chuyện</h2>
+      <p>Sau khi một tài sản tăng mạnh, luôn có lời giải thích nghe rất hợp lý. Lời giải thích đến sau không chứng tỏ có thể đoán trước.</p>
+      <h2>4. Thành tích ngắn</h2>
+      <p>Một quỹ mới hai năm tuổi đứng đầu bảng có thể chỉ vì gặp đúng giai đoạn hợp với phong cách của nó. Cần nhiều năm, qua cả lúc thị trường xấu, mới tách được năng lực khỏi may mắn.</p>
+      <h2>Vậy số liệu quá khứ dùng để làm gì</h2>
+      <ul>
+        <li>Hiểu tính cách của từng kênh: dao động cỡ nào, từng giảm sâu bao nhiêu, mất bao lâu để hồi.</li>
+        <li>Loại bỏ những kỳ vọng phi thực tế.</li>
+        <li>Kiểm tra lại những lời quảng cáo về mức sinh lời.</li>
+      </ul>
+      <p>Số liệu quá khứ là bản đồ địa hình, không phải dự báo thời tiết.</p>

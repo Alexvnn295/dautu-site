@@ -1,0 +1,118 @@
+pages:
+  - slug: phuong-phap
+    title: Phương pháp và nguồn dữ liệu
+    updated: "2026-12-10"
+    html: |
+      <p>Mọi con số trên trang được tính tự động từ dữ liệu giá cuối ngày bằng mã nguồn công khai. Trang này nói rõ từng chỉ số được tính thế nào, lấy từ đâu và có giới hạn gì.</p>
+      <h2>Cách tính</h2>
+      <table>
+        <tr><th>Chỉ số</th><th>Cách tính</th></tr>
+        <tr><td>Lợi nhuận 1 tuần đến 10 năm</td><td>Giá cuối chia cho giá của phiên gần nhất tính đến đúng mốc lùi lại, trừ 1. Nếu quanh mốc đó không có số liệu thì để trống.</td></tr>
+        <tr><td>Bình quân mỗi năm</td><td>Lợi nhuận kép: (giá cuối ÷ giá đầu)<sup>1/số năm</sup> − 1. Chỉ tính khi đủ từ 1 năm số liệu.</td></tr>
+        <tr><td>Biến động</td><td>Độ lệch chuẩn của lợi nhuận log từng kỳ, nhân căn bậc hai số kỳ trong năm (252 phiên, 52 tuần hoặc 12 tháng).</td></tr>
+        <tr><td>Sụt giảm sâu nhất</td><td>Mức giảm lớn nhất từ một đỉnh xuống đáy sau đó, trên toàn bộ lịch sử có được.</td></tr>
+        <tr><td>Sharpe 3 năm</td><td>(Lợi nhuận kỳ bình quân − lãi suất tiền gửi quy về kỳ) ÷ độ lệch chuẩn, quy năm.</td></tr>
+        <tr><td>Beta 1 năm</td><td>Hiệp phương sai lợi nhuận ngày của cổ phiếu với VN-Index chia phương sai của VN-Index.</td></tr>
+        <tr><td>Vị trí trong nhóm (0–100)</td><td>Thứ hạng phần trăm của mã trong rổ theo dõi theo từng tiêu chí. Định giá: nghịch đảo P/E, nghịch đảo P/B, tỷ suất cổ tức. Hiệu quả: ROE, ROA. Đà giá: lợi nhuận 12 tháng bỏ tháng gần nhất. Ổn định: biến động 1 năm, thấp hơn thì hạng cao hơn.</td></tr>
+        <tr><td>Nhóm quỹ bình quân</td><td>Trung bình cộng lợi nhuận tháng của các quỹ cùng loại có số liệu trong tháng đó, cần ít nhất 3 quỹ.</td></tr>
+        <tr><td>Kênh tiền gửi</td><td>Gửi rồi tái tục theo lãi suất tiền gửi bình quân của từng năm, ghép lãi hằng tháng. Năm chưa có số liệu dùng mức của năm gần nhất; năm hiện tại dùng lãi suất tham chiếu ghi ở dải số liệu đầu trang.</td></tr>
+        <tr><td>Kỳ 1, 3, 5, 10 năm của các kênh</td><td>Kênh có số liệu ngày tính đúng theo ngày. Kênh chỉ có số liệu tháng (tiền gửi, nhóm quỹ bình quân) thì mốc đầu kỳ rơi giữa hai cuối tháng được nội suy theo lãi kép, để kỳ đo dài đúng số năm ghi trên cột.</td></tr>
+      </table>
+      <h2>Nguồn dữ liệu</h2>
+      <ul>
+        <li><b>Giá cổ phiếu và chỉ số:</b> bảng giá công khai của công ty chứng khoán Vietcap; dự phòng DNSE Entrade và VNDirect.</li>
+        <li><b>Chỉ số cơ bản của doanh nghiệp:</b> Vietcap, một phần qua bộ dữ liệu mở của dự án vnstock-js.</li>
+        <li><b>Phân ngành:</b> 24 nhóm ngành theo cách gọi quen thuộc ở Việt Nam, ghép từ mã ICB theo bảng mở của dự án dlck-vn.</li>
+        <li><b>NAV và danh mục quỹ mở:</b> số liệu các công ty quản lý quỹ công bố, tổng hợp qua Fmarket.</li>
+        <li><b>Vàng:</b> giá niêm yết của Bảo Tín Minh Châu hoặc GiaVang.net; chuỗi dài hạn dùng giá vàng thế giới quy đổi theo tỷ giá cho tới khi tích luỹ đủ giá trong nước.</li>
+        <li><b>Tỷ giá:</b> Vietcombank (niêm yết trong ngày) và Yahoo Finance (lịch sử).</li>
+        <li><b>Lãi suất tiền gửi và lạm phát theo năm:</b> World Bank Open Data, giấy phép CC BY 4.0.</li>
+        <li><b>Bitcoin:</b> dữ liệu thị trường công khai của Binance.</li>
+        <li><b>Thời tiết cho giao diện:</b> dự báo của Viện Khí tượng Na Uy (MET Norway), giấy phép CC BY 4.0. Chỉ dùng để chọn màu giao diện, không dùng trong bất kỳ phép tính nào.</li>
+      </ul>
+      <p>Quyền đối với dữ liệu thuộc về từng nguồn. Trang chỉ hiển thị số liệu cuối ngày và các phép tính dẫn xuất, kèm tên nguồn. Nếu bạn là chủ sở hữu dữ liệu và muốn điều chỉnh cách hiển thị, hãy liên hệ {% if site.contact %}qua <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>{% else %}qua kho mã nguồn{% endif %}.</p>
+      <h2>Giới hạn cần biết</h2>
+      <ul>
+        <li>VN-Index là chỉ số giá nên chưa cộng cổ tức tiền mặt; lợi nhuận thực nhận của người nắm giữ cổ phiếu thường cao hơn một ít.</li>
+        <li>Nhóm quỹ bình quân chỉ gồm quỹ còn hoạt động. Quỹ đã giải thể không còn trong số liệu, nên con số bình quân thường đẹp hơn thực tế của cả nhóm.</li>
+        <li>Chưa trừ phí mua bán, thuế và chênh lệch giá mua bán, trừ khi công cụ ghi rõ là có.</li>
+        <li>Giá có thể đã được nguồn điều chỉnh theo cổ tức, chia tách. Các phiên biến động vượt biên độ được ghi ở trang Trạng thái dữ liệu.</li>
+        <li>Thiếu số liệu thì ô để trống. Trang không ước đoán để lấp chỗ trống.</li>
+      </ul>
+      <h2>Giao diện theo mùa và thời tiết</h2>
+      <p>Màu nhấn và nền trang đổi theo mùa của miền bạn chọn (miền Bắc: xuân, hạ, thu, đông; miền Nam: mùa khô tháng 12–4, mùa mưa tháng 5–11; dịp Tết từ 14 ngày trước mùng 1 tới Rằm tháng Giêng) và theo dự báo ban ngày (6–18 giờ) của TP.HCM hoặc Hà Nội: có dông thì là dông, mưa từ 1 mm trở lên là mưa, quá nửa số giờ trời quang là nắng, còn lại là nhiều mây. Không có dự báo cho đúng hôm nay thì chỉ đổi theo mùa.</p>
+      <p>Màu tăng, màu giảm, màu từng chuỗi trên biểu đồ và màu bảng điện không bao giờ đổi theo giao diện, để cùng một con số luôn được đọc theo cùng một cách. Mọi bộ màu đều được kiểm tra tự động đạt độ tương phản tối thiểu 4,5:1 theo chuẩn WCAG AA. Bạn có thể chuyển về giao diện cổ điển bằng nút ở góc trên trang.</p>
+      <h2>Lịch cập nhật</h2>
+      <p>Dữ liệu được lấy lại mỗi ngày làm việc sau giờ đóng cửa. Trước khi xuất bản, mỗi lượt chạy tự kiểm tra thứ tự ngày, giá âm, khoảng trống, độ mới và cấu trúc tệp; lượt nào không đạt thì trang giữ nguyên bản trước đó.</p>
+
+  - slug: mien-tru
+    title: Miễn trừ trách nhiệm
+    updated: "2026-12-10"
+    html: |
+      <h2>Trang này là gì</h2>
+      <p>Một nơi tra cứu dữ liệu, thử phép tính và đọc kiến thức về các kênh đầu tư tại Việt Nam. Nội dung dành cho việc tự tìm hiểu.</p>
+      <h2>Trang này không làm gì</h2>
+      <ul>
+        <li>Trang không đưa ra khuyến nghị mua, bán hay nắm giữ bất kỳ chứng khoán nào, vì theo Luật Chứng khoán đó là hoạt động tư vấn đầu tư, chỉ tổ chức được Ủy ban Chứng khoán Nhà nước cấp phép mới được làm.</li>
+        <li>Không quản lý tiền, không nhận uỷ thác, không mở tài khoản giao dịch.</li>
+        <li>Không hứa hẹn mức sinh lời nào. Bảng xếp hạng và vị trí phần trăm là thống kê trên số liệu quá khứ, không phải đánh giá triển vọng.</li>
+      </ul>
+      <h2>Về số liệu</h2>
+      <p>Số liệu lấy tự động từ các nguồn công khai, có thể chậm, thiếu hoặc sai. Trước khi quyết định bất cứ điều gì liên quan đến tiền, hãy đối chiếu với nguồn chính thức: sở giao dịch chứng khoán, công ty chứng khoán của bạn, công ty quản lý quỹ, ngân hàng.</p>
+      <h2>Về trách nhiệm</h2>
+      <p>Mỗi người có hoàn cảnh tài chính, mục tiêu và mức chịu rủi ro khác nhau. Quyết định đầu tư là của bạn và bạn chịu trách nhiệm về kết quả. Nếu cần lời khuyên cho trường hợp riêng, hãy tìm đến tổ chức và người hành nghề có giấy phép.</p>
+      <h2>Quảng cáo và liên kết giới thiệu</h2>
+      {% if money.affiliates %}
+      <p>Trang có một số liên kết giới thiệu tới: {{ money.affiliates | map(attribute="name") | join(", ") }}. Mỗi liên kết mang nhãn “Liên kết giới thiệu” ngay tại chỗ. Nếu bạn đăng ký qua đó, người làm trang có thể nhận hoa hồng từ đối tác; bạn không phải trả thêm gì. Việc này không làm thay đổi cách tính hay thứ tự của bất kỳ bảng số liệu nào, và liên kết giới thiệu không phải là lời khuyên chọn đối tác đó.</p>
+      {% else %}
+      <p>Hiện trang không đặt quảng cáo và không dùng liên kết giới thiệu. Nếu sau này có, mỗi liên kết sẽ mang nhãn “Liên kết giới thiệu” ngay tại chỗ, và việc trang nhận hoa hồng không làm thay đổi cách tính hay thứ tự của bất kỳ bảng số liệu nào.</p>
+      {% endif %}
+
+  - slug: quyen-rieng-tu
+    title: Quyền riêng tư
+    updated: "2026-12-10"
+    html: |
+      <p>Trang được thiết kế để không cần biết bạn là ai.</p>
+      <ul>
+        <li><b>Không tài khoản, không biểu mẫu.</b> Trang không thu họ tên, email, số điện thoại.</li>
+        {% if money.analytics %}
+        <li><b>Đếm lượt xem không cookie.</b> Trang dùng một công cụ đếm lượt xem của {{ money.analytics.host }}. Công cụ này không đặt cookie, không lập hồ sơ cá nhân và không theo bạn sang trang khác; nó chỉ cho biết trang nào được xem bao nhiêu lần. Phông chữ và thư viện biểu đồ được đặt ngay trên máy chủ của trang.</li>
+        {% elif standalone %}
+        <li><b>Không cookie theo dõi, không công cụ đo lường của bên thứ ba.</b> Bản xem trong Claude nạp thư viện vẽ biểu đồ từ cdn.jsdelivr.net; ngoài ra trang không gọi sang bên nào khác.</li>
+        {% else %}
+        <li><b>Không cookie theo dõi, không công cụ đo lường của bên thứ ba.</b> Phông chữ và thư viện biểu đồ được đặt ngay trên máy chủ của trang nên trình duyệt của bạn không phải gọi sang bên nào khác.</li>
+        {% endif %}
+        <li><b>Giao diện theo thời tiết không cần vị trí của bạn.</b> Dự báo được tải sẵn khi máy chủ dựng trang, cho hai thành phố cố định; trình duyệt không hỏi vị trí và không gọi dịch vụ thời tiết. Lựa chọn giao diện của bạn chỉ lưu trong trình duyệt.</li>
+        <li><b>Danh mục chỉ nằm trên máy bạn.</b> Những gì bạn nhập ở trang Danh mục được lưu trong bộ nhớ của chính trình duyệt đó. Trang không nhận được và không thể khôi phục giúp bạn; hãy tự giữ bản lưu.</li>
+        {% if standalone %}
+        <li><b>Nơi lưu trữ.</b> Bản này chạy dưới dạng một trang trong Claude; việc ghi nhận truy cập theo chính sách của Anthropic.</li>
+        {% else %}
+        <li><b>Nhật ký máy chủ.</b> Trang chạy trên GitHub Pages. Như mọi dịch vụ lưu trữ, GitHub ghi lại địa chỉ IP và thời điểm truy cập theo chính sách riêng của họ.</li>
+        {% endif %}
+      </ul>
+      <p>Nếu sau này trang thêm bản tin email, quảng cáo hoặc công cụ có cookie, trang này sẽ được cập nhật trước, và phần nào cần sự đồng ý của bạn thì sẽ hỏi rõ theo Luật Bảo vệ dữ liệu cá nhân.</p>
+
+  - slug: gioi-thieu
+    title: Giới thiệu
+    updated: "2026-12-10"
+    html: |
+      <p>Trang do Trieu Cao – Alex xây dựng như một dự án cá nhân, xuất phát từ nhu cầu rất cụ thể: muốn so sánh các kênh giữ tiền bằng số liệu thay vì bằng cảm giác hay lời truyền miệng.</p>
+      <h2>Có gì ở đây</h2>
+      <ul>
+        <li>So sánh cổ phiếu, quỹ mở, tiết kiệm, vàng, đô la trên cùng một mốc thời gian.</li>
+        <li>Bảng quỹ mở và bộ lọc cổ phiếu với các chỉ số tính sẵn.</li>
+        <li>Công cụ tính lãi kép, mua định kỳ, phí và thuế; sổ ghi danh mục riêng tư.</li>
+        <li>Bài giải thích ngắn về các khái niệm tài chính thường gặp.</li>
+      </ul>
+      <h2>Nguyên tắc</h2>
+      <ul>
+        <li>Số liệu trước, nhận định sau. Mỗi con số đều ghi nguồn và ngày.</li>
+        <li>Thiếu dữ liệu thì để trống.</li>
+        <li>Cách tính và mã nguồn đều công khai để ai cũng kiểm tra được.</li>
+        <li>Không lời mách mua bán, không hứa hẹn lợi nhuận.</li>
+      </ul>
+      {% if site.contact %}
+      <p>Góp ý, báo lỗi số liệu hoặc yêu cầu liên quan đến dữ liệu xin gửi về <a href="mailto:{{ site.contact }}">{{ site.contact }}</a> hoặc mục Issues của kho mã nguồn (liên kết ở cuối trang).</p>
+      {% else %}
+      <p>Góp ý, báo lỗi số liệu hoặc yêu cầu liên quan đến dữ liệu xin gửi qua mục Issues của kho mã nguồn (liên kết ở cuối trang).</p>
+      {% endif %}
