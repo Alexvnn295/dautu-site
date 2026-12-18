@@ -1,0 +1,76 @@
+{
+ "generatedAt": "2026-12-05",
+ "count": 5,
+ "ratios": [
+  {
+   "symbol": "A32",
+   "period": "2025Q5",
+   "roe": 0.2251526455,
+   "roa": 0.1030807167,
+   "roic": 0.1823270121,
+   "grossMargin": 0.1034446392,
+   "ebitMargin": 0.0540901608,
+   "currentRatio": 1.4322579575,
+   "quickRatio": 0.8405227796,
+   "debtToEquity": 1.128366262,
+   "dividendYield": 0.0871080139,
+   "shares": 6800000
+  },
+  {
+   "symbol": "AAA",
+   "period": "2026Q3",
+   "roe": 0.1034526342,
+   "roa": 0.0433233755,
+   "roic": 0.0639858159,
+   "grossMargin": 0.1584016797,
+   "ebitMargin": 0.0673483969,
+   "currentRatio": 1.3133810977,
+   "quickRatio": 1.0738561015,
+   "debtToEquity": 1.1168180251,
+   "dividendYield": 0,
+   "shares": 393742730
+  },
+  {
+   "symbol": "FPT",
+   "period": "2026Q3",
+   "roe": 0.2601821724,
+   "roa": 0.1346453811,
+   "roic": 0.1487764042,
+   "grossMargin": 0.3292427114,
+   "ebitMargin": 0.1497338181,
+   "currentRatio": 1.6546066826,
+   "quickRatio": 1.5838754482,
+   "debtToEquity": 0.7105029732,
+   "dividendYield": 0.0213675214,
+   "shares": 1885727648
+  },
+  {
+   "symbol": "HPG",
+   "period": "2026Q3",
+   "roe": 0.1968978548,
+   "roa": 0.1016905758,
+   "roic": 0.1197770406,
+   "grossMargin": 0.1717343616,
+   "ebitMargin": 0.1412780386,
+   "currentRatio": 1.110134334,
+   "quickRatio": 0.6534640948,
+   "debtToEquity": 0.895118623,
+   "dividendYield": 0,
+   "shares": 8442964520
+  },
+  {
+   "symbol": "VCB",
+   "period": "2026Q3",
+   "roe": 0.1735714937,
+   "roa": 0.0161402843,
+   "roic": 0,
+   "grossMargin": 0.6652261266,
+   "ebitMargin": 0,
+   "currentRatio": 0,
+   "quickRatio": 0,
+   "debtToEquity": 9.5706053794,
+   "dividendYield": 0,
+   "shares": 8355675094
+  }
+ ]
+}
