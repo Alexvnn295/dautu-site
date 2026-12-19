@@ -838,8 +838,24 @@ def test_preview_build_shows_only_real_numbers(browser, tmp_path):
             body = page.locator("body").inner_text()
             assert "Dữ liệu mẫu" not in body and "mô phỏng" not in body.lower() and "Công ty mẫu" not in body
             import yaml
+            from tests.e2e.fmt_vn import vn_num
             vni = yaml.safe_load(open("config/snapshot.yaml", encoding="utf-8"))["indices"][0]["last"]
             assert "Bản xem trước" in body and f"{vni:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") in body
+            snap = yaml.safe_load(open("config/snapshot.yaml", encoding="utf-8"))
+            det = [r for r in snap["sessions"] if "value" in r]
+            rows = page.locator("#sessions table tbody tr")                     # bảng các phiên: mới nhất ở trên
+            assert rows.count() == len(det)
+            first = rows.nth(0).inner_text()
+            last = det[-1]
+            assert last["date"][8:10] + "/" + last["date"][5:7] in first and vn_num(last["vnindex"], 2) in first
+            assert ("mua ròng" if last["foreign"] > 0 else "bán ròng") + " " + vn_num(abs(last["foreign"])) + " tỷ" in first
+            assert page.locator("#sessions canvas").count() >= 2                 # đường VN-Index và cột khối ngoại đã vẽ
+            assert f"{last['adv']} tăng" in s.text("#session-today") and f"{last['dec']} giảm" in s.text("#session-today")
+            gold = s.text("#gold")
+            world = snap["gold_world"]["usd_oz"] * 37.5 / 31.1034768 * snap["usd"]["sell"]
+            assert vn_num(round(world / 1e6, 1), 1) + " triệu/lượng" in gold
+            assert vn_num(round((snap["gold"]["sell"] - world) / 1e6, 1), 1) in gold
+            assert any(c.startswith("Vàng thế giới") for c in s.texts("#board .cell"))
             visible = [a.inner_text() for a in page.locator(".nav a").all() if a.is_visible()]
             assert visible == ["Tổng quan", "Công cụ", "Danh mục", "Kiến thức"]
             for name in ("quy-mo", "co-phieu", "kenh-dau-tu", "co-phieu-M01"):
