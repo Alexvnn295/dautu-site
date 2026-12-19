@@ -300,3 +300,9 @@ body { background-color: var(--plane);
 :root[data-theme="dark"] { --art-save: #93b2ec; --art-gold: #e3b64c; --art-usd: #6fc5bd; --art-fund: #b6a2f2; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --art-save: #93b2ec; --art-gold: #e3b64c; --art-usd: #6fc5bd; --art-fund: #b6a2f2; } }
 @media (max-width: 860px) { .view > header.hero { grid-template-columns: 1fr; } .hero-art { max-width: 430px; } }
+
+/* Độ rộng phiên: tăng / đứng giá / giảm, cách nhau khe 2px. */
+.breadth { display: flex; gap: 2px; height: 10px; margin-top: 10px; }
+.breadth > span { border-radius: 3px; min-width: 2px; }
+.breadth .br-up { background: var(--up); } .breadth .br-down { background: var(--down); } .breadth .br-ref { background: var(--muted-series); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }

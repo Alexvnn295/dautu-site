@@ -28,6 +28,8 @@ pages:
         <li><b>Tỷ giá:</b> Vietcombank (niêm yết trong ngày) và Yahoo Finance (lịch sử).</li>
         <li><b>Lãi suất tiền gửi và lạm phát theo năm:</b> World Bank Open Data, giấy phép CC BY 4.0.</li>
         <li><b>Bitcoin:</b> dữ liệu thị trường công khai của Binance.</li>
+        <li><b>Bản xem trước (số liệu nhập tay):</b> chỉ số, giá trị khớp lệnh, khối ngoại và độ rộng từng phiên lấy từ bản tin cuối ngày có ghi nguồn; mỗi lần cập nhật được kiểm tra chéo tự động (đóng cửa phiên sau trừ phiên trước phải khớp điểm thay đổi đã công bố, không phiên nào vượt biên độ ±7%). Lệch là không xuất bản.</li>
+        <li><b>Vàng thế giới quy đổi:</b> giá USD/ounce × 1,20565 ounce mỗi lượng (37,5 g ÷ 31,1035 g) × giá bán USD của ngân hàng; chưa gồm thuế, phí gia công, vận chuyển.</li>
         <li><b>Thời tiết cho giao diện:</b> dự báo của Viện Khí tượng Na Uy (MET Norway), giấy phép CC BY 4.0. Chỉ dùng để chọn màu giao diện, không dùng trong bất kỳ phép tính nào.</li>
       </ul>
       <p>Quyền đối với dữ liệu thuộc về từng nguồn. Trang chỉ hiển thị số liệu cuối ngày và các phép tính dẫn xuất, kèm tên nguồn. Nếu bạn là chủ sở hữu dữ liệu và muốn điều chỉnh cách hiển thị, hãy liên hệ {% if site.contact %}qua <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>{% else %}qua kho mã nguồn{% endif %}.</p>
