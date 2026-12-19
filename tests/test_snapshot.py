@@ -49,3 +49,44 @@ def test_hide_demo_strips_every_demo_number_and_keeps_real_snapshot(packs):
     assert meta["asof"] == "2026-12-11" and meta["notes"] == [] and meta["health"] == {}
     demo_close = packs["stocks.json"]["rows"][0]["price"]
     assert str(demo_close) not in json.dumps(p, ensure_ascii=False)        # không còn con số mẫu nào lọt ra
+
+
+def test_repo_snapshot_passes_internal_checks():
+    snap = snapshot.load(ROOT)
+    assert snapshot.check(snap) == []                          # phiên cuối khớp dải giá, hiệu hai phiên khớp điểm thay đổi
+    b = snapshot.board(snap)
+    dates = [r["date"] for r in b["sessions"]]
+    assert dates == sorted(dates) and dates[-1] == snap["asof"]
+
+
+def test_sessions_and_checks_catch_typos():
+    snap = {"asof": "2026-12-18", "indices": [{"key": "VNINDEX", "name": "VN-Index", "last": 1643.33, "pts_1d": -5.30}],
+            "sessions": [{"date": "2026-12-18", "vnindex": 1643.33}, {"date": "2026-12-17", "vnindex": 1648.63}]}
+    rows = snapshot.sessions(snap)
+    assert [r["date"] for r in rows] == ["2026-12-17", "2026-12-18"] and rows[1]["pts"] == -5.30
+    assert rows[1]["chg"] == pytest.approx(-5.30 / 1648.63) and "pts" not in rows[0]
+    assert snapshot.check(snap) == []
+    bad = copy.deepcopy(snap); bad["sessions"][1]["vnindex"] = 1684.63          # đảo chữ số
+    assert any("điểm thay đổi" in e for e in snapshot.check(bad))
+    bad = copy.deepcopy(snap); bad["asof"] = "2026-12-19"
+    assert any("khác ngày" in e for e in snapshot.check(bad))
+    bad = copy.deepcopy(snap); bad["sessions"].append({"date": "2026-12-16", "vnindex": 1400.0})
+    assert any("biên độ" in e for e in snapshot.check(bad))
+
+
+def test_world_gold_conversion_and_premium():
+    snap = {"gold": {"buy": 131.5e6, "sell": 135.5e6}, "usd": {"buy": 25850, "sell": 26260},
+            "gold_world": {"usd_oz": 3695, "chg_1d": 34, "date": "2026-12-18"}}
+    w = snapshot.world_gold(snap)
+    expect = 3695 * 37.5 / 31.1034768 * 26260                 # 1 lượng = 37,5 g; 1 ounce = 31,1034768 g
+    assert w["vnd_luong"] == pytest.approx(expect, abs=500) and w["premium"] == pytest.approx(135.5e6 - expect, abs=1000)
+    assert snapshot.world_gold({"gold_world": {"usd_oz": 3695}})["usd_oz"] == 3695.0      # thiếu tỷ giá: không quy đổi
+    assert snapshot.world_gold({}) is None
+    assert snapshot.board(snap)["spot"]["gold_world"]["premium"] == w["premium"]
+
+
+def test_cli_refuses_inconsistent_snapshot(tmp_path, monkeypatch):
+    from dautu import cli
+    bad = snapshot.load(ROOT); bad["sessions"][-1]["vnindex"] += 1
+    monkeypatch.setattr(snapshot, "load", lambda root: bad)
+    assert cli.main(["build", "--mode", "demo", "--snapshot", "--out", str(tmp_path / "x")]) == 2

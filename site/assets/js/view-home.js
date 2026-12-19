@@ -92,9 +92,26 @@
     return el("div", {}, [controls, el("div", { class: "grid2" }, [chartBox, listBox]), el("div", { style: { "margin-top": "10px" } }, noteBox)]);
   }
 
+  function isoDay(iso) { return Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / DT.DAY; }
+  function bn(x) { return fmt.num(x, 0) + " tỷ"; }
+  function signedBn(x) { return x == null ? "—" : (x > 0 ? "mua ròng " : x < 0 ? "bán ròng " : "") + fmt.num(Math.abs(x), 0) + " tỷ"; }
+
+  // Độ rộng phiên: thanh ba đoạn tăng / đứng giá / giảm, có số và chữ để không phụ thuộc màu.
+  function breadthBar(r) {
+    var n = r.adv + r.dec + (r.unch || 0) || 1;
+    function seg(v, cls, label) { return el("span", { class: "br-" + cls, style: { flex: v / n + " 1 0" }, title: label + ": " + v + " mã" }); }
+    return el("div", {}, [
+      el("div", { class: "breadth", role: "img", "aria-label": r.adv + " mã tăng, " + (r.unch || 0) + " mã đứng giá, " + r.dec + " mã giảm trên HOSE" },
+        [seg(r.adv, "up", "Tăng"), seg(r.unch || 0, "ref", "Đứng giá"), seg(r.dec, "down", "Giảm")]),
+      el("div", { class: "row small num", style: { "justify-content": "space-between", "margin-top": "6px" } }, [
+        el("span", { class: "up", text: "▲ " + r.adv + " tăng" }), el("span", { class: "muted", text: (r.unch || 0) + " đứng giá" }),
+        el("span", { class: "down", text: "▼ " + r.dec + " giảm" })])]);
+  }
+
   function boardSection(board) {
     // Bản dựng có số liệu thật nhập tay: chỉ hiện con số thật, không ghép với chuỗi lịch sử mẫu.
     var sec = el("section", { class: "sec" }, el("h2", { text: "Thị trường cổ phiếu" }));
+    var sess = board.sessions || [], COL = { VNINDEX: "vnindex", VN30: "vn30", HNX: "hnx", UPCOM: "upcom" };
     var tiles = el("div", { class: "grid-auto" });
     board.indices.forEach(function (ix) {
       var rows = [
@@ -103,11 +120,72 @@
         el("div", { class: "dl" }, [DT.delta(ix.chg_1d, 2), el("span", { class: "muted", text: "  ·  " + (ix.pts_1d >= 0 ? "+" : "−") + fmt.num(Math.abs(ix.pts_1d), 2) + " điểm" })])
       ];
       if (ix.ytd != null) rows.push(el("div", { class: "dl", style: { "margin-top": "6px" } }, [el("span", { class: "muted", text: "Từ đầu năm " }), DT.delta(ix.ytd, 1, { arrow: false })]));
+      var pts = sess.filter(function (r) { return r[COL[ix.key]] != null; });
+      if (pts.length > 2) {
+        rows.push(DT.spark(pts.map(function (r) { return r[COL[ix.key]]; })));
+        rows.push(el("div", { class: "small muted", text: pts.length + " phiên từ " + fmt.date(pts[0].date) }));
+      }
       tiles.appendChild(el("div", { class: "tile", "data-index": ix.key }, rows));
     });
     sec.appendChild(tiles);
-    sec.appendChild(el("p", { class: "note", style: { "margin-top": "12px" }, text: "Giá đóng cửa phiên " + fmt.date(board.asof) + ". Biểu đồ xu hướng, biên độ 52 tuần và độ rộng thị trường sẽ hiện khi trang chạy dữ liệu tự động hằng ngày." }));
+    var last = sess.filter(function (r) { return r.value != null; }).slice(-1)[0];
+    if (last) {
+      var avg = sess.filter(function (r) { return r.value != null; }), avgV = avg.reduce(function (a, r) { return a + r.value; }, 0) / avg.length;
+      sec.appendChild(el("div", { class: "grid-auto", id: "session-today", style: { "margin-top": "14px" } }, [
+        el("div", { class: "tile" }, [el("div", { class: "lab", text: "Giá trị khớp lệnh HOSE · " + fmt.date(last.date) }), el("div", { class: "val num", text: bn(last.value) }),
+          el("div", { class: "dl" }, [DT.delta(last.value / avgV - 1, 0, { arrow: false }), el("span", { class: "muted", text: " so với bình quân " + avg.length + " phiên" })])]),
+        el("div", { class: "tile" }, [el("div", { class: "lab", text: "Khối ngoại trên HOSE · " + fmt.date(last.date) }),
+          el("div", { class: "val num " + (last.foreign > 0 ? "up" : last.foreign < 0 ? "down" : ""), text: (last.foreign > 0 ? "+" : last.foreign < 0 ? "−" : "") + bn(Math.abs(last.foreign)) }),
+          el("div", { class: "dl muted", text: last.foreign > 0 ? "Mua ròng" : last.foreign < 0 ? "Bán ròng" : "Cân bằng" })]),
+        el("div", { class: "tile" }, [el("div", { class: "lab", text: "Độ rộng HOSE · " + fmt.date(last.date) }), breadthBar(last)])]));
+    }
+    sec.appendChild(el("p", { class: "note", style: { "margin-top": "12px" }, text: "Giá đóng cửa phiên " + fmt.date(board.asof) + ". Biên độ 52 tuần, bảng mã và quỹ sẽ hiện khi trang chạy dữ liệu tự động hằng ngày." }));
     return sec;
+  }
+
+  // Diễn biến các phiên gần đây: đường VN-Index, cột khối ngoại, bảng chi tiết. Toàn bộ là số thật nhập tay.
+  function sessionsSection(board) {
+    var sess = board.sessions || [];
+    if (sess.length < 3) return null;
+    var det = sess.filter(function (r) { return r.value != null; });
+    var t = sess.map(function (r) { return isoDay(r.date); }), v = sess.map(function (r) { return r.vnindex; });
+    var sec = el("section", { class: "sec", id: "sessions" }, [el("h2", { text: "Các phiên gần đây" }),
+      el("p", { class: "lede", style: { "margin-bottom": "14px" }, text: "VN-Index " + sess.length + " phiên từ " + fmt.date(sess[0].date) + " đến " + fmt.date(sess[sess.length - 1].date) +
+        ": " + (v[v.length - 1] >= v[0] ? "tăng " : "giảm ") + fmt.num(Math.abs(v[v.length - 1] - v[0]), 2) + " điểm (" + fmt.pct(v[v.length - 1] / v[0] - 1, 2) + ")." })]);
+    var grid = el("div", { class: "grid2" });
+    grid.appendChild(DT.lineFigure({ title: "VN-Index đóng cửa từng phiên", sub: "Điểm", height: 280, area: true,
+      series: [{ name: "VN-Index", color: 1, t: t, v: v }], yFmt: function (x) { return fmt.num(x, 0); }, tipFmt: function (x) { return fmt.num(x, 2); },
+      table: function () { return { head: ["Phiên", "VN-Index", "Thay đổi"], rows: sess.slice().reverse().map(function (r) {
+        return [fmt.date(r.date), fmt.num(r.vnindex, 2), r.pts == null ? "—" : (r.pts >= 0 ? "+" : "−") + fmt.num(Math.abs(r.pts), 2)]; }) }; } }));
+    if (det.length >= 2) grid.appendChild(DT.barFigure({ title: "Khối ngoại mua, bán ròng trên HOSE", sub: "Tỷ đồng; dương là mua ròng", height: 280, polarity: true,
+      cats: det.map(function (r) { return r.date.slice(8, 10) + "/" + r.date.slice(5, 7); }), groups: [{ name: "Khối ngoại", values: det.map(function (r) { return r.foreign; }) }],
+      yFmt: function (x) { return fmt.num(x, 0); },
+      table: function () { return { head: ["Phiên", "Khối ngoại ròng"], rows: det.map(function (r) { return [fmt.date(r.date), signedBn(r.foreign)]; }) }; } }));
+    sec.appendChild(grid);
+    if (det.length) {
+      var sumF = det.reduce(function (a, r) { return a + r.foreign; }, 0);
+      sec.appendChild(el("div", { style: { "margin-top": "14px" } }, DT.plainTable({ head: ["Phiên", "VN-Index", "Thay đổi", "VN30", "HNX", "UPCoM", "GTGD HOSE", "Khối ngoại", "Tăng / giảm"],
+        rows: det.slice().reverse().map(function (r) {
+          return [fmt.date(r.date), fmt.num(r.vnindex, 2), r.chg == null ? "—" : DT.delta(r.chg, 2), fmt.num(r.vn30, 2), fmt.num(r.hnx, 2), fmt.num(r.upcom, 2),
+            bn(r.value), el("span", { class: r.foreign > 0 ? "up" : r.foreign < 0 ? "down" : "", text: signedBn(r.foreign) }), r.adv + " / " + r.dec];
+        }) })));
+      sec.appendChild(el("p", { class: "note", style: { "margin-top": "8px" }, text: "Cộng " + det.length + " phiên, khối ngoại " + signedBn(sumF) +
+        " trên HOSE. Giá trị khớp lệnh không gồm giao dịch thoả thuận. Đây là số liệu mô tả, không phải tín hiệu mua bán." }));
+    }
+    return sec;
+  }
+
+  // Vàng miếng trong nước so với giá thế giới quy đổi.
+  function goldSection(board) {
+    var g = board.spot && board.spot.gold, w = board.spot && board.spot.gold_world;
+    if (!g || !w || !w.vnd_luong) return null;
+    return el("section", { class: "sec", id: "gold" }, [el("h2", { text: "Vàng trong nước và thế giới" }),
+      el("div", { class: "grid-auto" }, [
+        DT.tile(g.name + " · bán ra", fmt.num(g.sell / 1e6, 1) + " triệu/lượng", el("span", { class: "muted", text: "Mua vào " + fmt.num(g.buy / 1e6, 1) + " triệu" })),
+        DT.tile("Vàng thế giới · " + fmt.date(w.date), fmt.num(w.usd_oz, 0) + " USD/ounce", w.chg_1d ? DT.delta(w.chg_1d / (w.usd_oz - w.chg_1d), 1) : null),
+        DT.tile("Thế giới quy đổi", fmt.num(w.vnd_luong / 1e6, 1) + " triệu/lượng", el("span", { class: "muted", text: "theo giá bán USD " + fmt.num(board.spot.usd.sell, 0) + " ₫" })),
+        DT.tile("Trong nước cao hơn", fmt.num(w.premium / 1e6, 1) + " triệu/lượng", el("span", { class: "muted", text: fmt.pct(w.premium / w.vnd_luong, 1, false) + " so với giá quy đổi" }))]),
+      el("p", { class: "note", style: { "margin-top": "10px" }, text: "Quy đổi: giá USD/ounce × 1,20565 ounce/lượng × giá bán USD, chưa gồm thuế, phí gia công và vận chuyển nên chênh lệch thực tế thấp hơn con số trên." })]);
   }
 
   function marketSection(market) {
@@ -152,6 +230,7 @@
           el("p", { class: "lede", text: "Chỉ số chứng khoán, vàng, đô la và lãi suất tiền gửi đã đối chiếu nguồn, cùng công cụ tính và kiến thức nền. Mỗi con số đều ghi ngày và nguồn." })]),
           DT.art.hero()]));
         root.appendChild(marketSection(market));
+        if (market.board) [sessionsSection(market.board), goldSection(market.board)].forEach(function (x) { if (x) root.appendChild(x); });
         root.appendChild(el("section", { class: "sec" }, [el("h2", { text: "Dùng ngay" }), el("div", { class: "alist" }, [
           ["#cong-cu", "Công cụ tính", "Lãi kép, phí và thuế một vòng mua bán, mục tiêu tích luỹ theo sức mua."],
           ["#danh-muc", "Danh mục của bạn", "Ghi khoản đầu tư, xem tỷ trọng và lãi lỗ; dữ liệu chỉ nằm trên máy bạn."],

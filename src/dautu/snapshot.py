@@ -34,7 +34,69 @@ def board(snap: dict) -> dict:
         spot["usd"] = dict(snap["usd"])
     if snap.get("deposit"):
         spot["deposit"] = dict(snap["deposit"])
-    return {"indices": idx, "spot": spot, "asof": str(snap.get("asof", "")), "real": True}
+    gw = world_gold(snap)
+    if gw:
+        spot["gold_world"] = gw
+    out = {"indices": idx, "spot": spot, "asof": str(snap.get("asof", "")), "real": True}
+    sess = sessions(snap)
+    if sess:
+        out["sessions"] = sess
+    return out
+
+
+OZ_PER_LUONG = 37.5 / 31.1034768                 # 1 lượng = 37,5 g; 1 ounce troy = 31,1034768 g
+
+
+def world_gold(snap: dict) -> dict | None:
+    """Vàng thế giới quy ra đồng/lượng theo giá bán USD, và chênh lệch với giá bán vàng miếng trong nước."""
+    gw, usd = snap.get("gold_world"), snap.get("usd")
+    if not gw or not gw.get("usd_oz"):
+        return None
+    out = {"usd_oz": float(gw["usd_oz"]), "chg_1d": float(gw.get("chg_1d") or 0.0), "date": str(gw.get("date", ""))}
+    if usd and usd.get("sell"):
+        vnd = out["usd_oz"] * OZ_PER_LUONG * float(usd["sell"])
+        out["vnd_luong"] = round(vnd, -3)
+        if snap.get("gold", {}).get("sell"):
+            out["premium"] = round(float(snap["gold"]["sell"]) - vnd, -3)
+    return out
+
+
+def sessions(snap: dict) -> list[dict]:
+    """Các phiên gần đây theo thứ tự thời gian, kèm điểm và % thay đổi của VN-Index so với phiên liền trước."""
+    rows = sorted((dict(r) for r in snap.get("sessions") or []), key=lambda r: str(r["date"]))
+    prev = None
+    for r in rows:
+        r["date"] = str(r["date"])
+        if prev is not None:
+            r["pts"] = round(r["vnindex"] - prev, 2)
+            r["chg"] = r["vnindex"] / prev - 1.0
+        prev = r["vnindex"]
+    return rows
+
+
+def check(snap: dict) -> list[str]:
+    """Đối chiếu nội bộ số liệu nhập tay; trả về danh sách lỗi (rỗng = ổn). Chạy trong kiểm thử và khi dựng."""
+    errs: list[str] = []
+    rows = sessions(snap)
+    idx = {r.get("key"): r for r in snap.get("indices") or []}
+    if rows:
+        last = rows[-1]
+        if last["date"] != str(snap.get("asof")):
+            errs.append(f"phiên cuối {last['date']} khác ngày số liệu {snap.get('asof')}")
+        v = idx.get("VNINDEX")
+        if v and abs(last["vnindex"] - float(v["last"])) > 0.005:
+            errs.append("VN-Index phiên cuối không khớp dải giá")
+        if v and len(rows) > 1 and abs(last["pts"] - float(v.get("pts_1d") or 0)) > 0.011:
+            errs.append("điểm thay đổi VN-Index không khớp hiệu hai phiên cuối")
+        for key, col in (("VN30", "vn30"), ("HNX", "hnx"), ("UPCOM", "upcom")):
+            if key in idx and col in last and abs(last[col] - float(idx[key]["last"])) > 0.005:
+                errs.append(f"{key} phiên cuối không khớp dải giá")
+        for r in rows:
+            if r.get("chg") is not None and abs(r["chg"]) > 0.07:
+                errs.append(f"{r['date']}: VN-Index đổi {r['chg']:.1%}, vượt biên độ ±7%")
+            if "adv" in r and min(r["adv"], r["dec"], r.get("unch", 0)) < 0:
+                errs.append(f"{r['date']}: số mã âm")
+    return errs
 
 
 HIDDEN = ("channels", "funds", "stocks")

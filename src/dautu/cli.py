@@ -38,7 +38,12 @@ def cmd_build(args) -> int:
     dropped = validate.drop_errors(ds, issues)
     packs = pipeline.analyze(ds, cfg)
     if args.snapshot:
-        snapshot.apply(packs, snapshot.load(root))
+        snap = snapshot.load(root)
+        bad = snapshot.check(snap) if snap else []
+        if bad:
+            print("[dautu] KHÔNG XUẤT BẢN: số liệu nhập tay lệch:", "; ".join(bad))
+            return 2
+        snapshot.apply(packs, snap)
     pack_issues = validate.check_packs(packs)
     packs["meta.json"]["quality"] = validate.summarize(issues + pack_issues)
     packs["meta.json"]["quality"]["dropped"] = dropped

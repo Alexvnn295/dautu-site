@@ -1,18 +1,35 @@
 # Số liệu thật cho dải giá trên cùng, nhập tay khi website chưa chạy dữ liệu tự động.
 # Chỉ dùng khi dựng với cờ --snapshot. Khi pipeline chạy dữ liệu thật thì bỏ cờ này.
-asof: "2026-12-14"
+asof: "2026-12-18"
 indices:
-  - {key: VNINDEX, name: "VN-Index", last: 1662.02, pts_1d: 1.92, prev_year_close: 1784.49}
-  - {key: VN30, name: "VN30", last: 1765.40, pts_1d: 9.44}
-  - {key: HNX, name: "HNX-Index", last: 228.32, pts_1d: 1.49}
-  - {key: UPCOM, name: "UPCoM-Index", last: 119.48, pts_1d: 0.24}
-gold: {name: "Vàng miếng SJC", buy: 131500000, sell: 135500000, chg_1d: -500000}
-usd: {buy: 25770, sell: 26180}
+  - {key: VNINDEX, name: "VN-Index", last: 1643.33, pts_1d: -5.30, prev_year_close: 1784.49}
+  - {key: VN30, name: "VN30", last: 1735.84, pts_1d: -8.39}
+  - {key: HNX, name: "HNX-Index", last: 239.75, pts_1d: 3.36}
+  - {key: UPCOM, name: "UPCoM-Index", last: 121.10, pts_1d: 0.69}
+gold: {name: "Vàng miếng SJC", buy: 131500000, sell: 135500000, chg_1d: 0}
+# Vàng thế giới (USD/ounce). Quy đổi ra đồng/lượng trong mã: 1 lượng = 37,5 g = 1,20565 ounce, theo giá bán USD bên dưới.
+gold_world: {usd_oz: 3695, chg_1d: 34, date: "2026-12-18"}
+usd: {buy: 25850, sell: 26260, date: "2026-12-17"}
 deposit: {rate_12m: 6.8}
+# Lịch sử phiên gần đây (đóng cửa VN-Index). Phiên nào có đủ chi tiết thì ghi thêm:
+# value = giá trị khớp lệnh HOSE (tỷ đồng, không gồm thoả thuận); foreign = khối ngoại mua(+)/bán(−) ròng trên HOSE (tỷ đồng);
+# adv/dec/unch = số mã tăng/giảm/đứng giá trên HOSE.
+sessions:
+  - {date: "2026-12-04", vnindex: 1659.55}
+  - {date: "2026-12-07", vnindex: 1657.80}
+  - {date: "2026-12-08", vnindex: 1642.96}
+  - {date: "2026-12-09", vnindex: 1671.98}
+  - {date: "2026-12-10", vnindex: 1672.03}
+  - {date: "2026-12-11", vnindex: 1660.10}
+  - {date: "2026-12-14", vnindex: 1662.02, vn30: 1765.40, hnx: 228.32, upcom: 119.48, value: 7784.15, foreign: -385.40, adv: 155, dec: 161, unch: 65}
+  - {date: "2026-12-15", vnindex: 1659.18, vn30: 1769.14, hnx: 226.35, upcom: 119.93, value: 7537.92, foreign: 89.03, adv: 169, dec: 143, unch: 63}
+  - {date: "2026-12-16", vnindex: 1657.60, vn30: 1757.91, hnx: 230.83, upcom: 120.30, value: 8080.73, foreign: -585.06, adv: 202, dec: 122, unch: 53}
+  - {date: "2026-12-17", vnindex: 1648.63, vn30: 1744.23, hnx: 236.39, upcom: 120.41, value: 7256.65, foreign: -744.11, adv: 137, dec: 167, unch: 68}
+  - {date: "2026-12-18", vnindex: 1643.33, vn30: 1735.84, hnx: 239.75, upcom: 121.10, value: 9412.36, foreign: 108.55, adv: 127, dec: 199, unch: 46}
 sources:
-  - "Chỉ số: đóng cửa phiên 14/12/2026 (Báo Dân Việt, Index.vn, VietnamPlus); VN-Index cuối 2025: 1.784,49 điểm"
-  - "Vàng SJC: niêm yết lúc 16 giờ ngày 14/12/2026 của SJC, Doji, Phú Quý (VietnamPlus)"
-  - "USD: niêm yết Vietcombank chiều 14/12/2026 (VietnamPlus)"
+  - "Chỉ số, thanh khoản, khối ngoại, độ rộng: bản tin chứng khoán Finhay các phiên 04–18/12/2026 (dữ liệu Vietstock); VN-Index cuối 2025: 1.784,49 điểm"
+  - "Vàng SJC: niêm yết sáng 18/12/2026 (Thời báo Tài chính Việt Nam, Báo Lào Cai); vàng thế giới 18/12/2026: 3.695 USD/ounce (Báo Lào Cai)"
+  - "USD: niêm yết Vietcombank 15 giờ 30 ngày 17/12/2026 (CafeF)"
   - "Tiền gửi: lãi suất trực tuyến 12 tháng nhóm Big4, kiểm tra ngày 12/12/2026"
 # Dự báo thời tiết cho giao diện theo mùa (cùng định dạng mà pipeline ghi từ MET Norway). kind: nang | may | mua | giong
 climate:

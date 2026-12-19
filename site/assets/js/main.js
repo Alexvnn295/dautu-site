@@ -73,6 +73,10 @@
       cells.push(boardCell(s.gold.name + " · bán ra", fmt.num(s.gold.sell / 1e6, 2) + " tr/lượng",
         g ? (g > 0 ? "▲ " : "▼ ") + fmt.num(Math.abs(g) / 1e6, 1) + " tr" : "", g ? gc : "b-ref"));
     }
+    if (s.gold_world) {
+      var w = s.gold_world.chg_1d || 0, wc = w > 0 ? "b-up" : w < 0 ? "b-down" : "b-ref";
+      cells.push(boardCell("Vàng thế giới", fmt.num(s.gold_world.usd_oz, 0) + " USD/oz", w ? (w > 0 ? "▲ " : "▼ ") + fmt.num(Math.abs(w), 0) : "", wc));
+    }
     if (s.usd) cells.push(boardCell("USD · bán ra", fmt.num(s.usd.sell, 0) + " ₫", "", "b-ref"));
     if (s.deposit) cells.push(boardCell("Tiền gửi 12 tháng", fmt.num(s.deposit.rate_12m, 1) + "%/năm", "", "b-ref"));
     if (!cells.length) cells.push(boardCell("Thị trường", "Chưa có dữ liệu", "", "b-ref"));
