@@ -10,7 +10,10 @@ from dautu import compliance, sitegen
 
 ARTICLES = 12
 import yaml  # noqa: E402
-BASE = yaml.safe_load((ROOT / "config" / "site.yaml").read_text(encoding="utf-8"))["site"]["url"].rstrip("/") + "/"
+SITE_CFG = yaml.safe_load((ROOT / "config" / "site.yaml").read_text(encoding="utf-8"))["site"]
+BASE = SITE_CFG["url"].rstrip("/") + "/"
+# Liên kết ra ngoài được phép: website tác giả và các kênh khai báo trong cấu hình (chỉ là liên kết, không nạp tài nguyên).
+OUTBOUND = [u for u in [(SITE_CFG.get("owner") or {}).get("url"), SITE_CFG.get("channel_url")] + [x["url"] for x in SITE_CFG.get("socials") or []] if u]
 PAGES = 4
 
 
@@ -67,7 +70,7 @@ def test_index_shell(built_site):
         assert f'href="#{key}" data-nav="{key}"' in html and label in html
     assert html.count('href="kien-thuc/') == ARTICLES                     # liên kết tĩnh cho máy tìm kiếm và người tắt JS
     assert "<noscript>" in html and 'id="app"' in html
-    assert "https://" not in re.sub(r'(content|href)="' + re.escape(BASE) + r'[^"]*"|href="https://github\.com/[^"]*"', "", html), \
+    assert "https://" not in re.sub(r'(content|href)="' + re.escape(BASE) + r'[^"]*"|href="https://github\.com/[^"]*"|<a href="(?:' + "|".join(map(re.escape, OUTBOUND)) + r')"', "", html), \
         "trang chủ không được nạp tài nguyên từ máy chủ khác"
 
 
@@ -158,7 +161,26 @@ def test_default_build_has_no_tracking_and_no_affiliates(built_site):
     pages = {p["slug"]: p["html"] for p in k["pages"]}
     assert "Không cookie theo dõi, không công cụ đo lường của bên thứ ba" in pages["quyen-rieng-tu"]
     assert "Hiện trang không đặt quảng cáo và không dùng liên kết giới thiệu" in pages["mien-tru"]
-    assert "mailto:" not in pages["gioi-thieu"] and "Kênh Trieu Cao" not in read(built_site / "index.html")
+    assert "mailto:" not in pages["gioi-thieu"]
+    assert f'<a href="{SITE_CFG["channel_url"]}" rel="noopener">Kênh Trieu Cao &amp; Talks</a>' in read(built_site / "index.html")
+
+
+def test_ecosystem_links_in_footer_about_and_meta(built_site):
+    """Website trieucao.com và các kênh hiện ở chân trang, trang Giới thiệu và gói meta (cho trang Liên hệ)."""
+    html = read(built_site / "index.html")
+    meta = json.loads(read(built_site / "data" / "meta.json"))["site"]
+    about = {p["slug"]: p["html"] for p in json.loads(read(built_site / "data" / "knowledge.json"))["pages"]}["gioi-thieu"]
+    assert meta["owner"]["url"] == "https://trieucao.com" and len(meta["socials"]) == len(SITE_CFG["socials"]) >= 4
+    assert 'class="socials"' in html and "Tác giả: Trieu Cao" in html
+    for x in SITE_CFG["socials"]:
+        assert f'href="{x["url"]}"' in html and f'href="{x["url"]}"' in about
+
+
+@pytest.mark.parametrize("site", [{"owner": {"name": "A", "url": "http://a.vn"}}, {"socials": [{"key": "myspace", "name": "M", "url": "https://m.vn"}]},
+                                  {"socials": [{"key": "youtube", "name": "Y", "url": "javascript:alert(1)"}]}])
+def test_bad_ecosystem_link_stops_the_build(site):
+    with pytest.raises(ValueError, match="site\\."):
+        sitegen.check_ecosystem(site)
 
 
 def test_enabling_analytics_adds_script_and_rewrites_privacy_page(packs, cfg, tmp_path):

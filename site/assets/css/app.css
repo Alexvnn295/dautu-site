@@ -1,21 +1,22 @@
-/* Thiết kế: dải "bảng điện" tối với mã màu sàn Việt Nam là điểm nhấn duy nhất; phần còn lại là trang công cụ
-   phẳng, căn trái, chữ Be Vietnam Pro, số liệu thẳng cột. Bố cục: đầu trang → bảng điện → nội dung rộng tối đa 1180px. */
+/* Thiết kế: cùng bộ nhận diện với trieucao.com (xanh rêu #003527, xanh phụ #2b6954, điểm nhấn vàng đồng #a8864f,
+   nền #f6f8f7, chữ Be Vietnam Pro, nút bo 4px, thẻ bo 12px, logo chữ T trong vòng C). Dải "bảng điện" tối giữ mã màu
+   sàn Việt Nam cho số liệu. Bố cục: đầu trang → bảng điện → nội dung rộng tối đa 1180px. */
 :root {
-  --plane: #f3f4f8; --surface: #ffffff; --ink: #15171f; --ink-2: #5a5f70; --line: #e2e4ec; --line-2: #c3c6d2;
-  --accent: #2f3a9e; --accent-ink: #ffffff; --accent-wash: #eceefb;
-  --up: #006c10; --down: #c4302b; --warn-bg: #fff4d6; --warn-ink: #6b4a00;
+  --plane: #f6f8f7; --surface: #ffffff; --ink: #0e1a17; --ink-2: #4d5d57; --line: #dfe6e2; --line-2: #bfc9c3;
+  --accent: #003527; --accent-ink: #ffffff; --accent-wash: #e4efe9; --accent-2: #2b6954; --gold: #a8864f;
+  --up: #127a12; --down: #c4302b; --warn-bg: #fff4d6; --warn-ink: #6b4a00;
   --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
   --muted-series: #9aa0b3; --pos: #257de0; --neg: #dc3c3d; --mid: #efefef;
-  --board: #10131c; --board-ink: #e8eaf2; --board-dim: #8d93a8;
+  --board: #071d17; --board-ink: #e6efeb; --board-dim: #93aaa2;
   --b-up: #2ee58a; --b-down: #ff5a5f; --b-ref: #ffd34d; --b-ceil: #e879f9; --b-floor: #4fd8ff;
   --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --r: 6px; --gap: 20px; --w: 1180px;
+  --r: 8px; --gap: 20px; --w: 1180px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --plane: #0e0f13; --surface: #191a1e; --ink: #efefef; --ink-2: #9c9ea8; --line: #2c2e36; --line-2: #474a55;
-    --accent: #9aa5ff; --accent-ink: #0e0f13; --accent-wash: #22264a;
+    --plane: #0b1411; --surface: #14201c; --ink: #e8efec; --ink-2: #a0b1ab; --line: #24342f; --line-2: #3c4f48;
+    --accent: #8fdcb9; --accent-ink: #062018; --accent-wash: #173129; --accent-2: #7cc3a6; --gold: #d2b07a;
     --up: #53c556; --down: #f0716f; --warn-bg: #3a2f10; --warn-ink: #ffd98a;
     --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
     --muted-series: #6c7080; --pos: #338ced; --neg: #eb6263; --mid: #383838;
@@ -23,8 +24,8 @@
   }
 }
 :root[data-theme="dark"] {
-  --plane: #0e0f13; --surface: #191a1e; --ink: #efefef; --ink-2: #9c9ea8; --line: #2c2e36; --line-2: #474a55;
-  --accent: #9aa5ff; --accent-ink: #0e0f13; --accent-wash: #22264a;
+  --plane: #0b1411; --surface: #14201c; --ink: #e8efec; --ink-2: #a0b1ab; --line: #24342f; --line-2: #3c4f48;
+  --accent: #8fdcb9; --accent-ink: #062018; --accent-wash: #173129; --accent-2: #7cc3a6; --gold: #d2b07a;
   --up: #53c556; --down: #f0716f; --warn-bg: #3a2f10; --warn-ink: #ffd98a;
   --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
   --muted-series: #6c7080; --pos: #338ced; --neg: #eb6263; --mid: #383838;
@@ -109,7 +110,7 @@ main.wrap { padding-top: 28px; padding-bottom: 56px; min-height: 60vh; }
 .check { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--ink); min-height: 38px; cursor: pointer; }
 .check input { width: 18px; height: 18px; accent-color: var(--accent); }
 .btn { font: inherit; font-size: 14.5px; font-weight: 500; color: var(--ink); background: var(--surface); cursor: pointer;
-  border: 1px solid var(--line-2); border-radius: var(--r); padding: 7px 14px; min-height: 38px; }
+  border: 1px solid var(--line-2); border-radius: 4px; padding: 7px 14px; min-height: 38px; }
 .btn:hover { border-color: var(--ink-2); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn.quiet { border-color: transparent; background: transparent; color: var(--accent); padding-left: 0; padding-right: 0; }
@@ -265,9 +266,9 @@ body { background-color: var(--plane);
     radial-gradient(900px 620px at 108% 112%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
     linear-gradient(var(--grid-ink) 1px, transparent 1px), linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px);
   background-size: auto, auto, 32px 32px, 32px 32px; background-attachment: fixed; }
-.tc-mark { position: fixed; right: 28px; bottom: 24px; width: 300px; z-index: -1; pointer-events: none; color: var(--accent); opacity: .055; }
-.tc-mark svg { display: block; width: 100%; height: auto; font-family: var(--font); }
-@media (max-width: 640px) { .tc-mark { width: 180px; right: 14px; bottom: 14px; } }
+.tc-mark { position: fixed; right: -60px; bottom: -60px; width: 380px; height: 380px; z-index: -1; pointer-events: none; opacity: .07; }
+.tc-mark svg { display: block; }
+@media (max-width: 640px) { .tc-mark { width: 220px; height: 220px; right: -40px; bottom: -40px; } }
 @media print { .tc-mark { display: none; } body { background-image: none; } }
 
 /* Tiêu đề mỗi trang: một vạch nhấn ngắn nối vào đường mảnh mờ dần. */
@@ -308,7 +309,7 @@ body { background-color: var(--plane);
 .tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
 
 /* ================= Giao diện thương mại ================= */
-:root { --r2: 10px; --shadow: 0 1px 2px rgba(15, 20, 35, .06), 0 8px 24px rgba(15, 20, 35, .06); }
+:root { --r2: 12px; --shadow: 0 1px 2px rgba(15, 20, 35, .06), 0 8px 24px rgba(15, 20, 35, .06); }
 :root[data-theme="dark"] { --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35); } }
 
@@ -317,9 +318,9 @@ body { background-color: var(--plane);
 .hdr .wrap.hdr-top { display: flex; flex-wrap: nowrap; align-items: center; gap: 14px; padding-top: 10px; padding-bottom: 8px; }
 .hdr .wrap.hdr-nav { padding-top: 0; padding-bottom: 0; display: block; }
 .hdr .brand { padding-bottom: 0; align-items: center; flex: none; }
-.logo { display: inline-flex; width: 30px; height: 30px; flex: none; }
-.logo svg { width: 100%; height: 100%; }
-.logo rect { fill: var(--board); } .logo path { fill: none; stroke: var(--b-up); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.logo { display: inline-flex; width: 34px; height: 34px; flex: none; }
+.logo svg, .tc-mark svg { width: 100%; height: 100%; }
+.tc-c { stroke: var(--accent); } .tc-g { stroke: var(--gold); } .tc-gf { fill: var(--gold); }
 .brand .tagline { font-size: 13px; color: var(--ink-2); }
 .hdr .nav { margin-left: -10px; }
 .hdr-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
@@ -336,11 +337,11 @@ kbd { font: 500 11.5px/1 var(--font); padding: 4px 6px; border: 1px solid var(--
 .icon-btn.signed { border-color: var(--accent); }
 .badge { position: absolute; top: -1px; right: -3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 9px; line-height: 16px; background: var(--down); color: #fff;
   font: 700 10.5px/16px var(--font); text-align: center; border: 2px solid var(--surface); box-sizing: content-box; }
-.pro-btn { flex: none; min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; border-radius: 999px; padding: 0 16px; }
+.pro-btn { flex: none; min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; border-radius: 4px; padding: 0 16px; font-weight: 600; }
 .menu-btn { display: none; }
 a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .btn.primary:hover { filter: brightness(1.08); }
-.btn.lg { min-height: 48px; padding: 10px 22px; font-size: 16px; font-weight: 600; border-radius: 999px; }
+.btn.lg { min-height: 48px; padding: 10px 22px; font-size: 16px; font-weight: 600; border-radius: 4px; }
 .btn.danger { color: var(--down); }
 @media (max-width: 1100px) { .brand .tagline { display: none; } .search-btn kbd { display: none; } }
 @media (max-width: 860px) {
@@ -402,12 +403,13 @@ a.feature:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .price { margin: 8px 0 6px; }
 .price b { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
 .band { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 40px; align-items: center; margin-top: 40px; padding: 28px;
-  border-radius: 16px; background: var(--board); color: var(--board-ink); }
+  border-radius: var(--r2); background: linear-gradient(135deg, #003527 0%, #0b4a39 60%, #0f5a45 100%); color: #e6efeb; }
 .band h2 { color: #fff; }
-.band p { color: var(--board-dim); margin-top: 6px; }
-.band .field { color: var(--board-dim); }
-.band .small.muted, .band .muted { color: var(--board-dim); }
-.band .ok-note { color: var(--b-up); }
+.band p { color: #b9cfc6; margin-top: 6px; }
+.band .field { color: #b9cfc6; }
+.band .small.muted, .band .muted { color: #b9cfc6; }
+.band .ok-note { color: #9ff0c9; }
+.band .btn.primary { background: #9ff0c9; border-color: #9ff0c9; color: #003527; }
 .band .field-err { color: #ffb3b5; }
 @media (max-width: 760px) { .band { grid-template-columns: 1fr; padding: 22px; } }
 .faq { border-top: 1px solid var(--line); max-width: 80ch; }
@@ -499,3 +501,16 @@ a.feature:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 @media (max-width: 480px) { .ftr .wrap.ftr-grid { grid-template-columns: 1fr; } }
 @media print { .hdr-actions, .band, #ftr-news { display: none; } .hdr { position: static; } }
 .hdr .brand span.logo, .ftr .brand span.logo { display: inline-flex; }
+
+/* Hệ sinh thái trieucao.com: dòng "một dự án của", hàng biểu tượng kênh, tiêu đề hai tông xanh. */
+.eco { font-size: 13.5px; }
+.eco a { color: var(--accent); font-weight: 600; }
+.socials { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.socials a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--line-2); color: var(--accent); background: var(--surface); }
+.socials a:hover { border-color: var(--accent); background: var(--accent-wash); }
+.socials .ic { width: 18px; height: 18px; }
+.landing h1 { color: var(--ink); }
+.hdr .nav a[aria-current="page"] { color: var(--accent); }
+.feature, .plan, .plan-mini, .watch-card, .acct-grid .panel { border-color: rgba(191, 201, 195, .55); }
+.f-ic { stroke: var(--accent-2); }
