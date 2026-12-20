@@ -1,5 +1,7 @@
 # Đầu Tư Tỉnh Táo (`dautu-site`)
 
+> **Nhóm:** Hệ sinh thái dulieuphantich.com (`dlpt-`) · **Tên chuẩn:** `dlpt-dautu-site` (tên hiện tại: `dautu-site`) · **Quyền:** public, giấy phép MIT · **Triển khai:** Cloudflare Workers tại `dautu.dulieuphantich.com`
+
 Website dữ liệu và công cụ để so sánh **cổ phiếu, quỹ mở và các kênh đầu tư tại Việt Nam** (tiền gửi, vàng, đô la, Bitcoin), kèm pipeline Python tự cập nhật mỗi ngày bằng GitHub Actions.
 
 > Tên “Đầu Tư Tỉnh Táo” là tên tạm, đổi trong `config/site.yaml`.
