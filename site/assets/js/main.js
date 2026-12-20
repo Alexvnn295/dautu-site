@@ -5,7 +5,7 @@
   var app = document.getElementById("app");
   DT.build = document.documentElement.getAttribute("data-build") || "";
   var NAV_OF = { home: "tong-quan", channels: "kenh-dau-tu", funds: "quy-mo", fund: "quy-mo", stocks: "co-phieu", stock: "co-phieu",
-    tools: "cong-cu", portfolio: "danh-muc", knowledge: "kien-thuc", article: "kien-thuc" };
+    tools: "cong-cu", portfolio: "danh-muc", knowledge: "kien-thuc", article: "kien-thuc", watch: "theo-doi", pricing: "bang-gia" };
 
   function parse() {
     var h = "";
@@ -21,6 +21,13 @@
     if (h === "kien-thuc") return ["knowledge", null];
     if (h.indexOf("bai-") === 0) return ["article", h.slice(4)];
     if (h === "du-lieu") return ["status", null];
+    if (h === "theo-doi") return ["watch", null];
+    if (h === "bang-gia") return ["pricing", null];
+    if (h === "tai-khoan") return ["account", null];
+    if (h === "lien-he") return ["contact", null];
+    if (h === "lien-he-doi-tac") return ["contact", "Hợp tác và đối tác"];
+    if (h === "doi-tac") return ["partners", null];
+    if (h === "hoi-dap") return ["faq", null];
     return ["page", h];
   }
 
@@ -37,6 +44,7 @@
     var r = parse(), my = ++token, navKey = NAV_OF[r[0]];
     if (VIEW_DATA[r[0]] && DT.isHidden(VIEW_DATA[r[0]])) r = ["waiting", null];
     DT.themeListeners.length = 0;
+    if (DT.acct) DT.acct.viewListeners.length = 0;
     document.querySelectorAll(".nav a").forEach(function (a) {
       if (a.getAttribute("data-nav") === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -86,6 +94,10 @@
   DT.loadAll(["meta", "market"]).then(function (r) {
     var meta = r[0];
     DT.meta = meta; DT.siteName = meta.site.name;
+    DT.acct.setMarket(r[1]);
+    DT.load("commerce").then(function (c) { DT.acct.commerce = c; }).catch(function () { /* không có gói: dùng giới hạn mặc định */ });
+    var news = document.getElementById("ftr-news");
+    if (news) news.replaceChildren(DT.signupForm("newsletter", { idSuffix: "ftr" }));
     if (DT.ambient && DT.ambient.setClimate) DT.ambient.setClimate(meta.climate);
     var NAV_DATA = { "kenh-dau-tu": "channels", "quy-mo": "funds", "co-phieu": "stocks" };
     document.querySelectorAll(".nav a").forEach(function (a) { if (DT.isHidden(NAV_DATA[a.getAttribute("data-nav")])) a.hidden = true; });
