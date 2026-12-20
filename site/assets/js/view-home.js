@@ -169,6 +169,8 @@
           return [fmt.date(r.date), fmt.num(r.vnindex, 2), r.chg == null ? "—" : DT.delta(r.chg, 2), fmt.num(r.vn30, 2), fmt.num(r.hnx, 2), fmt.num(r.upcom, 2),
             bn(r.value), el("span", { class: r.foreign > 0 ? "up" : r.foreign < 0 ? "down" : "", text: signedBn(r.foreign) }), r.adv + " / " + r.dec];
         }) })));
+      sec.appendChild(el("div", { class: "row", style: { "margin-top": "10px" } }, [el("button", { type: "button", class: "btn", id: "csv-sessions",
+        onclick: function () { DT.proGate("Tải số liệu về máy (CSV)"); } }, ["Tải CSV ", el("span", { class: "tag", text: "Pro" })])]));
       sec.appendChild(el("p", { class: "note", style: { "margin-top": "8px" }, text: "Cộng " + det.length + " phiên, khối ngoại " + signedBn(sumF) +
         " trên HOSE. Giá trị khớp lệnh không gồm giao dịch thoả thuận. Đây là số liệu mô tả, không phải tín hiệu mua bán." }));
     }
@@ -221,21 +223,68 @@
     return sec;
   }
 
+  function landingHero() {
+    var ctas = el("div", { class: "hero-cta" }, [
+      el("a", { class: "btn primary lg", href: "#theo-doi", text: "Bắt đầu miễn phí" }),
+      el("a", { class: "btn lg", href: "#bang-gia", text: "Xem gói Pro" })]);
+    return el("header", { class: "hero landing" }, [el("div", { class: "hero-text" }, [
+      el("h1", { text: "Số liệu đầu tư Việt Nam, rõ ràng trong một màn hình" }),
+      el("p", { class: "lede", text: "Chỉ số chứng khoán, vàng, đô la, lãi suất và dòng tiền khối ngoại sau mỗi phiên, cùng công cụ theo dõi, cảnh báo và tính toán. Mỗi con số đều ghi ngày và nguồn." }),
+      ctas,
+      el("ul", { class: "trust" }, ["Không cần thẻ thanh toán", "Không quảng cáo", "Không theo dõi người xem"].map(function (t) {
+        return el("li", {}, [el("span", { class: "yes", "aria-hidden": "true", text: "✓" }), t]);
+      }))]), DT.art.hero()]);
+  }
+
+  var FEATURES = [
+    ["#theo-doi", "Theo dõi và cảnh báo", "Ghim chỉ số, vàng, đô la; đặt ngưỡng để chuông báo khi số liệu chạm mức.", "<path d='M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z'/><path d='M10 20.5a2 2 0 0 0 4 0'/>"],
+    ["#cong-cu", "Công cụ tính", "Lãi kép, phí và thuế một vòng mua bán, số tiền cần góp để đạt mục tiêu theo sức mua.", "<rect x='5' y='3.5' width='14' height='17' rx='2'/><path d='M8 7.5h8M8.5 12h1M11.5 12h1M14.5 12h1M8.5 15.5h1M11.5 15.5h1M14.5 15.5h1'/>"],
+    ["#danh-muc", "Sổ danh mục", "Ghi các khoản đang giữ, xem tỷ trọng, lãi lỗ và độ lệch so với mục tiêu bạn tự đặt.", "<path d='M12 3.5v8.5h8.5A8.5 8.5 0 1 1 12 3.5z'/><path d='M15 3.8A8.5 8.5 0 0 1 20.2 9H15z'/>"],
+    ["#kien-thuc", "Kiến thức có cách tính", "12 bài ngắn về lãi kép, CAGR, biến động, sụt giảm, Sharpe, P/E, quỹ mở, thuế và phí.", "<path d='M4 5.5c3-1 5.5-.6 8 1 2.5-1.6 5-2 8-1v13c-3-1-5.5-.6-8 1-2.5-1.6-5-2-8-1z'/><path d='M12 6.5v13'/>"],
+    ["#phuong-phap", "Số liệu có kiểm chứng", "Mỗi lần cập nhật được kiểm tra chéo tự động; lệch là không xuất bản.", "<path d='M12 3.5l7 3v5.5c0 4.2-3 7.5-7 8.5-4-1-7-4.3-7-8.5V6.5z'/><path d='M8.5 12l2.5 2.5 4.5-5'/>"],
+    ["#tim", "Tìm nhanh mọi thứ", "Nhấn Ctrl+K để mở chỉ số, công cụ, bài viết hay câu hỏi chỉ bằng vài chữ.", "<circle cx='11' cy='11' r='6.5'/><path d='M16 16l4.5 4.5'/>"]
+  ];
+  function featureSection() {
+    return el("section", { class: "sec", id: "features" }, [el("h2", { text: "Mọi thứ để tự quyết định có căn cứ" }),
+      el("div", { class: "feature-grid" }, FEATURES.map(function (f) {
+        var ic = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        ic.setAttribute("viewBox", "0 0 24 24"); ic.setAttribute("aria-hidden", "true"); ic.setAttribute("class", "f-ic");
+        ic.innerHTML = f[3];                                         // biểu tượng tĩnh do trang tự vẽ
+        var a = el("a", { class: "feature", href: f[0] === "#tim" ? "#tong-quan" : f[0] }, [ic, el("h3", { text: f[1] }), el("p", { text: f[2] })]);
+        if (f[0] === "#tim") a.addEventListener("click", function (e) { e.preventDefault(); if (DT.openSearch) DT.openSearch(); });
+        return a;
+      }))]);
+  }
+  function plansTeaser(c) {
+    var plans = (c.plans || []).filter(function (p) { return p.key !== "team"; });
+    return el("section", { class: "sec", id: "plans" }, [el("h2", { text: "Miễn phí cho nhu cầu cơ bản, Pro khi cần nhiều hơn" }),
+      el("div", { class: "plan-mini-grid" }, plans.map(function (p) {
+        var price = p.price_month ? fmt.num(p.price_month, 0) + " ₫/tháng" : "0 ₫";
+        return el("a", { class: "plan-mini" + (p.featured ? " featured" : ""), href: "#bang-gia" }, [
+          el("div", { class: "row", style: { "justify-content": "space-between" } }, [el("h3", { text: p.name }), p.key === "pro" ? el("span", { class: "tag", text: "Danh sách chờ" }) : null]),
+          el("div", { class: "price" }, [el("b", { text: price }), p.key === "pro" ? el("span", { class: "small muted", text: " giá dự kiến" }) : null]),
+          el("p", { class: "muted", text: p.blurb })]);
+      })), el("p", {}, el("a", { href: "#bang-gia", text: "So sánh chi tiết các gói" }))]);
+  }
+  function faqTeaser(c) {
+    var items = (c.faq || []).slice(0, 3);
+    return el("section", { class: "sec" }, [el("h2", { text: "Câu hỏi thường gặp" }), el("div", { class: "faq" }, items.map(function (f) {
+      return el("details", {}, [el("summary", { text: f.q }), el("p", { text: f.a })]);
+    })), el("p", {}, el("a", { href: "#hoi-dap", text: "Xem tất cả câu hỏi" }))]);
+  }
+
   DT.views.home = function () {
     return DT.loadAll(["meta", "market", "channels"]).then(function (r) {
       var meta = r[0], market = r[1], ch = r[2];
       var root = el("section", { class: "view" });
       if (DT.isHidden("channels")) {
-        root.appendChild(el("header", { class: "hero" }, [el("div", { class: "hero-text" }, [el("h1", { text: "Số liệu thật, không phỏng đoán" }),
-          el("p", { class: "lede", text: "Chỉ số chứng khoán, vàng, đô la và lãi suất tiền gửi đã đối chiếu nguồn, cùng công cụ tính và kiến thức nền. Mỗi con số đều ghi ngày và nguồn." })]),
-          DT.art.hero()]));
+        root.appendChild(landingHero());
         root.appendChild(marketSection(market));
         if (market.board) [sessionsSection(market.board), goldSection(market.board)].forEach(function (x) { if (x) root.appendChild(x); });
-        root.appendChild(el("section", { class: "sec" }, [el("h2", { text: "Dùng ngay" }), el("div", { class: "alist" }, [
-          ["#cong-cu", "Công cụ tính", "Lãi kép, phí và thuế một vòng mua bán, mục tiêu tích luỹ theo sức mua."],
-          ["#danh-muc", "Danh mục của bạn", "Ghi khoản đầu tư, xem tỷ trọng và lãi lỗ; dữ liệu chỉ nằm trên máy bạn."],
-          ["#kien-thuc", "Kiến thức đầu tư", "12 bài ngắn: lãi kép, CAGR, biến động, sụt giảm, Sharpe, P/E, quỹ mở, thuế và phí."]
-        ].map(function (l) { return el("a", { href: l[0] }, [el("b", { text: l[1] }), el("span", { text: l[2] })]); }))]));
+        root.appendChild(featureSection());
+        var tail = el("div");
+        root.appendChild(tail);
+        DT.load("commerce").then(function (c) { DT.fill(tail, [plansTeaser(c), DT.newsletterBand("home-news"), faqTeaser(c)]); }).catch(function () {});
         return root;
       }
       root.appendChild(el("header", { class: "hero" }, [el("div", { class: "hero-text" }, [

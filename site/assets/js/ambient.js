@@ -115,7 +115,7 @@
   }
 
   function buildChip() {
-    var hdr = document.querySelector(".hdr .wrap");
+    var hdr = document.querySelector(".hdr .hdr-top") || document.querySelector(".hdr .wrap");
     if (!hdr) return null;
     var label = DT.el("span", { class: "amb-text" });
     var dot = DT.el("span", { class: "amb-dot", "aria-hidden": "true" });
@@ -137,7 +137,8 @@
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { close(); btn.focus(); } });
     document.addEventListener("click", function (e) { if (!panel.hidden && !box.contains(e.target)) close(); });
-    hdr.appendChild(box);
+    var anchor = document.getElementById("hdr-actions");
+    if (anchor && anchor.parentNode === hdr) hdr.insertBefore(box, anchor); else hdr.appendChild(box);
     return {
       update: function () {
         var s = PALETTES[state.season].name, city = CITIES[state.city].name, d = state.day;
