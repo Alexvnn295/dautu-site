@@ -23,7 +23,13 @@ universe:
   index_bars: 6600                    # từ năm 2000
 
 features:
-  btc: true                           # hiện Bitcoin trong so sánh kênh
+  btc: true
+
+# Biểu mẫu (danh sách chờ Pro, bản tin, liên hệ). Website tĩnh không có máy chủ: điền URL https nhận POST JSON
+# (Formspree, Google Apps Script, Supabase Edge Function…) để nhận đăng ký. Để trống: trong Claude dùng kho dữ liệu
+# của Artifact; trên website công khai mở thư điện tử tới site.contact, hoặc báo rõ là chưa nhận đăng ký trực tuyến.
+commerce:
+  forms_endpoint: ""                           # hiện Bitcoin trong so sánh kênh
 
 # Kiếm tiền và đo lường — TẮT hết theo mặc định. Bật mục nào thì trang Quyền riêng tư / Miễn trừ tự đổi nội dung theo.
 monetization:

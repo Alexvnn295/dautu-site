@@ -72,11 +72,13 @@ pages:
 
   - slug: quyen-rieng-tu
     title: Quyền riêng tư
-    updated: "2026-12-10"
+    updated: "2026-12-20"
     html: |
-      <p>Trang được thiết kế để không cần biết bạn là ai.</p>
+      <p>Trang được thiết kế để dùng được mà không cần biết bạn là ai. Bạn chỉ để lại thông tin khi tự chọn đăng ký.</p>
       <ul>
-        <li><b>Không tài khoản, không biểu mẫu.</b> Trang không thu họ tên, email, số điện thoại.</li>
+        <li><b>Không bắt buộc tài khoản.</b> Danh sách theo dõi, cảnh báo và danh mục lưu ngay trên trình duyệt của bạn. {% if standalone %}Khi mở trong Claude, các mục này gắn với tài khoản Claude của bạn và chỉ bạn đọc được.{% endif %}</li>
+        <li><b>Biểu mẫu do bạn tự gửi.</b> Danh sách chờ gói Pro, bản tin tuần và trang Liên hệ chỉ nhận những gì bạn điền (email không bắt buộc trừ khi cần để trả lời). Thông tin này chỉ dùng để báo tin về trang hoặc trả lời bạn, không bán hay chia sẻ cho bên khác. {% if standalone %}Trong Claude, đăng ký được lưu trong kho dữ liệu của trang; chỉ chủ trang đọc được.{% endif %}</li>
+        <li><b>Rút lại bất cứ lúc nào.</b> Trang Tài khoản có nút rút tên khỏi danh sách chờ, bản tin, và nút xoá toàn bộ dữ liệu của bạn.</li>
         {% if money.analytics %}
         <li><b>Đếm lượt xem không cookie.</b> Trang dùng một công cụ đếm lượt xem của {{ money.analytics.host }}. Công cụ này không đặt cookie, không lập hồ sơ cá nhân và không theo bạn sang trang khác; nó chỉ cho biết trang nào được xem bao nhiêu lần. Phông chữ và thư viện biểu đồ được đặt ngay trên máy chủ của trang.</li>
         {% elif standalone %}
@@ -92,11 +94,11 @@ pages:
         <li><b>Nhật ký máy chủ.</b> Trang chạy trên GitHub Pages. Như mọi dịch vụ lưu trữ, GitHub ghi lại địa chỉ IP và thời điểm truy cập theo chính sách riêng của họ.</li>
         {% endif %}
       </ul>
-      <p>Nếu sau này trang thêm bản tin email, quảng cáo hoặc công cụ có cookie, trang này sẽ được cập nhật trước, và phần nào cần sự đồng ý của bạn thì sẽ hỏi rõ theo Luật Bảo vệ dữ liệu cá nhân.</p>
+      <p>Nếu sau này trang thêm thanh toán, quảng cáo hoặc công cụ có cookie, trang này sẽ được cập nhật trước, và phần nào cần sự đồng ý của bạn thì sẽ hỏi rõ theo Luật Bảo vệ dữ liệu cá nhân.</p>
 
   - slug: gioi-thieu
     title: Giới thiệu
-    updated: "2026-12-10"
+    updated: "2026-12-20"
     html: |
       <p>Trang do Trieu Cao – Alex xây dựng như một dự án cá nhân, xuất phát từ nhu cầu rất cụ thể: muốn so sánh các kênh giữ tiền bằng số liệu thay vì bằng cảm giác hay lời truyền miệng.</p>
       <h2>Có gì ở đây</h2>
@@ -104,8 +106,11 @@ pages:
         <li>So sánh cổ phiếu, quỹ mở, tiết kiệm, vàng, đô la trên cùng một mốc thời gian.</li>
         <li>Bảng quỹ mở và bộ lọc cổ phiếu với các chỉ số tính sẵn.</li>
         <li>Công cụ tính lãi kép, mua định kỳ, phí và thuế; sổ ghi danh mục riêng tư.</li>
+        <li>Danh sách theo dõi với cảnh báo theo ngưỡng giá do bạn tự đặt.</li>
         <li>Bài giải thích ngắn về các khái niệm tài chính thường gặp.</li>
       </ul>
+      <h2>Mô hình hoạt động</h2>
+      <p>Phần lớn tính năng miễn phí. Gói Pro (đang mở danh sách chờ) mở rộng giới hạn công cụ như số mục theo dõi, số cảnh báo, tải số liệu về máy; Pro bán công cụ, không bán lời khuyên. Nội dung tài trợ, nếu có, luôn gắn nhãn và tách khỏi số liệu.</p>
       <h2>Nguyên tắc</h2>
       <ul>
         <li>Số liệu trước, nhận định sau. Mỗi con số đều ghi nguồn và ngày.</li>

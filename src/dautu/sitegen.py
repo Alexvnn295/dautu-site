@@ -17,10 +17,10 @@ from pathlib import Path
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-JS_ORDER = ["finance.js", "core.js", "ambient.js", "art.js", "charts.js", "view-home.js", "view-channels.js", "view-funds.js",
-            "view-stocks.js", "view-tools.js", "view-portfolio.js", "view-info.js", "main.js"]
-NAV = [("tong-quan", "Tổng quan"), ("kenh-dau-tu", "Kênh đầu tư"), ("quy-mo", "Quỹ mở"), ("co-phieu", "Cổ phiếu"),
-       ("cong-cu", "Công cụ"), ("danh-muc", "Danh mục"), ("kien-thuc", "Kiến thức")]
+JS_ORDER = ["finance.js", "commerce-core.js", "core.js", "ambient.js", "art.js", "charts.js", "account.js", "search.js", "view-home.js", "view-channels.js", "view-funds.js",
+            "view-stocks.js", "view-tools.js", "view-portfolio.js", "view-info.js", "view-commerce.js", "main.js"]
+NAV = [("tong-quan", "Tổng quan"), ("theo-doi", "Theo dõi"), ("kenh-dau-tu", "Kênh đầu tư"), ("quy-mo", "Quỹ mở"),
+       ("co-phieu", "Cổ phiếu"), ("cong-cu", "Công cụ"), ("danh-muc", "Danh mục"), ("kien-thuc", "Kiến thức"), ("bang-gia", "Bảng giá")]
 
 
 def dump_json(obj, path: Path) -> None:
@@ -63,11 +63,12 @@ def load_content(site_dir: Path, ctx: dict | None = None) -> dict:
     địa chỉ liên hệ) luôn khớp với cấu hình đang bật.
     """
     env = Environment(autoescape=False)
-    articles, pages = [], []
+    articles, pages, commerce = [], [], {}
     for p in sorted((site_dir / "content").glob("*.yaml")):
         doc = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
         articles += doc.get("articles", [])
         pages += doc.get("pages", [])
+        commerce.update(doc.get("commerce") or {})
     for item in (*articles, *pages):
         if not re.fullmatch(r"[a-z0-9-]+", item["slug"]):
             raise ValueError(f"slug không hợp lệ: {item['slug']}")
@@ -75,7 +76,31 @@ def load_content(site_dir: Path, ctx: dict | None = None) -> dict:
         item["text"] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", item["html"]))).strip()
     if len({a["slug"] for a in (*articles, *pages)}) != len(articles) + len(pages):
         raise ValueError("slug bị trùng trong nội dung")
-    return {"articles": articles, "pages": pages}
+    return {"articles": articles, "pages": pages, "commerce": check_commerce(commerce)}
+
+
+COMMERCE_ROUTES = {"theo-doi", "bang-gia", "tai-khoan", "lien-he", "lien-he-doi-tac", "doi-tac", "hoi-dap"}
+
+
+def check_commerce(c: dict) -> dict:
+    """Kiểm tra phần thương mại: mỗi gói có khoá riêng, bảng so sánh đủ cột, giới hạn là số dương."""
+    if not c:
+        return {}
+    plans = c.get("plans") or []
+    keys = [p["key"] for p in plans]
+    if len(set(keys)) != len(keys) or "free" not in keys:
+        raise ValueError("commerce.plans: khoá gói bị trùng hoặc thiếu gói free")
+    for f in c.get("features") or []:
+        if len(f.get("values") or []) != len(plans):
+            raise ValueError(f"commerce.features: “{f.get('name')}” cần {len(plans)} giá trị, mỗi gói một giá trị")
+    for plan, lim in (c.get("limits") or {}).items():
+        if plan not in keys or any(not isinstance(v, int) or v <= 0 for v in lim.values()):
+            raise ValueError(f"commerce.limits.{plan}: gói không tồn tại hoặc giới hạn không phải số nguyên dương")
+    for p in plans:
+        href = p.get("href")
+        if href and href.lstrip("#") not in COMMERCE_ROUTES:
+            raise ValueError(f"commerce.plans.{p['key']}: href {href} không trỏ tới trang có thật")
+    return c
 
 
 def echarts_cdn(root: Path) -> dict | None:
@@ -106,7 +131,11 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
     money = monetization(cfg)
     content = load_content(site_dir, {"site": cfg["site"], "money": money, "standalone": bool(cfg["site"].get("standalone"))})
     packs = dict(packs)
-    packs["meta.json"] = {**packs["meta.json"], "affiliates": money["affiliates"]}
+    forms = str((cfg.get("commerce") or {}).get("forms_endpoint") or "")
+    if forms and not forms.startswith("https://"):
+        raise ValueError("commerce.forms_endpoint phải là URL https")
+    packs["meta.json"] = {**packs["meta.json"], "affiliates": money["affiliates"], "forms_endpoint": forms}
+    packs["commerce.json"] = content["commerce"]
     packs["knowledge.json"] = {
         "articles": [{k: a[k] for k in ("slug", "title", "summary", "html", "updated") if k in a} for a in content["articles"]],
         "pages": [{k: p[k] for k in ("slug", "title", "html", "updated") if k in p} for p in content["pages"]],
@@ -145,6 +174,11 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
     # Bản "một ứng dụng" (dùng làm Artifact trong Claude): chỉ index.html + assets + data, không có trang tĩnh phụ.
     ctx["standalone"] = standalone
     ctx["cdn_echarts"] = cdn_echarts
+    # Ảnh xem trước cho thẻ Artifact (trang có kho dữ liệu không được chụp tự động): chỉ bản "một ứng dụng".
+    thumb = site_dir / "assets" / "thumb.jpg"
+    ctx["has_thumb"] = standalone and thumb.exists()
+    if ctx["has_thumb"]:
+        shutil.copyfile(thumb, out / "thumb.jpg")
     (out / "index.html").write_text(env.get_template("index.html").render(root="", **ctx), encoding="utf-8")
     page_tpl = env.get_template("page.html")
     urls = [""]

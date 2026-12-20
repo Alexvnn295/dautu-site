@@ -3,6 +3,7 @@
 <html lang="vi" data-build="{{ build_id }}">
 <head>
 {{ chrome.head(site.name ~ ' | ' ~ site.tagline, site.description, '' if standalone else site.url, root, site, build_id, has_vendor, money) }}
+{% if has_thumb %}<link rel="artifact-thumbnail" href="thumb.jpg">{% endif %}
 </head>
 <body>
 {{ chrome.header(root, site, nav, true) }}

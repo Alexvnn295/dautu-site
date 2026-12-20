@@ -1,0 +1,59 @@
+# Nội dung thương mại: gói dịch vụ, câu hỏi thường gặp, hình thức hợp tác.
+# Giá là GIÁ DỰ KIẾN khi mở gói Pro: đổi tại đây, mọi trang tự cập nhật. Chưa thu tiền: nút Pro ghi vào danh sách chờ.
+commerce:
+  launch_note: "Gói Pro đang mở danh sách chờ. Chưa thu tiền; giá dưới đây là giá dự kiến và có thể thay đổi trước khi mở."
+  plans:
+    - key: free
+      name: "Miễn phí"
+      price_month: 0
+      price_year: 0
+      blurb: "Đủ để theo dõi thị trường và lên kế hoạch tiền bạc cá nhân."
+      cta: "Bắt đầu dùng"
+      href: "#theo-doi"
+    - key: pro
+      name: "Pro"
+      price_month: 79000
+      price_year: 790000
+      blurb: "Cho người theo dõi nhiều mã, cần cảnh báo và muốn tải số liệu về tự phân tích."
+      cta: "Tham gia danh sách chờ"
+      featured: true
+    - key: team
+      name: "Tổ chức"
+      price_month: null
+      price_year: null
+      blurb: "Câu lạc bộ đầu tư, lớp học tài chính, toà soạn cần nhúng số liệu hoặc dùng chung."
+      cta: "Liên hệ"
+      href: "#lien-he-doi-tac"
+  limits:
+    free: {watch: 5, alerts: 3, compare: 4}
+    pro: {watch: 100, alerts: 50, compare: 8}
+  # Bảng so sánh: giá trị true/false hoặc chữ ngắn, theo thứ tự free, pro, team.
+  features:
+    - {name: "Chỉ số, vàng, đô la, lãi suất cuối ngày", values: [true, true, true]}
+    - {name: "Công cụ tính lãi kép, phí thuế, mục tiêu tích luỹ", values: [true, true, true]}
+    - {name: "Sổ danh mục cá nhân", values: [true, true, true]}
+    - {name: "Kiến thức đầu tư có cách tính", values: [true, true, true]}
+    - {name: "Danh sách theo dõi", values: ["5 mục", "100 mục", "Theo thoả thuận"]}
+    - {name: "Cảnh báo theo ngưỡng giá", values: ["3 cảnh báo", "50 cảnh báo", "Theo thoả thuận"]}
+    - {name: "So sánh quỹ cùng lúc", values: ["4 quỹ", "8 quỹ", "8 quỹ"]}
+    - {name: "Tải số liệu về máy (CSV)", values: [false, true, true]}
+    - {name: "Lưu bộ lọc cổ phiếu, quỹ", values: [false, true, true]}
+    - {name: "Bản tin tuần theo danh sách theo dõi", values: [false, true, true]}
+    - {name: "Nhúng bảng số liệu vào website khác", values: [false, false, true]}
+    - {name: "Hỗ trợ qua email", values: [false, true, "Ưu tiên"]}
+  faq:
+    - {group: "Dịch vụ", q: "Trang có đưa ra lời khuyên đầu tư cổ phiếu không?", a: "Không. Trang cung cấp số liệu, công cụ tính và kiến thức. Tư vấn đầu tư chứng khoán (khuyên nên giao dịch hay nắm giữ mã nào) là hoạt động cần giấy phép của Uỷ ban Chứng khoán Nhà nước, nên cả gói Miễn phí lẫn Pro đều không có."}
+    - {group: "Dịch vụ", q: "Số liệu lấy từ đâu và cập nhật lúc nào?", a: "Từ nguồn công khai ghi rõ ở trang Phương pháp và nguồn dữ liệu, cập nhật sau giờ đóng cửa các ngày giao dịch. Mỗi con số trên trang đều ghi ngày và nguồn."}
+    - {group: "Dịch vụ", q: "Cảnh báo giá hoạt động thế nào?", a: "Bạn đặt ngưỡng cho một chỉ số hoặc mã. Mỗi lần mở trang, hệ thống so ngưỡng với số liệu cuối ngày mới nhất và báo ở biểu tượng chuông. Trang chưa gửi email hay thông báo đẩy."}
+    - {group: "Gói Pro", q: "Khi nào gói Pro mở và giá bao nhiêu?", a: "Gói Pro đang ở giai đoạn danh sách chờ, chưa thu tiền. Giá ở trang Bảng giá là giá dự kiến. Người trong danh sách chờ được báo trước khi mở."}
+    - {group: "Gói Pro", q: "Tham gia danh sách chờ có mất phí hay ràng buộc gì không?", a: "Không. Bạn chỉ để lại cách liên lạc nếu muốn được báo khi mở, và có thể rút tên bất cứ lúc nào ở trang Tài khoản."}
+    - {group: "Gói Pro", q: "Pro có cho kết quả đầu tư tốt hơn không?", a: "Pro mở rộng giới hạn công cụ (theo dõi, cảnh báo, tải số liệu), không cam kết hay hứa hẹn kết quả đầu tư nào."}
+    - {group: "Tài khoản và dữ liệu", q: "Tôi có cần tạo tài khoản không?", a: "Không bắt buộc. Khi chưa đăng nhập, danh sách theo dõi và danh mục được lưu ngay trên trình duyệt của bạn. Khi mở trang trong Claude, dữ liệu gắn với tài khoản Claude của bạn."}
+    - {group: "Tài khoản và dữ liệu", q: "Trang có theo dõi hành vi người xem không?", a: "Không dùng cookie quảng cáo hay công cụ theo dõi. Thời tiết cho giao diện được lấy ở máy chủ lúc dựng trang, trình duyệt không hỏi vị trí của bạn."}
+    - {group: "Tài khoản và dữ liệu", q: "Làm sao xoá dữ liệu của tôi?", a: "Vào trang Tài khoản, chọn Xoá dữ liệu của tôi. Dữ liệu lưu trên trình duyệt bị xoá ngay; đăng ký danh sách chờ và bản tin được rút khỏi hệ thống."}
+    - {group: "Hợp tác", q: "Tôi muốn hợp tác hoặc tài trợ thì liên hệ ở đâu?", a: "Dùng trang Liên hệ, chọn chủ đề Hợp tác và đối tác. Mọi nội dung tài trợ hay liên kết giới thiệu trên trang đều được gắn nhãn rõ ràng."}
+  partners:
+    - {title: "Nhúng bảng số liệu", text: "Bảng chỉ số, vàng, tỷ giá cập nhật cuối ngày để gắn vào website hoặc blog tài chính, kèm ghi nguồn."}
+    - {title: "Hợp tác nội dung", text: "Bài kiến thức, video ngắn giải thích thuật ngữ đầu tư cùng kênh Trieu Cao & Talks, dựa trên số liệu có nguồn."}
+    - {title: "Tài trợ bản tin tuần", text: "Một vị trí tài trợ được gắn nhãn trong bản tin, tách khỏi phần số liệu, không kèm lời khuyên đầu tư."}
+    - {title: "Lớp học và hội thảo", text: "Buổi học về cách đọc số liệu, lãi kép, quỹ mở cho câu lạc bộ, trường học, doanh nghiệp."}
