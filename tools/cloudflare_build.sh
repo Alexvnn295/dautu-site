@@ -29,11 +29,11 @@ fi
 
 echo "== Dựng (${BUILD_MODE}) cho ${SITE_URL}"
 if [ "${BUILD_MODE}" = "real" ]; then
-  dautu build --mode real --out "${OUT}" --site-url "${SITE_URL}" --budget 900
+  python -m dautu.cli build --mode real --out "${OUT}" --site-url "${SITE_URL}" --budget 900
 else
-  dautu build --mode demo --snapshot --hide-demo --out "${OUT}" --site-url "${SITE_URL}"
+  python -m dautu.cli build --mode demo --snapshot --hide-demo --out "${OUT}" --site-url "${SITE_URL}"
 fi
-dautu check --dir "${OUT}"
+python -m dautu.cli check --dir "${OUT}"
 
 echo "== Tiêu đề bảo mật"
 python tools/cf_headers.py "${OUT}"
