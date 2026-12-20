@@ -797,7 +797,7 @@ def test_ambient_theme_follows_season_and_never_touches_market_colors(session):
     session.open("tong-quan")
     root = lambda k: page.evaluate("k => document.documentElement.getAttribute(k)", k)   # noqa: E731
     css = lambda k: page.evaluate("k => getComputedStyle(document.documentElement).getPropertyValue(k).trim()", k)  # noqa: E731
-    assert root("data-season") == "mua_mua" and css("--accent") == "#0d6a6a"
+    assert root("data-season") == "mua_mua" and css("--accent") == "#003527" and css("--accent-wash") == "#e1eeec"   # màu thương hiệu giữ nguyên, mùa đổi sắc nền
     market = [css(k) for k in ("--up", "--down", "--s1", "--board", "--b-up", "--b-down")]
     chip = page.locator(".amb-chip")
     assert "Mùa mưa" in chip.inner_text() and chip.get_attribute("aria-expanded") == "false"
@@ -806,16 +806,16 @@ def test_ambient_theme_follows_season_and_never_touches_market_colors(session):
     page.keyboard.press("Enter")
     assert chip.get_attribute("aria-expanded") == "true" and page.locator("#amb-panel").is_visible()
     page.locator("#amb-panel input[value=hn]").check()
-    assert root("data-season") == "ha" and css("--accent") == "#0b5f8a"             # Hà Nội tháng 6 là mùa hạ
+    assert root("data-season") == "ha" and css("--accent") == "#003527" and css("--accent-wash") == "#e2f0ee"   # Hà Nội tháng 6 là mùa hạ
     page.locator("#amb-panel input[value=dark]").check()
-    assert root("data-theme") == "dark" and css("--accent") == "#7cc4ee"            # bộ màu tối của cùng mùa
+    assert root("data-theme") == "dark" and css("--accent") == "#8fdcb9" and css("--accent-wash") == "#132f2c"  # bộ màu tối của cùng mùa
     page.keyboard.press("Escape")
     assert page.locator("#amb-panel").is_hidden() and page.evaluate("document.activeElement.className") == "amb-chip"
 
     chip.click()
     page.locator("#amb-panel input[value=light]").check()
     page.locator("#amb-panel input[value=classic]").check()
-    assert root("data-season") is None and css("--accent") == "#2f3a9e"             # cổ điển: về màu gốc
+    assert root("data-season") is None and css("--accent") == "#003527" and css("--accent-wash") == "#e4efe9"   # cổ điển: về màu gốc
     session.open("tong-quan")                                                       # lựa chọn được nhớ sau khi tải lại
     assert root("data-season") is None and root("data-theme") == "light"
     assert [css(k) for k in ("--up", "--down", "--s1", "--board", "--b-up", "--b-down")] == market
