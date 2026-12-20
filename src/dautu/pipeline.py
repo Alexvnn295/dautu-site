@@ -327,7 +327,8 @@ def analyze(ds: Dataset, cfg: dict) -> dict[str, dict]:
     out["meta.json"] = {
         "mode": ds.mode, "asof": ds.asof,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "site": {k: cfg["site"][k] for k in ("name", "tagline", "url", "author", "channel_name", "channel_url", "repo", "contact")},
+        "site": {**{k: cfg["site"][k] for k in ("name", "tagline", "url", "author", "channel_name", "channel_url", "repo", "contact")},
+                 "owner": cfg["site"].get("owner"), "socials": cfg["site"].get("socials") or []},
         "features": cfg["features"], "rf": rf, "rf_note": rf_note,
         "counts": {"indices": len(idx_rows), "stocks": len(stock_rows), "funds": len(fund_rows),
                    "channels": len(pack["channels"])},

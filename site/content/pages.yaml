@@ -101,6 +101,15 @@ pages:
     updated: "2026-12-20"
     html: |
       <p>Trang do Trieu Cao – Alex xây dựng như một dự án cá nhân, xuất phát từ nhu cầu rất cụ thể: muốn so sánh các kênh giữ tiền bằng số liệu thay vì bằng cảm giác hay lời truyền miệng.</p>
+      {% if site.owner %}
+      <h2>Tác giả và hệ sinh thái</h2>
+      <p>{{ site.owner.name }} (Cao Nguyễn Nhật Triều) là COO, làm việc về chiến lược, vận hành và chuyển đổi số, đồng thời làm kênh {{ site.channel_name }}. Trang này là một dự án cá nhân trong hệ sinh thái <a href="{{ site.owner.url }}" rel="noopener">{{ site.owner.url | replace('https://', '') }}</a>, dùng chung bộ nhận diện với website chính.</p>
+      <ul>
+        <li>Website: <a href="{{ site.owner.url }}" rel="noopener">{{ site.owner.url | replace('https://', '') }}</a></li>
+        {% for s in site.socials %}<li>{{ s.name }}: <a href="{{ s.url }}" rel="noopener">{{ s.label }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
       <h2>Có gì ở đây</h2>
       <ul>
         <li>So sánh cổ phiếu, quỹ mở, tiết kiệm, vàng, đô la trên cùng một mốc thời gian.</li>

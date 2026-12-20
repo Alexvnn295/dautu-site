@@ -8,7 +8,16 @@ site:
   repo: "https://github.com/Alexvnn295/dautu-site"
   contact: ""                         # email liên hệ/gỡ dữ liệu — điền trước khi quảng bá
   channel_name: "Trieu Cao & Talks"
-  channel_url: ""                     # link kênh YouTube/TikTok — để trống thì không hiện
+  channel_url: "https://www.youtube.com/@TrieuCaoandTalks"
+  # Hệ sinh thái Trieu Cao: website chính và các kênh (hiện ở chân trang, Giới thiệu, Liên hệ). Chỉ nhận URL https.
+  owner:
+    name: "Trieu Cao"
+    url: "https://trieucao.com"
+  socials:
+    - {key: youtube, name: "YouTube", label: "Trieu Cao & Talks", url: "https://www.youtube.com/@TrieuCaoandTalks"}
+    - {key: facebook, name: "Facebook", label: "Trieu Cao and Talks", url: "https://www.facebook.com/profile.php?id=61596465014427"}
+    - {key: podcast, name: "Podcast", label: "Trieu Cao & Talks trên Spotify", url: "https://open.spotify.com/show/7EHXAnC6XzGiFMpkkCu6Sq"}
+    - {key: linkedin, name: "LinkedIn", label: "Cao Nguyễn Nhật Triều", url: "https://vn.linkedin.com/in/alexvnn295"}
 
 analysis:
   start_year: 2012                    # mốc đầu của trang so sánh kênh

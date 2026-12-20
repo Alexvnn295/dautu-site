@@ -79,6 +79,19 @@ def load_content(site_dir: Path, ctx: dict | None = None) -> dict:
     return {"articles": articles, "pages": pages, "commerce": check_commerce(commerce)}
 
 
+SOCIAL_KEYS = {"youtube", "facebook", "podcast", "linkedin", "tiktok"}
+
+
+def check_ecosystem(site: dict) -> None:
+    """Website chính và các kênh của tác giả: chỉ URL https, mỗi kênh có loại đã biết (để có biểu tượng) và tên."""
+    owner = site.get("owner")
+    if owner and (not str(owner.get("url") or "").startswith("https://") or not owner.get("name")):
+        raise ValueError("site.owner: cần name và url https")
+    for s in site.get("socials") or []:
+        if s.get("key") not in SOCIAL_KEYS or not s.get("name") or not str(s.get("url") or "").startswith("https://"):
+            raise ValueError(f"site.socials: mục “{s.get('name') or s.get('url')}” cần key thuộc {sorted(SOCIAL_KEYS)}, name và url https")
+
+
 COMMERCE_ROUTES = {"theo-doi", "bang-gia", "tai-khoan", "lien-he", "lien-he-doi-tac", "doi-tac", "hoi-dap"}
 
 
@@ -129,6 +142,7 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
         shutil.rmtree(out)
     (out / "data").mkdir(parents=True)
     money = monetization(cfg)
+    check_ecosystem(cfg["site"])
     content = load_content(site_dir, {"site": cfg["site"], "money": money, "standalone": bool(cfg["site"].get("standalone"))})
     packs = dict(packs)
     forms = str((cfg.get("commerce") or {}).get("forms_endpoint") or "")
