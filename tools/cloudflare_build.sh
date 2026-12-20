@@ -5,13 +5,13 @@
 # Bước nào lỗi thì dừng: Cloudflare không triển khai, website giữ nguyên bản đang chạy.
 #
 # Biến môi trường (đặt ở Settings > Build > Variables and secrets nếu muốn đổi):
-#   SITE_URL     URL gốc của website       (mặc định https://dautu.phantichtaichinh.com/)
+#   SITE_URL     URL gốc của website       (mặc định https://dautu.dulieuphantich.com/)
 #   BUILD_MODE   preview = số liệu nhập tay trong config/snapshot.yaml, ẩn mọi dữ liệu mẫu (mặc định)
 #                real    = tự thu thập dữ liệu thị trường (cần nguồn dữ liệu truy cập được từ máy dựng)
 #   SKIP_TESTS   1 = bỏ qua kiểm thử (chỉ dùng khi cần sửa gấp)
 set -euo pipefail
 
-SITE_URL="${SITE_URL:-https://dautu.phantichtaichinh.com/}"
+SITE_URL="${SITE_URL:-https://dautu.dulieuphantich.com/}"
 BUILD_MODE="${BUILD_MODE:-preview}"
 OUT="build/site"
 

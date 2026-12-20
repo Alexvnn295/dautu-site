@@ -3,7 +3,7 @@ site:
   name: "Đầu Tư Tỉnh Táo"            # TÊN TẠM — đổi khi chốt thương hiệu
   tagline: "Số liệu trước, cảm xúc sau"
   description: "Dữ liệu, công cụ và kiến thức để so sánh cổ phiếu, quỹ mở và các kênh đầu tư tại Việt Nam. Không phải khuyến nghị đầu tư."
-  url: "https://dautu.phantichtaichinh.com/"
+  url: "https://dautu.dulieuphantich.com/"
   author: "Trieu Cao – Alex"
   repo: "https://github.com/Alexvnn295/dautu-site"
   contact: ""                         # email liên hệ/gỡ dữ liệu — điền trước khi quảng bá

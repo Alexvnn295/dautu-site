@@ -71,13 +71,13 @@ Chi tiết phạm vi và kết quả: [docs/KIEM-THU.md](docs/KIEM-THU.md).
 
 ## Triển khai (Cloudflare Workers, chính thức)
 
-Website chạy tại **https://dautu.phantichtaichinh.com** (Cloudflare Workers, chỉ tài nguyên tĩnh, gói miễn phí).
-Trang chủ tên miền `phantichtaichinh.com` nằm ở thư mục `portal/` (Worker riêng tên `phantichtaichinh`).
+Website chạy tại **https://dautu.dulieuphantich.com** (Cloudflare Workers, chỉ tài nguyên tĩnh, gói miễn phí).
+Trang chủ tên miền `dulieuphantich.com` nằm ở thư mục `portal/` (Worker riêng tên `dulieuphantich`).
 
 1. Cloudflare → **Workers & Pages → Create → Import a repository** → chọn `Alexvnn295/dautu-site`, nhánh `main`.
 2. Tên Worker: `dautu` (phải khớp `wrangler.jsonc`). **Build command:** `bash tools/cloudflare_build.sh`.
    **Deploy command:** `npx wrangler deploy`. Thư mục gốc: để trống.
-3. **Deploy.** Lần đầu, Cloudflare tự tạo DNS và chứng chỉ cho `dautu.phantichtaichinh.com` (khai báo trong `routes`).
+3. **Deploy.** Lần đầu, Cloudflare tự tạo DNS và chứng chỉ cho `dautu.dulieuphantich.com` (khai báo trong `routes`).
 4. Từ đó mỗi commit lên `main` tự dựng lại. Kiểm thử hoặc bộ soát không đạt → không triển khai, bản cũ giữ nguyên.
 
 `tools/cloudflare_build.sh` cài đặt → chạy kiểm thử (không gọi mạng) → dựng bản số liệu nhập tay (`config/snapshot.yaml`,

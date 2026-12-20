@@ -1,15 +1,15 @@
-// Trang chủ phantichtaichinh.com: website tĩnh, chỉ tài nguyên trong ./public, không cần bước dựng.
+// Trang chủ dulieuphantich.com: website tĩnh, chỉ tài nguyên trong ./public, không cần bước dựng.
 // Mỗi chuyên mục là một Worker riêng ở subdomain riêng (dautu., bongda., vietlott.).
 {
-  "name": "phantichtaichinh",
+  "name": "dulieuphantich",
   "compatibility_date": "2026-12-19",
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
   },
   "routes": [
-    { "pattern": "phantichtaichinh.com", "custom_domain": true },
-    { "pattern": "www.phantichtaichinh.com", "custom_domain": true }
+    { "pattern": "dulieuphantich.com", "custom_domain": true },
+    { "pattern": "www.dulieuphantich.com", "custom_domain": true }
   ],
   "observability": { "enabled": false }
 }
