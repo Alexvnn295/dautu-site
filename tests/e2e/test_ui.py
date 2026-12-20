@@ -566,7 +566,7 @@ def test_navigation_links_and_history(session):
     assert session.text("#app h1") == "Danh mục của tôi"
     page.locator("footer a", has_text="Trạng thái dữ liệu").click(); session.settle()
     assert session.text("#app h1") == "Trạng thái dữ liệu"
-    page.locator("a.brand").click(); session.settle()
+    page.locator(".hdr a.brand").click(); session.settle()
     assert session.text("#app h1").startswith("100 triệu đồng")
     assert page.evaluate("window.scrollY") == 0
     assert session.problems == []
@@ -736,7 +736,8 @@ def test_theme_change_redraws_charts(make_session):
     assert opt_bg >= 1 and s.problems == []
 
 
-AXE_VIEWS = ["tong-quan", "kenh-dau-tu", "quy-mo", "quy-mo-QMCP02", "co-phieu", "co-phieu-M02", "cong-cu", "danh-muc", "kien-thuc", "bai-lai-kep", "du-lieu", "mien-tru"]
+AXE_VIEWS = ["tong-quan", "kenh-dau-tu", "quy-mo", "quy-mo-QMCP02", "co-phieu", "co-phieu-M02", "cong-cu", "danh-muc", "kien-thuc", "bai-lai-kep", "du-lieu", "mien-tru",
+             "theo-doi", "bang-gia", "tai-khoan", "lien-he", "hoi-dap", "doi-tac"]
 
 
 @pytest.mark.parametrize("scheme", ["light", "dark"])
@@ -857,7 +858,7 @@ def test_preview_build_shows_only_real_numbers(browser, tmp_path):
             assert vn_num(round((snap["gold"]["sell"] - world) / 1e6, 1), 1) in gold
             assert any(c.startswith("Vàng thế giới") for c in s.texts("#board .cell"))
             visible = [a.inner_text() for a in page.locator(".nav a").all() if a.is_visible()]
-            assert visible == ["Tổng quan", "Công cụ", "Danh mục", "Kiến thức"]
+            assert visible == ["Tổng quan", "Theo dõi", "Công cụ", "Danh mục", "Kiến thức", "Bảng giá"]
             for name in ("quy-mo", "co-phieu", "kenh-dau-tu", "co-phieu-M01"):
                 s.go(name)
                 assert s.text("#app h1") == "Mục này mở khi có dữ liệu thật"
