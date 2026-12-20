@@ -274,8 +274,9 @@
       var side = el("div", { class: "panel" }, [el("h2", { class: "h3", text: "Kênh khác" }), el("ul", { class: "plain-list" }, [
         site.contact ? el("li", {}, ["Email: ", el("a", { href: "mailto:" + site.contact, text: site.contact })]) : null,
         site.repo ? el("li", {}, ["Báo lỗi công khai: ", el("a", { href: site.repo + "/issues", rel: "noopener", text: "mục Issues trên GitHub" })]) : null,
-        site.channel_url ? el("li", {}, ["Kênh ", el("a", { href: site.channel_url, rel: "noopener", text: site.channel_name })]) : el("li", { text: "Kênh " + (site.channel_name || "") + " (sắp gắn liên kết)" }),
-        el("li", {}, [el("a", { href: "#hoi-dap", text: "Câu hỏi thường gặp" })])]),
+        site.owner ? el("li", {}, ["Website tác giả: ", el("a", { href: site.owner.url, rel: "noopener", text: site.owner.url.replace("https://", "") })]) : null].concat(
+        (site.socials || []).map(function (x) { return el("li", {}, [x.name + ": ", el("a", { href: x.url, rel: "noopener", text: x.label })]); }), [
+        el("li", {}, [el("a", { href: "#hoi-dap", text: "Câu hỏi thường gặp" })])])),
         el("p", { class: "small muted", text: "Trang không trả lời câu hỏi kiểu nên mua mã nào; những câu hỏi về cách tính, nguồn số liệu, lỗi hiển thị luôn được đọc." })]);
       root.appendChild(el("div", { class: "grid2" }, [el("div", {}, [form, out]), side]));
       return root;

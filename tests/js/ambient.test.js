@@ -20,8 +20,9 @@ const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const lum = (h) => { const c = hex(h); return 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]); };
 const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-const BASE = { light: { surface: "#ffffff", plane: "#f3f4f8", ink2: "#5a5f70", up: "#006c10", down: "#c4302b" },
-  dark: { surface: "#191a1e", plane: "#0e0f13", ink2: "#9c9ea8", up: "#53c556", down: "#f0716f" } };
+// Phải khớp các biến trong app.css (nền, chữ phụ, màu tăng/giảm) của bộ nhận diện trieucao.com.
+const BASE = { light: { surface: "#ffffff", plane: "#f6f8f7", ink2: "#4d5d57", up: "#127a12", down: "#c4302b" },
+  dark: { surface: "#14201c", plane: "#0b1411", ink2: "#a0b1ab", up: "#53c556", down: "#f0716f" } };
 
 test("mùa theo miền: Bắc bốn mùa, Nam mùa khô và mùa mưa", () => {
   assert.equal(A.season("2026-12-12", "bac"), "dong");

@@ -1,4 +1,4 @@
-// Giao diện theo mùa và thời tiết. Chỉ đổi màu nhấn, nền trang và một dải mảnh dưới đầu trang; KHÔNG đụng tới màu
+// Giao diện theo mùa và thời tiết. Chỉ đổi sắc nền nhạt, nền trang và một dải mảnh dưới đầu trang; KHÔNG đụng tới màu
 // tăng/giảm, màu chuỗi biểu đồ hay màu bảng điện, để ý nghĩa số liệu luôn giữ nguyên. Thời tiết lấy từ meta.json
 // (máy chủ dựng trang đã tải sẵn): trình duyệt không gọi dịch vụ thời tiết và không hỏi vị trí người xem.
 (function () {
@@ -10,21 +10,23 @@
   var TET = { 2026: "2026-02-17", 2027: "2027-02-06", 2028: "2028-01-26", 2029: "2029-02-13", 2030: "2030-02-03" };
   var TET_BEFORE = 14, TET_AFTER = 15;          // từ 14 ngày trước mùng 1 tới Rằm tháng Giêng
 
-  // [màu nhấn, nền nhạt của màu nhấn] cho nền sáng và nền tối. Mọi màu nhấn đạt tương phản ≥ 4,5:1 trên mọi nền trang.
+  // [màu nhấn, nền nhạt của màu nhấn] cho nền sáng và nền tối. Màu nhấn luôn là xanh rêu của hệ sinh thái trieucao.com
+  // để thương hiệu không đổi theo mùa; mùa chỉ đổi sắc nền nhạt. Mọi tổ hợp đạt tương phản ≥ 4,5:1 (xem ambient.test.js).
+  var BRAND = { light: "#003527", dark: "#8fdcb9" };
   var PALETTES = {
-    tet: { name: "Tết", light: ["#8a2463", "#f9ecf4"], dark: ["#f29bcf", "#3a1a30"] },
-    xuan: { name: "Mùa xuân", light: ["#5b3fa8", "#f0ecfa"], dark: ["#b8a5ff", "#2a2347"] },
-    ha: { name: "Mùa hạ", light: ["#0b5f8a", "#e5f1f8"], dark: ["#7cc4ee", "#14303f"] },
-    thu: { name: "Mùa thu", light: ["#8a4b0f", "#f8eee2"], dark: ["#f2c38b", "#3a2a17"] },
-    dong: { name: "Mùa đông", light: ["#2f3a9e", "#eceefb"], dark: ["#9aa5ff", "#22264a"] },
-    kho: { name: "Mùa khô", light: ["#7a5300", "#f7f0df"], dark: ["#e6c15c", "#352c12"] },
-    mua_mua: { name: "Mùa mưa", light: ["#0d6a6a", "#e2f3f2"], dark: ["#6fd6cf", "#123533"] }
+    tet: { name: "Tết", light: [BRAND.light, "#f6ebe3"], dark: [BRAND.dark, "#2a211b"] },
+    xuan: { name: "Mùa xuân", light: [BRAND.light, "#e8f2ea"], dark: [BRAND.dark, "#16301f"] },
+    ha: { name: "Mùa hạ", light: [BRAND.light, "#e2f0ee"], dark: [BRAND.dark, "#132f2c"] },
+    thu: { name: "Mùa thu", light: [BRAND.light, "#f2ede1"], dark: [BRAND.dark, "#2a2619"] },
+    dong: { name: "Mùa đông", light: [BRAND.light, "#e4efe9"], dark: [BRAND.dark, "#173129"] },
+    kho: { name: "Mùa khô", light: [BRAND.light, "#f0eee2"], dark: [BRAND.dark, "#28271a"] },
+    mua_mua: { name: "Mùa mưa", light: [BRAND.light, "#e1eeec"], dark: [BRAND.dark, "#12302c"] }
   };
   var PLANES = {
-    light: { nang: "#f5f4ef", may: "#f2f3f6", mua: "#edf1f6", giong: "#e9edf3" },
-    dark: { nang: "#121110", may: "#0e0f13", mua: "#0c1015", giong: "#0a0d12" }
+    light: { nang: "#f7f7f2", may: "#f4f6f5", mua: "#eff4f3", giong: "#ebf1ef" },
+    dark: { nang: "#11140f", may: "#0b1411", mua: "#0a1314", giong: "#091110" }
   };
-  var ACCENT_INK = { light: "#ffffff", dark: "#0e0f13" };
+  var ACCENT_INK = { light: "#ffffff", dark: "#062018" };
   var WEATHER = { nang: "Nắng", may: "Nhiều mây", mua: "Mưa", giong: "Dông" };
   var WEATHER_SHORT = { nang: "Nắng", may: "Mây", mua: "Mưa", giong: "Dông" };
   var CITIES = { hcm: { name: "TP.HCM", region: "nam" }, hn: { name: "Hà Nội", region: "bac" } };
