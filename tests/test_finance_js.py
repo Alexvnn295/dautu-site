@@ -108,7 +108,7 @@ def test_dashboard_growth_matches_python(packs):
         assert end > 0 and c.annualize(end / 100e6 - 1, years) == pytest.approx((lv[-1] / lv[base]) ** (1 / years) - 1)
 
 
-@pytest.mark.parametrize("name,count", [("finance.test.js", 16), ("contrast.test.js", 5), ("ambient.test.js", 5)])
+@pytest.mark.parametrize("name,count", [("finance.test.js", 16), ("contrast.test.js", 5), ("ambient.test.js", 5), ("commerce.test.js", 6)])
 def test_javascript_unit_tests_pass(name, count):
     proc = subprocess.run([NODE, "--test", str(JS_DIR / name)], capture_output=True, text=True, timeout=180)
     assert proc.returncode == 0, proc.stdout[-3000:]

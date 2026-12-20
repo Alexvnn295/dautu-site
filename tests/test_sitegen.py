@@ -232,14 +232,15 @@ def test_standalone_build_is_a_single_page_app(packs, cfg, tmp_path):
     """Bản dùng làm Artifact: chỉ có index.html, assets và data; không trỏ tới tệp HTML nào khác."""
     out = rebuild(packs, cfg, tmp_path, site__standalone=True, site__repo="")
     top = sorted(p.name for p in out.iterdir())
-    assert top == ["assets", "data", "index.html"]
+    thumb = ["thumb.jpg"] if (ROOT / "site" / "assets" / "thumb.jpg").exists() else []   # ảnh xem trước thẻ Artifact (tuỳ có)
+    assert top == ["assets", "data", "index.html"] + thumb
     html = read(out / "index.html")
     assert ".html" not in html and "canonical" not in html and "og:url" not in html and "Mã nguồn" not in html
     assert html.index("<title>") < html.index('name="claude:search"') and "<noscript>" in html
     assert sitegen.check_links(out) == [] and compliance.scan_dir(out) == []
     files = sorted(str(p.relative_to(out)) for p in out.rglob("*") if p.is_file())
-    assert files == ["assets/app.css", "assets/app.js"] + sorted(f"data/{p.name}" for p in (out / "data").glob("*.json")) + ["index.html"]
-    assert len(files) == 14                                                # không mang theo tệp nào của bên thứ ba
+    assert files == ["assets/app.css", "assets/app.js"] + sorted(f"data/{p.name}" for p in (out / "data").glob("*.json")) + ["index.html"] + thumb
+    assert len(files) == 15 + len(thumb)                                               # không mang theo tệp nào của bên thứ ba
     # Thư viện biểu đồ: đúng một thẻ script ngoài, ghim phiên bản, có mã băm toàn vẹn khớp bản đã kiểm thử
     ext = re.findall(r'<(?:script|link)[^>]+(?:src|href)="(https://[^"]+)"[^>]*>', html)
     assert len(ext) == 1 and re.fullmatch(r"https://cdn\.jsdelivr\.net/npm/echarts@\d+\.\d+\.\d+/dist/echarts\.min\.js", ext[0])
@@ -250,3 +251,24 @@ def test_standalone_build_is_a_single_page_app(packs, cfg, tmp_path):
         assert f'integrity="{want}" crossorigin="anonymous"' in html
     privacy = [p for p in json.loads(read(out / "data" / "knowledge.json"))["pages"] if p["slug"] == "quyen-rieng-tu"][0]["html"]
     assert "cdn.jsdelivr.net" in privacy and "GitHub Pages" not in privacy   # câu chữ đúng với bản đang xem
+
+
+def test_commerce_pack_and_checks(built_site):
+    import json
+    from dautu import sitegen
+    c = json.loads((built_site / "data" / "commerce.json").read_text(encoding="utf-8"))
+    keys = [p["key"] for p in c["plans"]]
+    assert keys[0] == "free" and "pro" in keys
+    assert all(len(f["values"]) == len(keys) for f in c["features"])
+    assert c["limits"]["free"]["watch"] < c["limits"]["pro"]["watch"]
+    assert "dự kiến" in c["launch_note"] and "Chưa thu tiền" in c["launch_note"]
+    base = {"plans": [{"key": "free"}, {"key": "pro"}], "features": [{"name": "x", "values": [True, True]}], "limits": {"free": {"watch": 5}}}
+    assert sitegen.check_commerce(base) == base
+    with pytest.raises(ValueError, match="cần 2 giá trị"):
+        sitegen.check_commerce({**base, "features": [{"name": "x", "values": [True]}]})
+    with pytest.raises(ValueError, match="thiếu gói free"):
+        sitegen.check_commerce({**base, "plans": [{"key": "pro"}]})
+    with pytest.raises(ValueError, match="số nguyên dương"):
+        sitegen.check_commerce({**base, "limits": {"free": {"watch": 0}}})
+    with pytest.raises(ValueError, match="không trỏ tới"):
+        sitegen.check_commerce({**base, "plans": [{"key": "free", "href": "#khong-co"}, {"key": "pro"}]})
