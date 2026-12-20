@@ -9,6 +9,8 @@ from helpers import ROOT
 from dautu import compliance, sitegen
 
 ARTICLES = 12
+import yaml  # noqa: E402
+BASE = yaml.safe_load((ROOT / "config" / "site.yaml").read_text(encoding="utf-8"))["site"]["url"].rstrip("/") + "/"
 PAGES = 4
 
 
@@ -65,7 +67,7 @@ def test_index_shell(built_site):
         assert f'href="#{key}" data-nav="{key}"' in html and label in html
     assert html.count('href="kien-thuc/') == ARTICLES                     # liên kết tĩnh cho máy tìm kiếm và người tắt JS
     assert "<noscript>" in html and 'id="app"' in html
-    assert "https://" not in re.sub(r'(content|href)="https://alexvnn295\.github\.io[^"]*"|href="https://github\.com/[^"]*"', "", html), \
+    assert "https://" not in re.sub(r'(content|href)="' + re.escape(BASE) + r'[^"]*"|href="https://github\.com/[^"]*"', "", html), \
         "trang chủ không được nạp tài nguyên từ máy chủ khác"
 
 
@@ -82,7 +84,7 @@ def test_static_article_page(built_site):
     html = read(built_site / "kien-thuc" / "lai-kep.html")
     assert "<h1>Lãi kép là gì</h1>" in html and 'href="../assets/app.css' in html
     assert 'href="../index.html#kien-thuc"' in html and 'href="../index.html#cong-cu"' in html
-    assert '<link rel="canonical" href="https://alexvnn295.github.io/dautu-site/kien-thuc/lai-kep.html">' in html
+    assert f'<link rel="canonical" href="{BASE}kien-thuc/lai-kep.html">' in html
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
     assert ld["@type"] == "Article" and ld["headline"] == "Lãi kép là gì" and ld["inLanguage"] == "vi" and ld["dateModified"] == "2026-12-10"
     assert "app.js" not in html                                           # trang tĩnh đọc được không cần JavaScript
@@ -92,9 +94,9 @@ def test_sitemap_and_robots(built_site):
     sm = read(built_site / "sitemap.xml")
     locs = re.findall(r"<loc>(.*?)</loc>", sm)
     assert len(locs) == 1 + PAGES + ARTICLES and len(set(locs)) == len(locs)
-    assert locs[0] == "https://alexvnn295.github.io/dautu-site/" and all(u.startswith("https://alexvnn295.github.io/dautu-site/") for u in locs)
+    assert locs[0] == BASE and all(u.startswith(BASE) for u in locs)
     assert "<lastmod>2026-12-10</lastmod>" in sm
-    assert "Sitemap: https://alexvnn295.github.io/dautu-site/sitemap.xml" in read(built_site / "robots.txt")
+    assert f"Sitemap: {BASE}sitemap.xml" in read(built_site / "robots.txt")
     assert "404.html" not in sm
 
 

@@ -69,7 +69,22 @@ python -m pytest -q tests/e2e                       # giao diện bằng trình 
 
 Chi tiết phạm vi và kết quả: [docs/KIEM-THU.md](docs/KIEM-THU.md).
 
-## Triển khai (GitHub Pages)
+## Triển khai (Cloudflare Workers, chính thức)
+
+Website chạy tại **https://dautu.phantichtaichinh.com** (Cloudflare Workers, chỉ tài nguyên tĩnh, gói miễn phí).
+Trang chủ tên miền `phantichtaichinh.com` nằm ở thư mục `portal/` (Worker riêng tên `phantichtaichinh`).
+
+1. Cloudflare → **Workers & Pages → Create → Import a repository** → chọn `Alexvnn295/dautu-site`, nhánh `main`.
+2. Tên Worker: `dautu` (phải khớp `wrangler.jsonc`). **Build command:** `bash tools/cloudflare_build.sh`.
+   **Deploy command:** `npx wrangler deploy`. Thư mục gốc: để trống.
+3. **Deploy.** Lần đầu, Cloudflare tự tạo DNS và chứng chỉ cho `dautu.phantichtaichinh.com` (khai báo trong `routes`).
+4. Từ đó mỗi commit lên `main` tự dựng lại. Kiểm thử hoặc bộ soát không đạt → không triển khai, bản cũ giữ nguyên.
+
+`tools/cloudflare_build.sh` cài đặt → chạy kiểm thử (không gọi mạng) → dựng bản số liệu nhập tay (`config/snapshot.yaml`,
+ẩn dữ liệu mẫu) → soát liên kết → ghi `_headers` (CSP chỉ cho phép tệp của chính website, xem `tools/cf_headers.py`).
+Biến tuỳ chọn: `SITE_URL`, `BUILD_MODE=real`, `SKIP_TESTS=1`.
+
+## Triển khai dự phòng (GitHub Pages)
 
 1. Đẩy mã lên nhánh `main` của kho **public** (GitHub Pages miễn phí cần kho public).
 2. Vào **Actions**, chạy tay workflow **“Thăm dò nguồn dữ liệu”** để biết nguồn nào gọi được từ máy GitHub.

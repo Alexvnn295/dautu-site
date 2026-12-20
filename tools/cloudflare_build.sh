@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Dựng website cho Cloudflare Workers (Workers Builds chạy tệp này mỗi lần có commit mới trên nhánh main).
+#
+# Thứ tự: cài đặt → kiểm thử (không gọi mạng) → dựng → soát liên kết → ghi tiêu đề bảo mật.
+# Bước nào lỗi thì dừng: Cloudflare không triển khai, website giữ nguyên bản đang chạy.
+#
+# Biến môi trường (đặt ở Settings > Build > Variables and secrets nếu muốn đổi):
+#   SITE_URL     URL gốc của website       (mặc định https://dautu.phantichtaichinh.com/)
+#   BUILD_MODE   preview = số liệu nhập tay trong config/snapshot.yaml, ẩn mọi dữ liệu mẫu (mặc định)
+#                real    = tự thu thập dữ liệu thị trường (cần nguồn dữ liệu truy cập được từ máy dựng)
+#   SKIP_TESTS   1 = bỏ qua kiểm thử (chỉ dùng khi cần sửa gấp)
+set -euo pipefail
+
+SITE_URL="${SITE_URL:-https://dautu.phantichtaichinh.com/}"
+BUILD_MODE="${BUILD_MODE:-preview}"
+OUT="build/site"
+
+echo "== Cài đặt"
+python --version
+python -m pip install --quiet --disable-pip-version-check -r requirements-dev.txt
+python -m pip install --quiet --disable-pip-version-check -e . --no-deps
+npm ci --prefix tools/vendor_build --omit=dev --no-audit --no-fund
+python tools/vendor.py
+
+if [ "${SKIP_TESTS:-0}" != "1" ]; then
+  echo "== Kiểm thử"
+  python -m pytest -q --ignore=tests/e2e -x
+fi
+
+echo "== Dựng (${BUILD_MODE}) cho ${SITE_URL}"
+if [ "${BUILD_MODE}" = "real" ]; then
+  dautu build --mode real --out "${OUT}" --site-url "${SITE_URL}" --budget 900
+else
+  dautu build --mode demo --snapshot --hide-demo --out "${OUT}" --site-url "${SITE_URL}"
+fi
+dautu check --dir "${OUT}"
+
+echo "== Tiêu đề bảo mật"
+python tools/cf_headers.py "${OUT}"
+
+echo "== Xong: $(find "${OUT}" -type f | wc -l) tệp"

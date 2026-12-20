@@ -1,0 +1,16 @@
+// Cloudflare Workers: website tĩnh (chỉ tài nguyên, không có mã chạy phía máy chủ).
+// Workers Builds dựng bằng tools/cloudflare_build.sh rồi chạy `npx wrangler deploy`.
+// Lần triển khai đầu, Cloudflare tự tạo bản ghi DNS và chứng chỉ cho tên miền dưới đây.
+{
+  "name": "dautu",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./build/site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "dautu.phantichtaichinh.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": false }
+}
