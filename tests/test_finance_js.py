@@ -110,6 +110,6 @@ def test_dashboard_growth_matches_python(packs):
 
 @pytest.mark.parametrize("name,count", [("finance.test.js", 16), ("contrast.test.js", 5), ("ambient.test.js", 5), ("commerce.test.js", 6)])
 def test_javascript_unit_tests_pass(name, count):
-    proc = subprocess.run([NODE, "--test", str(JS_DIR / name)], capture_output=True, text=True, timeout=180)
+    proc = subprocess.run([NODE, "--test", "--test-reporter=tap", str(JS_DIR / name)], capture_output=True, text=True, timeout=180)
     assert proc.returncode == 0, proc.stdout[-3000:]
     assert "# fail 0" in proc.stdout and f"# pass {count}" in proc.stdout
