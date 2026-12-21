@@ -1,11 +1,11 @@
-# Số liệu thật cho dải giá trên cùng, nhập tay khi website chưa chạy dữ liệu tự động.
+# Số liệu thật cho dải giá trên cùng, nhập tay hoặc do lượt cập nhật tự động ghi (dautu snapshot-update).
 # Chỉ dùng khi dựng với cờ --snapshot. Khi pipeline chạy dữ liệu thật thì bỏ cờ này.
-asof: "2026-12-18"
+asof: "2026-12-21"
 indices:
-  - {key: VNINDEX, name: "VN-Index", last: 1643.33, pts_1d: -5.30, prev_year_close: 1784.49}
-  - {key: VN30, name: "VN30", last: 1735.84, pts_1d: -8.39}
-  - {key: HNX, name: "HNX-Index", last: 239.75, pts_1d: 3.36}
-  - {key: UPCOM, name: "UPCoM-Index", last: 121.10, pts_1d: 0.69}
+  - {key: "VNINDEX", name: "VN-Index", last: 1618.66, pts_1d: -24.67, prev_year_close: 1784.49}
+  - {key: "VN30", name: "VN30", last: 1709.03, pts_1d: -26.81}
+  - {key: "HNX", name: "HNX-Index", last: 238.68, pts_1d: -1.07}
+  - {key: "UPCOM", name: "UPCoM-Index", last: 119.66, pts_1d: -1.44}
 gold: {name: "Vàng miếng SJC", buy: 131500000, sell: 135500000, chg_1d: 0}
 # Vàng thế giới (USD/ounce). Quy đổi ra đồng/lượng trong mã: 1 lượng = 37,5 g = 1,20565 ounce, theo giá bán USD bên dưới.
 gold_world: {usd_oz: 3695, chg_1d: 34, date: "2026-12-18"}
@@ -16,45 +16,95 @@ deposit: {rate_12m: 6.8}
 # adv/dec/unch = số mã tăng/giảm/đứng giá trên HOSE.
 sessions:
   - {date: "2026-12-04", vnindex: 1659.55}
-  - {date: "2026-12-07", vnindex: 1657.80}
+  - {date: "2026-12-07", vnindex: 1657.8}
   - {date: "2026-12-08", vnindex: 1642.96}
   - {date: "2026-12-09", vnindex: 1671.98}
   - {date: "2026-12-10", vnindex: 1672.03}
-  - {date: "2026-12-11", vnindex: 1660.10}
-  - {date: "2026-12-14", vnindex: 1662.02, vn30: 1765.40, hnx: 228.32, upcom: 119.48, value: 7784.15, foreign: -385.40, adv: 155, dec: 161, unch: 65}
+  - {date: "2026-12-11", vnindex: 1660.1}
+  - {date: "2026-12-14", vnindex: 1662.02, vn30: 1765.4, hnx: 228.32, upcom: 119.48, value: 7784.15, foreign: -385.4, adv: 155, dec: 161, unch: 65}
   - {date: "2026-12-15", vnindex: 1659.18, vn30: 1769.14, hnx: 226.35, upcom: 119.93, value: 7537.92, foreign: 89.03, adv: 169, dec: 143, unch: 63}
-  - {date: "2026-12-16", vnindex: 1657.60, vn30: 1757.91, hnx: 230.83, upcom: 120.30, value: 8080.73, foreign: -585.06, adv: 202, dec: 122, unch: 53}
+  - {date: "2026-12-16", vnindex: 1657.6, vn30: 1757.91, hnx: 230.83, upcom: 120.3, value: 8080.73, foreign: -585.06, adv: 202, dec: 122, unch: 53}
   - {date: "2026-12-17", vnindex: 1648.63, vn30: 1744.23, hnx: 236.39, upcom: 120.41, value: 7256.65, foreign: -744.11, adv: 137, dec: 167, unch: 68}
-  - {date: "2026-12-18", vnindex: 1643.33, vn30: 1735.84, hnx: 239.75, upcom: 121.10, value: 9412.36, foreign: 108.55, adv: 127, dec: 199, unch: 46}
+  - {date: "2026-12-18", vnindex: 1643.33, vn30: 1735.84, hnx: 239.75, upcom: 121.1, value: 9412.36, foreign: 108.55, adv: 127, dec: 199, unch: 46}
+  - {date: "2026-12-21", vnindex: 1618.66, vn30: 1709.03, hnx: 238.68, upcom: 119.66, foreign: -765.08, adv: 63, dec: 270, unch: 40}
 sources:
-  - "Chỉ số, thanh khoản, khối ngoại, độ rộng: bản tin chứng khoán Finhay các phiên 04–18/12/2026 (dữ liệu Vietstock); VN-Index cuối 2025: 1.784,49 điểm"
+  - "Chỉ số, khối ngoại, độ rộng: bản tin chứng khoán các phiên 04–18/12/2026 (Finhay, dữ liệu Vietstock); phiên 21/12/2026: Vietstock Daily, Tin nhanh Chứng khoán, VietnamPlus, Thương Trường, Báo Công Luận. VN-Index cuối 2025: 1.784,49 điểm"
+  - "Giá trị khớp lệnh HOSE phiên 21/12/2026 để trống vì các nguồn lệch nhau (9.568 và trên 9.600 tỷ đồng)"
   - "Vàng SJC: niêm yết sáng 18/12/2026 (Thời báo Tài chính Việt Nam, Báo Lào Cai); vàng thế giới 18/12/2026: 3.695 USD/ounce (Báo Lào Cai)"
   - "USD: niêm yết Vietcombank 15 giờ 30 ngày 17/12/2026 (CafeF)"
   - "Tiền gửi: lãi suất trực tuyến 12 tháng nhóm Big4, kiểm tra ngày 12/12/2026"
 # Dự báo thời tiết cho giao diện theo mùa (cùng định dạng mà pipeline ghi từ MET Norway). kind: nang | may | mua | giong
 climate:
-  source: "Dự báo thời tiết tra ngày 14/12/2026 (quy đổi °F sang °C)"
-  fetched: "2026-12-14T21:40+07:00"
+  source: Dự báo thời tiết tra ngày 14/12/2026 (quy đổi °F sang °C)
+  fetched: 2026-12-14T21:40+07:00
   cities:
     hcm:
-      name: "TP.HCM"
+      name: TP.HCM
       days:
-        - {date: "2026-12-14", kind: mua, tmax: 34.0, tmin: 25.3}
-        - {date: "2026-12-15", kind: may, tmax: 34.1, tmin: 25.0}
-        - {date: "2026-12-16", kind: may, tmax: 33.8, tmin: 24.9}
-        - {date: "2026-12-17", kind: may, tmax: 33.6, tmin: 25.3}
-        - {date: "2026-12-18", kind: may, tmax: 33.4, tmin: 25.1}
-        - {date: "2026-12-19", kind: may, tmax: 33.4, tmin: 25.3}
-        - {date: "2026-12-20", kind: may, tmax: 32.9, tmin: 24.2}
-        - {date: "2026-12-21", kind: may, tmax: 31.9, tmin: 23.1}
+      - date: '2026-12-14'
+        kind: mua
+        tmax: 34.0
+        tmin: 25.3
+      - date: '2026-12-15'
+        kind: may
+        tmax: 34.1
+        tmin: 25.0
+      - date: '2026-12-16'
+        kind: may
+        tmax: 33.8
+        tmin: 24.9
+      - date: '2026-12-17'
+        kind: may
+        tmax: 33.6
+        tmin: 25.3
+      - date: '2026-12-18'
+        kind: may
+        tmax: 33.4
+        tmin: 25.1
+      - date: '2026-12-19'
+        kind: may
+        tmax: 33.4
+        tmin: 25.3
+      - date: '2026-12-20'
+        kind: may
+        tmax: 32.9
+        tmin: 24.2
+      - date: '2026-12-21'
+        kind: may
+        tmax: 31.9
+        tmin: 23.1
     hn:
-      name: "Hà Nội"
+      name: Hà Nội
       days:
-        - {date: "2026-12-14", kind: may, tmax: 22.1, tmin: 17.9}
-        - {date: "2026-12-15", kind: mua, tmax: 19.9, tmin: 17.2}
-        - {date: "2026-12-16", kind: may, tmax: 17.8, tmin: 13.6}
-        - {date: "2026-12-17", kind: may, tmax: 16.2, tmin: 13.6}
-        - {date: "2026-12-18", kind: may, tmax: 18.4, tmin: 13.6}
-        - {date: "2026-12-19", kind: may, tmax: 14.8, tmin: 11.3}
-        - {date: "2026-12-20", kind: may, tmax: 15.2, tmin: 10.8}
-        - {date: "2026-12-21", kind: may, tmax: 15.8, tmin: 10.8}
+      - date: '2026-12-14'
+        kind: may
+        tmax: 22.1
+        tmin: 17.9
+      - date: '2026-12-15'
+        kind: mua
+        tmax: 19.9
+        tmin: 17.2
+      - date: '2026-12-16'
+        kind: may
+        tmax: 17.8
+        tmin: 13.6
+      - date: '2026-12-17'
+        kind: may
+        tmax: 16.2
+        tmin: 13.6
+      - date: '2026-12-18'
+        kind: may
+        tmax: 18.4
+        tmin: 13.6
+      - date: '2026-12-19'
+        kind: may
+        tmax: 14.8
+        tmin: 11.3
+      - date: '2026-12-20'
+        kind: may
+        tmax: 15.2
+        tmin: 10.8
+      - date: '2026-12-21'
+        kind: may
+        tmax: 15.8
+        tmin: 10.8

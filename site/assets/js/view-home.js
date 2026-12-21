@@ -128,17 +128,19 @@
       tiles.appendChild(el("div", { class: "tile", "data-index": ix.key }, rows));
     });
     sec.appendChild(tiles);
-    var last = sess.filter(function (r) { return r.value != null; }).slice(-1)[0];
-    if (last) {
+    // Mỗi ô lấy phiên gần nhất có đúng số đó (có phiên chỉ đối chiếu được một phần), và ghi ngày của chính số ấy.
+    var lastOf = function (k) { return sess.filter(function (r) { return r[k] != null; }).slice(-1)[0]; };
+    var lv = lastOf("value"), lf = lastOf("foreign"), lb = lastOf("adv"), today = [];
+    if (lv) {
       var avg = sess.filter(function (r) { return r.value != null; }), avgV = avg.reduce(function (a, r) { return a + r.value; }, 0) / avg.length;
-      sec.appendChild(el("div", { class: "grid-auto", id: "session-today", style: { "margin-top": "14px" } }, [
-        el("div", { class: "tile" }, [el("div", { class: "lab", text: "Giá trị khớp lệnh HOSE · " + fmt.date(last.date) }), el("div", { class: "val num", text: bn(last.value) }),
-          el("div", { class: "dl" }, [DT.delta(last.value / avgV - 1, 0, { arrow: false }), el("span", { class: "muted", text: " so với bình quân " + avg.length + " phiên" })])]),
-        el("div", { class: "tile" }, [el("div", { class: "lab", text: "Khối ngoại trên HOSE · " + fmt.date(last.date) }),
-          el("div", { class: "val num " + (last.foreign > 0 ? "up" : last.foreign < 0 ? "down" : ""), text: (last.foreign > 0 ? "+" : last.foreign < 0 ? "−" : "") + bn(Math.abs(last.foreign)) }),
-          el("div", { class: "dl muted", text: last.foreign > 0 ? "Mua ròng" : last.foreign < 0 ? "Bán ròng" : "Cân bằng" })]),
-        el("div", { class: "tile" }, [el("div", { class: "lab", text: "Độ rộng HOSE · " + fmt.date(last.date) }), breadthBar(last)])]));
+      today.push(el("div", { class: "tile" }, [el("div", { class: "lab", text: "Giá trị khớp lệnh HOSE · " + fmt.date(lv.date) }), el("div", { class: "val num", text: bn(lv.value) }),
+        el("div", { class: "dl" }, [DT.delta(lv.value / avgV - 1, 0, { arrow: false }), el("span", { class: "muted", text: " so với bình quân " + avg.length + " phiên" })])]));
     }
+    if (lf) today.push(el("div", { class: "tile" }, [el("div", { class: "lab", text: "Khối ngoại trên HOSE · " + fmt.date(lf.date) }),
+      el("div", { class: "val num " + (lf.foreign > 0 ? "up" : lf.foreign < 0 ? "down" : ""), text: (lf.foreign > 0 ? "+" : lf.foreign < 0 ? "−" : "") + bn(Math.abs(lf.foreign)) }),
+      el("div", { class: "dl muted", text: lf.foreign > 0 ? "Mua ròng" : lf.foreign < 0 ? "Bán ròng" : "Cân bằng" })]));
+    if (lb) today.push(el("div", { class: "tile" }, [el("div", { class: "lab", text: "Độ rộng HOSE · " + fmt.date(lb.date) }), breadthBar(lb)]));
+    if (today.length) sec.appendChild(el("div", { class: "grid-auto", id: "session-today", style: { "margin-top": "14px" } }, today));
     sec.appendChild(el("p", { class: "note", style: { "margin-top": "12px" }, text: "Giá đóng cửa phiên " + fmt.date(board.asof) + ". Biên độ 52 tuần, bảng mã và quỹ sẽ hiện khi trang chạy dữ liệu tự động hằng ngày." }));
     return sec;
   }
@@ -147,7 +149,8 @@
   function sessionsSection(board) {
     var sess = board.sessions || [];
     if (sess.length < 3) return null;
-    var det = sess.filter(function (r) { return r.value != null; });
+    var det = sess.filter(function (r) { return r.foreign != null; });     // phiên có số khối ngoại; cột khác thiếu thì ghi "—"
+    var n2 = function (x) { return x == null ? "—" : fmt.num(x, 2); };
     var t = sess.map(function (r) { return isoDay(r.date); }), v = sess.map(function (r) { return r.vnindex; });
     var sec = el("section", { class: "sec", id: "sessions" }, [el("h2", { text: "Các phiên gần đây" }),
       el("p", { class: "lede", style: { "margin-bottom": "14px" }, text: "VN-Index " + sess.length + " phiên từ " + fmt.date(sess[0].date) + " đến " + fmt.date(sess[sess.length - 1].date) +
@@ -166,8 +169,8 @@
       var sumF = det.reduce(function (a, r) { return a + r.foreign; }, 0);
       sec.appendChild(el("div", { style: { "margin-top": "14px" } }, DT.plainTable({ head: ["Phiên", "VN-Index", "Thay đổi", "VN30", "HNX", "UPCoM", "GTGD HOSE", "Khối ngoại", "Tăng / giảm"],
         rows: det.slice().reverse().map(function (r) {
-          return [fmt.date(r.date), fmt.num(r.vnindex, 2), r.chg == null ? "—" : DT.delta(r.chg, 2), fmt.num(r.vn30, 2), fmt.num(r.hnx, 2), fmt.num(r.upcom, 2),
-            bn(r.value), el("span", { class: r.foreign > 0 ? "up" : r.foreign < 0 ? "down" : "", text: signedBn(r.foreign) }), r.adv + " / " + r.dec];
+          return [fmt.date(r.date), fmt.num(r.vnindex, 2), r.chg == null ? "—" : DT.delta(r.chg, 2), n2(r.vn30), n2(r.hnx), n2(r.upcom),
+            r.value == null ? "—" : bn(r.value), el("span", { class: r.foreign > 0 ? "up" : r.foreign < 0 ? "down" : "", text: signedBn(r.foreign) }), r.adv == null ? "—" : r.adv + " / " + r.dec];
         }) })));
       sec.appendChild(el("div", { class: "row", style: { "margin-top": "10px" } }, [el("button", { type: "button", class: "btn", id: "csv-sessions",
         onclick: function () { DT.proGate("Tải số liệu về máy (CSV)"); } }, ["Tải CSV ", el("span", { class: "tag", text: "Pro" })])]));

@@ -90,3 +90,68 @@ def test_cli_refuses_inconsistent_snapshot(tmp_path, monkeypatch):
     bad = snapshot.load(ROOT); bad["sessions"][-1]["vnindex"] += 1
     monkeypatch.setattr(snapshot, "load", lambda root: bad)
     assert cli.main(["build", "--mode", "demo", "--snapshot", "--out", str(tmp_path / "x")]) == 2
+
+
+# ---------------------------------------------------------------- cập nhật tự động
+def _base():
+    from dautu import snapshot
+    return snapshot.load(ROOT)
+
+
+def test_update_appends_session_and_derives_board():
+    from dautu import snapshot
+    snap = _base()
+    last = snapshot.sessions(snap)[-1]
+    nxt = {"date": "2030-01-07", "vnindex": round(last["vnindex"] + 10, 2), "vn30": round(last.get("vn30", 1700) + 5, 2),
+           "hnx": round(last.get("hnx", 230) - 1, 2), "upcom": round(last.get("upcom", 120) + 0.5, 2), "foreign": -12.5, "adv": 200, "dec": 150, "unch": 30}
+    new = snapshot.update(snap, {"sessions": [nxt]})
+    assert new["asof"] == "2030-01-07" and snapshot.check(new) == [] and snapshot.sanity(new) == []
+    idx = {r["key"]: r for r in new["indices"]}
+    assert idx["VNINDEX"]["last"] == nxt["vnindex"] and idx["VNINDEX"]["pts_1d"] == 10.0
+    assert idx["VN30"]["pts_1d"] == 5.0 and idx["HNX"]["pts_1d"] == -1.0
+    assert snap["asof"] != "2030-01-07"                                            # bản gốc không bị sửa
+
+
+def test_update_same_date_replaces_and_keeps_window():
+    from dautu import snapshot
+    snap = _base()
+    d = snapshot.sessions(snap)[-1]["date"]
+    new = snapshot.update(snap, {"sessions": [{**snapshot.sessions(snap)[-1], "foreign": 1.0}]})
+    assert [r["date"] for r in new["sessions"]].count(d) == 1 and new["sessions"][-1]["foreign"] == 1.0
+    many = [{"date": f"2031-0{m}-{dd:02d}", "vnindex": 1600.0} for m in (2, 3) for dd in range(1, 28) if __import__("datetime").date(2031, m, dd).weekday() < 5]
+    assert len(snapshot.update(snap, {"sessions": many})["sessions"]) == snapshot.SESSION_KEEP
+
+
+def test_render_round_trips():
+    import yaml
+    from dautu import snapshot
+    snap = _base()
+    assert yaml.safe_load(snapshot.render(snap)) == snap
+
+
+def test_sanity_catches_unit_and_order_mistakes():
+    from dautu import snapshot
+    snap = _base()
+    assert snapshot.sanity({**snap, "gold": {"buy": 135.5, "sell": 131.5}})                 # triệu thay vì đồng, đảo chiều
+    assert snapshot.sanity({**snap, "usd": {"buy": 26260, "sell": 25850}})
+    assert snapshot.sanity({**snap, "gold_world": {"usd_oz": 36950}})
+    sat = snapshot.update(snap, {"sessions": [{"date": "2030-01-05", "vnindex": 1600.0}]})   # thứ Bảy
+    assert any("cuối tuần" in e for e in snapshot.sanity(sat))
+
+
+def test_cli_snapshot_update_writes_only_when_consistent(tmp_path):
+    import json, shutil
+    from dautu import cli
+    (tmp_path / "config").mkdir()
+    shutil.copy(ROOT / "config" / "snapshot.yaml", tmp_path / "config" / "snapshot.yaml")
+    before = (tmp_path / "config" / "snapshot.yaml").read_text(encoding="utf-8")
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({"sessions": [{"date": "2030-01-07", "vnindex": 99999}]}), encoding="utf-8")
+    assert cli.main(["snapshot-update", "--patch", str(bad), "--root", str(tmp_path)]) == 2
+    assert (tmp_path / "config" / "snapshot.yaml").read_text(encoding="utf-8") == before
+    from dautu import snapshot
+    last = snapshot.sessions(snapshot.load(tmp_path))[-1]
+    good = tmp_path / "good.json"
+    good.write_text(json.dumps({"sessions": [{"date": "2030-01-07", "vnindex": last["vnindex"] + 1, "vn30": last["vn30"], "hnx": last["hnx"], "upcom": last["upcom"]}]}), encoding="utf-8")
+    assert cli.main(["snapshot-update", "--patch", str(good), "--root", str(tmp_path)]) == 0
+    assert snapshot.load(tmp_path)["asof"] == "2030-01-07"

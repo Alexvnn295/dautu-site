@@ -99,6 +99,120 @@ def check(snap: dict) -> list[str]:
     return errs
 
 
+# ---------------------------------------------------------------- cập nhật tự động (lịch chạy hằng ngày)
+SESSION_KEEP = 25                                   # giữ ~5 tuần giao dịch gần nhất
+SESSION_COLS = ("vnindex", "vn30", "hnx", "upcom", "value", "foreign", "adv", "dec", "unch")
+IDX_COLS = (("VN30", "vn30"), ("HNX", "hnx"), ("UPCOM", "upcom"))
+
+
+def sanity(snap: dict) -> list[str]:
+    """Kiểm tra miền giá trị hợp lý để chặn lỗi gõ nhầm đơn vị (nghìn/triệu), đảo mua–bán, phiên cuối tuần."""
+    from datetime import date
+    errs: list[str] = []
+    rows = sessions(snap)
+    for r in rows:
+        d = date.fromisoformat(r["date"])
+        if d.weekday() >= 5:
+            errs.append(f"{r['date']}: phiên rơi vào cuối tuần")
+        if not 500 <= r["vnindex"] <= 5000:
+            errs.append(f"{r['date']}: VN-Index {r['vnindex']} ngoài khoảng hợp lý")
+        if "value" in r and not 1000 <= r["value"] <= 80000:
+            errs.append(f"{r['date']}: giá trị khớp lệnh {r['value']} tỷ đồng ngoài khoảng hợp lý")
+        if "foreign" in r and abs(r["foreign"]) > 15000:
+            errs.append(f"{r['date']}: khối ngoại ròng {r['foreign']} tỷ đồng ngoài khoảng hợp lý")
+        if "adv" in r and not 200 <= r["adv"] + r["dec"] + r.get("unch", 0) <= 700:
+            errs.append(f"{r['date']}: tổng số mã tăng/giảm/đứng giá trên HOSE bất thường")
+    g = snap.get("gold") or {}
+    if g and not (50e6 <= g.get("buy", 0) < g.get("sell", 0) <= 400e6 and g["sell"] - g["buy"] <= 10e6):
+        errs.append("vàng SJC: giá mua/bán sai đơn vị (đồng/lượng), đảo chiều hoặc chênh lệch quá 10 triệu")
+    u = snap.get("usd") or {}
+    if u and not (20000 <= u.get("buy", 0) < u.get("sell", 0) <= 35000):
+        errs.append("USD: tỷ giá mua/bán sai đơn vị hoặc đảo chiều")
+    w = snap.get("gold_world") or {}
+    if w and not 1000 <= w.get("usd_oz", 0) <= 10000:
+        errs.append("vàng thế giới ngoài khoảng 1.000–10.000 USD/ounce")
+    return errs
+
+
+def update(snap: dict, patch: dict) -> dict:
+    """Gộp số liệu mới vào bản nhập tay, rồi tự suy ra dải giá từ các phiên để hai nơi không bao giờ lệch nhau.
+
+    ``patch`` (JSON từ lượt cập nhật): ``sessions`` (thêm/thay theo ngày), ``gold``, ``gold_world``, ``usd``, ``deposit``,
+    ``sources`` (thay toàn bộ), ``climate`` (thay toàn bộ). Không tự đoán: thiếu cột nào thì phiên đó không có cột ấy.
+    """
+    import copy
+    out = copy.deepcopy(snap)
+    by_date = {str(r["date"]): dict(r) for r in out.get("sessions") or []}
+    for r in patch.get("sessions") or []:
+        r = {k: v for k, v in r.items() if k == "date" or (k in SESSION_COLS and v is not None)}
+        if "vnindex" not in r:
+            raise ValueError(f"phiên {r.get('date')}: thiếu vnindex")
+        for k in ("adv", "dec", "unch"):
+            if k in r:
+                r[k] = int(r[k])
+        by_date[str(r["date"])] = {"date": str(r["date"]), **{k: r[k] for k in SESSION_COLS if k in r}}
+    rows = sorted(by_date.values(), key=lambda r: r["date"])[-SESSION_KEEP:]
+    out["sessions"] = rows
+    for k in ("gold", "gold_world", "usd", "deposit", "climate"):
+        if patch.get(k):
+            out[k] = {**(out.get(k) or {}), **patch[k]} if k != "climate" else patch[k]
+    if patch.get("sources"):
+        out["sources"] = list(patch["sources"])
+    last, prev = rows[-1], (rows[-2] if len(rows) > 1 else None)
+    out["asof"] = last["date"]
+    idx = {r["key"]: r for r in out.get("indices") or []}
+    v = idx["VNINDEX"]
+    v["last"] = last["vnindex"]
+    if prev:
+        v["pts_1d"] = round(last["vnindex"] - prev["vnindex"], 2)
+    for key, col in IDX_COLS:
+        if key in idx and col in last:
+            idx[key]["last"] = last[col]
+            if prev and col in prev:
+                idx[key]["pts_1d"] = round(last[col] - prev[col], 2)
+            elif (patch.get("pts") or {}).get(key) is not None:
+                idx[key]["pts_1d"] = float(patch["pts"][key])
+            else:
+                raise ValueError(f"{key}: phiên trước không có số để tính thay đổi; ghi pts.{key} trong bản vá")
+    return out
+
+
+def _flow(d: dict) -> str:
+    def val(x):
+        if isinstance(x, str):
+            return '"' + x.replace('"', '\\"') + '"'
+        if isinstance(x, float):
+            return repr(round(x, 4))
+        return str(x)
+    return "{" + ", ".join(f"{k}: {val(v)}" for k, v in d.items()) + "}"
+
+
+def render(snap: dict) -> str:
+    """Ghi lại ``config/snapshot.yaml`` đúng định dạng có chú thích như bản nhập tay."""
+    L = ["# Số liệu thật cho dải giá trên cùng, nhập tay hoặc do lượt cập nhật tự động ghi (dautu snapshot-update).",
+         "# Chỉ dùng khi dựng với cờ --snapshot. Khi pipeline chạy dữ liệu thật thì bỏ cờ này.",
+         f'asof: "{snap["asof"]}"', "indices:"]
+    L += [f"  - {_flow(r)}" for r in snap.get("indices") or []]
+    if snap.get("gold"):
+        L.append(f"gold: {_flow(snap['gold'])}")
+    L.append("# Vàng thế giới (USD/ounce). Quy đổi ra đồng/lượng trong mã: 1 lượng = 37,5 g = 1,20565 ounce, theo giá bán USD bên dưới.")
+    if snap.get("gold_world"):
+        L.append(f"gold_world: {_flow(snap['gold_world'])}")
+    for k in ("usd", "deposit"):
+        if snap.get(k):
+            L.append(f"{k}: {_flow(snap[k])}")
+    L += ["# Lịch sử phiên gần đây (đóng cửa VN-Index). Phiên nào có đủ chi tiết thì ghi thêm:",
+          "# value = giá trị khớp lệnh HOSE (tỷ đồng, không gồm thoả thuận); foreign = khối ngoại mua(+)/bán(−) ròng trên HOSE (tỷ đồng);",
+          "# adv/dec/unch = số mã tăng/giảm/đứng giá trên HOSE.", "sessions:"]
+    L += [f"  - {_flow(r)}" for r in snap.get("sessions") or []]
+    L.append("sources:")
+    L += [f"  - {_flow({'x': s})[4:-1]}" for s in snap.get("sources") or []]
+    if snap.get("climate"):
+        L.append("# Dự báo thời tiết cho giao diện theo mùa (cùng định dạng mà pipeline ghi từ MET Norway). kind: nang | may | mua | giong")
+        L.append(yaml.safe_dump({"climate": snap["climate"]}, allow_unicode=True, sort_keys=False, width=200).rstrip())
+    return "\n".join(L) + "\n"
+
+
 HIDDEN = ("channels", "funds", "stocks")
 
 

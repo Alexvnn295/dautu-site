@@ -13,6 +13,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+
+import yaml
 from pathlib import Path
 
 from . import compliance, demo, pipeline, sitegen, validate, snapshot
@@ -94,6 +96,36 @@ def cmd_check(args) -> int:
     return 3 if problems else 0
 
 
+def cmd_snapshot_update(args) -> int:
+    """Nạp bản vá JSON vào config/snapshot.yaml; chỉ ghi khi qua mọi bước đối chiếu."""
+    import json
+    root = Path(args.root)
+    snap = snapshot.load(root)
+    patch = json.loads(Path(args.patch).read_text(encoding="utf-8"))
+    try:
+        new = snapshot.update(snap, patch)
+    except (ValueError, KeyError) as e:
+        print(f"[dautu] KHÔNG CẬP NHẬT: {e}", file=sys.stderr)
+        return 2
+    errs = snapshot.check(new) + snapshot.sanity(new)
+    if errs:
+        print("[dautu] KHÔNG CẬP NHẬT: số liệu lệch:\n  - " + "\n  - ".join(errs), file=sys.stderr)
+        return 2
+    text = snapshot.render(new)
+    if yaml.safe_load(text) != yaml.safe_load(snapshot.render(yaml.safe_load(text))):
+        print("[dautu] KHÔNG CẬP NHẬT: lỗi ghi tệp", file=sys.stderr)
+        return 2
+    b = snapshot.board(new)
+    v = next(i for i in b["indices"] if i["key"] == "VNINDEX")
+    print(f"[dautu] số liệu ngày {new['asof']}: VN-Index {v['last']:.2f} ({v['pts_1d']:+.2f}), {len(new['sessions'])} phiên lưu")
+    if args.dry_run:
+        print(text)
+        return 0
+    (root / "config" / "snapshot.yaml").write_text(text, encoding="utf-8")
+    print(f"[dautu] đã ghi {root / 'config' / 'snapshot.yaml'}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="dautu", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -117,6 +149,11 @@ def main(argv: list[str] | None = None) -> int:
     k = sub.add_parser("check", help="soát bản đã dựng")
     k.add_argument("--dir", default="build/site")
     k.set_defaults(fn=cmd_check)
+    s = sub.add_parser("snapshot-update", help="nạp số liệu mới (JSON) vào config/snapshot.yaml sau khi đối chiếu")
+    s.add_argument("--patch", required=True, help="tệp JSON: sessions, gold, gold_world, usd, deposit, sources, climate, pts")
+    s.add_argument("--root", default=str(pipeline.ROOT))
+    s.add_argument("--dry-run", action="store_true", help="chỉ kiểm tra và in kết quả, không ghi tệp")
+    s.set_defaults(fn=cmd_snapshot_update)
     args = ap.parse_args(argv)
     return args.fn(args)
 
