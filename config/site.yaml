@@ -6,13 +6,15 @@ site:
   url: "https://dautu.dulieuphantich.com/"
   author: "Trieu Cao – Alex"
   repo: "https://github.com/Alexvnn295/dautu-site"
-  contact: ""                         # email liên hệ/gỡ dữ liệu — điền trước khi quảng bá
+  contact: "trieucnn@gmail.com"      # email liên hệ, yêu cầu về dữ liệu cá nhân, gỡ dữ liệu
   channel_name: "Trieu Cao & Talks"
   channel_url: "https://www.youtube.com/@TrieuCaoandTalks"
   # Hệ sinh thái Trieu Cao: website chính và các kênh (hiện ở chân trang, Giới thiệu, Liên hệ). Chỉ nhận URL https.
   owner:
     name: "Trieu Cao"
     url: "https://trieucao.com"
+    legal_name: "Cao Nguyễn Nhật Triều"   # chủ sở hữu trang (cá nhân), hiện ở chân trang và trang Quyền riêng tư
+    phone: "0983 440 188"
   socials:
     - {key: youtube, name: "YouTube", label: "Trieu Cao & Talks", url: "https://www.youtube.com/@TrieuCaoandTalks"}
     - {key: facebook, name: "Facebook", label: "Trieu Cao and Talks", url: "https://www.facebook.com/profile.php?id=61596465014427"}

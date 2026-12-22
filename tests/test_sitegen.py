@@ -14,7 +14,7 @@ SITE_CFG = yaml.safe_load((ROOT / "config" / "site.yaml").read_text(encoding="ut
 BASE = SITE_CFG["url"].rstrip("/") + "/"
 # Liên kết ra ngoài được phép: website tác giả và các kênh khai báo trong cấu hình (chỉ là liên kết, không nạp tài nguyên).
 OUTBOUND = [u for u in [(SITE_CFG.get("owner") or {}).get("url"), SITE_CFG.get("channel_url")] + [x["url"] for x in SITE_CFG.get("socials") or []] if u]
-PAGES = 4
+PAGES = 5
 
 
 def read(path):
@@ -26,7 +26,7 @@ def test_build_outputs_expected_files(built_site):
                 "data/meta.json", "data/market.json", "data/stocks.json", "data/series_stocks.json", "data/funds.json",
                 "data/series_funds.json", "data/channels.json", "data/series_indices.json", "data/reference.json",
                 "data/knowledge.json", "data/build.json", "data/store/gold_sjc.csv",
-                "phuong-phap.html", "mien-tru.html", "quyen-rieng-tu.html", "gioi-thieu.html", "kien-thuc/lai-kep.html"]:
+                "phuong-phap.html", "mien-tru.html", "quyen-rieng-tu.html", "dieu-khoan-su-dung.html", "gioi-thieu.html", "kien-thuc/lai-kep.html"]:
         assert (built_site / rel).is_file(), rel
     assert len(list((built_site / "kien-thuc").glob("*.html"))) == ARTICLES
 
@@ -114,7 +114,7 @@ def test_js_bundle_contains_every_module_in_order(built_site):
 def test_knowledge_pack_matches_content(built_site):
     k = json.loads(read(built_site / "data" / "knowledge.json"))
     assert len(k["articles"]) == ARTICLES and len(k["pages"]) == PAGES
-    assert {p["slug"] for p in k["pages"]} == {"phuong-phap", "mien-tru", "quyen-rieng-tu", "gioi-thieu"}
+    assert {p["slug"] for p in k["pages"]} == {"phuong-phap", "mien-tru", "quyen-rieng-tu", "dieu-khoan-su-dung", "gioi-thieu"}
     for item in (*k["articles"], *k["pages"]):
         assert "{%" not in item["html"] and "{{" not in item["html"]      # mẫu Jinja đã được kết xuất hết
         assert "<script" not in item["html"].lower() and "javascript:" not in item["html"].lower()
@@ -161,7 +161,9 @@ def test_default_build_has_no_tracking_and_no_affiliates(built_site):
     pages = {p["slug"]: p["html"] for p in k["pages"]}
     assert "Không cookie theo dõi, không công cụ đo lường của bên thứ ba" in pages["quyen-rieng-tu"]
     assert "Hiện trang không đặt quảng cáo và không dùng liên kết giới thiệu" in pages["mien-tru"]
-    assert "mailto:" not in pages["gioi-thieu"]
+    # Contact is the owner's public email (config/site.yaml), never a company address
+    assert "nhtc.com.vn" not in read(built_site / "index.html")
+    assert ("mailto:" in pages["gioi-thieu"]) == bool(SITE_CFG.get("contact"))
     assert f'<a href="{SITE_CFG["channel_url"]}" rel="noopener">Kênh Trieu Cao &amp; Talks</a>' in read(built_site / "index.html")
 
 

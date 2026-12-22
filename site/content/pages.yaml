@@ -72,7 +72,7 @@ pages:
 
   - slug: quyen-rieng-tu
     title: Quyền riêng tư
-    updated: "2026-12-20"
+    updated: "2026-12-22"
     html: |
       <p>Trang được thiết kế để dùng được mà không cần biết bạn là ai. Bạn chỉ để lại thông tin khi tự chọn đăng ký.</p>
       <ul>
@@ -94,8 +94,42 @@ pages:
         <li><b>Nhật ký máy chủ.</b> Trang chạy trên GitHub Pages. Như mọi dịch vụ lưu trữ, GitHub ghi lại địa chỉ IP và thời điểm truy cập theo chính sách riêng của họ.</li>
         {% endif %}
       </ul>
+      <h2>Thời gian lưu trữ</h2>
+      <p>Email trong danh sách chờ và bản tin được giữ đến khi bạn rút tên hoặc yêu cầu xoá. Thư liên hệ được giữ tối đa 24 tháng để theo dõi yêu cầu, sau đó xoá.</p>
+      <h2>Ai được tiếp cận</h2>
+      <p>Chỉ chủ trang. Nhà cung cấp hạ tầng lưu trữ chỉ xử lý dữ liệu để vận hành trang. Thông tin chỉ cung cấp cho cơ quan nhà nước khi có yêu cầu hợp pháp bằng văn bản.</p>
+      <h2>Người chịu trách nhiệm và cách yêu cầu</h2>
+      <ul>
+        <li>Chủ sở hữu trang: {{ site.owner.legal_name if site.owner and site.owner.legal_name else site.author }} (cá nhân), {% if site.owner %}<a href="{{ site.owner.url }}" rel="noopener">{{ site.owner.url | replace('https://', '') }}</a>{% endif %}</li>
+        {% if site.contact %}<li>Email: <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>{% if site.owner and site.owner.phone %} · Điện thoại: {{ site.owner.phone }}{% endif %}</li>{% endif %}
+        <li>Bạn có quyền xem, sửa, rút lại đồng ý hoặc yêu cầu xoá thông tin đã gửi. Yêu cầu được xác nhận trong 01 ngày làm việc và thực hiện trong tối đa 03 ngày làm việc.</li>
+      </ul>
       <p>Nếu sau này trang thêm thanh toán, quảng cáo hoặc công cụ có cookie, trang này sẽ được cập nhật trước, và phần nào cần sự đồng ý của bạn thì sẽ hỏi rõ theo Luật Bảo vệ dữ liệu cá nhân.</p>
 
+
+  - slug: dieu-khoan-su-dung
+    title: Điều khoản sử dụng
+    updated: "2026-12-22"
+    html: |
+      <p>Khi dùng {{ site.name }}, bạn đồng ý với các điều khoản dưới đây. Trang là dự án cá nhân của {{ site.owner.legal_name if site.owner and site.owner.legal_name else site.author }}, không bán hàng và không thu tiền; gói Pro hiện chỉ là danh sách chờ.</p>
+      <h2>Dùng nội dung</h2>
+      <ul>
+        <li>Số liệu, công cụ và bài viết dùng để tham khảo và tự tìm hiểu, không phải khuyến nghị đầu tư (xem <a href="#mien-tru">Miễn trừ trách nhiệm</a>).</li>
+        <li>Bạn được trích dẫn số liệu và bài viết khi ghi rõ tên trang và dẫn link. Số liệu gốc thuộc quyền của từng nguồn ghi trên trang.</li>
+        <li>Mã nguồn công khai theo giấy phép ghi trong kho mã nguồn.</li>
+      </ul>
+      <h2>Không được làm</h2>
+      <ul>
+        <li>Thu thập tự động với tần suất làm quá tải máy chủ, hoặc tìm cách vượt các giới hạn kỹ thuật của trang.</li>
+        <li>Dùng trang hay số liệu để phát tán lời mách mua bán, lời hứa lợi nhuận hoặc nội dung vi phạm pháp luật.</li>
+        <li>Mạo danh trang hay chủ trang.</li>
+      </ul>
+      <h2>Giới hạn trách nhiệm</h2>
+      <p>Trang được cung cấp như hiện có. Số liệu có thể chậm, thiếu hoặc sai; trang có thể tạm ngừng để bảo trì. Chủ trang không chịu trách nhiệm về thiệt hại phát sinh từ quyết định bạn đưa ra dựa trên trang.</p>
+      <h2>Dữ liệu cá nhân</h2>
+      <p>Theo trang <a href="#quyen-rieng-tu">Quyền riêng tư</a>.</p>
+      <h2>Thay đổi và liên hệ</h2>
+      <p>Điều khoản thay đổi được đăng tại đây kèm ngày cập nhật. Câu hỏi và khiếu nại: {% if site.contact %}<a href="mailto:{{ site.contact }}">{{ site.contact }}</a>{% else %}mục Issues của kho mã nguồn{% endif %}. Pháp luật áp dụng là pháp luật Việt Nam.</p>
   - slug: gioi-thieu
     title: Giới thiệu
     updated: "2026-12-20"
