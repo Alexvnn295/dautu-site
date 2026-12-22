@@ -1,16 +1,16 @@
-// Cloudflare Workers: website tĩnh (chỉ tài nguyên, không có mã chạy phía máy chủ).
-// Workers Builds dựng bằng tools/cloudflare_build.sh rồi chạy `npx wrangler deploy`.
-// Lần triển khai đầu, Cloudflare tự tạo bản ghi DNS và chứng chỉ cho tên miền dưới đây.
 {
+  // Worker "dautu" — website Đầu Tư Tỉnh Táo tại dautu.dulieuphantich.com
   "name": "dautu",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-19",
   "assets": {
     "directory": "./build/site",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  "routes": [
-    { "pattern": "dautu.dulieuphantich.com", "custom_domain": true }
-  ],
-  "observability": { "enabled": false }
+  "routes": [{ "pattern": "dautu.dulieuphantich.com", "custom_domain": true }],
+  // Giờ UTC. 03:15 = 10:15 (giữa phiên, giá vàng/tỷ giá), 09:45 = 16:45 (sau đóng cửa), 14:15 = 21:15 (khối ngoại chốt) — thứ Hai–thứ Sáu giờ Việt Nam
+  "triggers": { "crons": ["15 3 * * 1-5", "45 9 * * 1-5", "15 14 * * 1-5"] },
+  "observability": { "enabled": true }
 }

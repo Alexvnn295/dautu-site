@@ -1,19 +1,46 @@
 # Cập nhật số liệu tự động
 
-Website `dautu.dulieuphantich.com` hiện chạy bằng số liệu đã đối chiếu trong `config/snapshot.yaml`.
-Một lượt cập nhật theo lịch (Claude, 2 lần mỗi ngày giao dịch, 10:37 và 17:37 giờ Việt Nam) tra số liệu mới,
-nạp bằng lệnh `snapshot-update`, rồi đẩy tệp lên nhánh `main`. Cloudflare tự dựng lại site, kiểm thử không đạt thì giữ bản cũ.
+Website `dautu.dulieuphantich.com` lấy số liệu **thẳng từ API công khai miễn phí**, không qua báo chí.
 
-## Lượt nào lấy gì
+## Luồng chạy
 
-| Lượt | Lấy | Ghi chú |
-|---|---|---|
-| 10:37 | Vàng miếng SJC (mua/bán, đồng/lượng), vàng thế giới (USD/ounce), tỷ giá USD Vietcombank | Không thêm phiên chứng khoán |
-| 17:37 | Phiên vừa đóng cửa + vàng, USD buổi chiều | Phiên HOSE đóng 14:45, bản tin ra khoảng 15:30–17:30 |
+1. Worker `dautu` có Cron Trigger (thứ Hai–thứ Sáu, giờ Việt Nam): **10:15** (giá vàng, tỷ giá trong phiên),
+   **16:45** (sau đóng cửa), **21:15** (khối ngoại đã chốt). Mỗi lần gọi Deploy Hook của Workers Builds.
+2. Cloudflare dựng lại từ nhánh `main`. Bước `python -m dautu.cli snapshot-fetch` trong `tools/cloudflare_build.sh`
+   gọi các API dưới đây, đối chiếu chéo, rồi ghi `config/snapshot.yaml` của lượt dựng.
+3. Nguồn nào lỗi hoặc hai nguồn lệch nhau → bỏ mục đó, giữ số đã kiểm duyệt trong repo. Kiểm thử không đạt → giữ bản đang chạy.
 
-Ngày nghỉ (lễ, Tết) không có phiên: không thêm phiên, chỉ cập nhật vàng/USD nếu có bảng giá mới.
+Lịch sử phiên được dựng lại mỗi lần từ 21 ngày gần nhất của API, nên không cần ghi ngược vào repo.
+Muốn lưu một mốc vào repo: chạy `snapshot-fetch` ở máy có Internet rồi commit `config/snapshot.yaml`.
 
-## Quy tắc số liệu
+## Nguồn
+
+| Mục | Nguồn chính | Đối chiếu | Điều kiện nhận |
+|---|---|---|---|
+| VN-Index, VN30, HNX, UPCoM | VNDirect FInfo `v4/vnmarket_prices` | DNSE Entrade `chart-api/v2/ohlcs/index` | Lệch ≤ 0,01 điểm; VN-Index lệch thì bỏ cả phiên |
+| Giá trị khớp lệnh HOSE | FInfo `nmValue` (VNINDEX) | `accumulatedVal − ptValue` | Lệch ≤ 0,2% |
+| Khối ngoại ròng HOSE | FInfo `v4/foreigns` `netVal` | `buyVal − sellVal` cùng bản ghi | Lệch ≤ 1% |
+| Số mã tăng/giảm/đứng giá | FInfo `advances/declines/noChange` | — | Có thể chênh vài mã so với báo chí (cách đếm mã của VNDirect) |
+| Vàng miếng SJC | GiaVang.net `SJL1L10` | Bảo Tín Minh Châu | Giá bán lệch ≤ 1 triệu đồng/lượng |
+| Vàng thế giới | gold-api.com `price/XAU` | — | 1.000–10.000 USD/ounce; thay đổi tính so với số đã lưu |
+| Tỷ giá USD | Vietcombank `api/exchangerates` (chính thức) | — | — |
+
+Lưu ý: các API chứng khoán và vàng là API công khai của doanh nghiệp, không có cam kết dịch vụ; chúng có thể đổi định dạng.
+Khi đó `snapshot-fetch` báo lỗi và site giữ số cũ. Lãi suất tiền gửi vẫn nhập tay (không có API công khai ổn định).
+
+## Lệnh
+
+```bash
+python -m dautu.cli snapshot-fetch --dry-run              # lấy, đối chiếu, in kết quả, không ghi tệp
+python -m dautu.cli snapshot-fetch --save-patch patch.json # lấy và ghi config/snapshot.yaml, lưu bản vá để soát
+python -m dautu.cli snapshot-update --patch patch.json    # nhập tay (dự phòng khi API hỏng)
+```
+
+## Dự phòng: nhập tay theo tin tức
+
+Chỉ dùng khi API hỏng nhiều ngày. Các quy tắc dưới đây áp dụng cho số nhập tay.
+
+### Quy tắc số liệu
 
 1. **Chỉ nhập số đã đối chiếu**: mỗi số phải khớp ở ít nhất hai nguồn độc lập, hoặc một nguồn chính thức
    (HOSE, HNX, SJC, Vietcombank). Nguồn lệch nhau thì **để trống**, ghi lý do trong `sources`. Không ước lượng, không làm tròn.
@@ -23,7 +50,7 @@ Ngày nghỉ (lễ, Tết) không có phiên: không thêm phiên, chỉ cập n
    `value` (giá trị khớp lệnh HOSE, **không gồm thoả thuận**) và `foreign` (khối ngoại ròng trên **HOSE**) tính bằng tỷ đồng.
    `adv/dec/unch` là số mã tăng/giảm/đứng giá **trên HOSE** (không phải toàn thị trường).
 
-## Bản vá JSON
+### Bản vá JSON
 
 ```json
 {
@@ -40,7 +67,7 @@ Chỉ đưa khoá nào có số mới. Phiên thiếu cột nào thì bỏ cột
 `gold.chg_1d` là thay đổi giá bán so với lần niêm yết trước (đồng). `sources` thay **toàn bộ** danh sách: giữ các dòng cũ còn đúng.
 Dải giá trên cùng (`indices`) được tính tự động từ hai phiên cuối, không sửa tay.
 
-## Lệnh
+### Lệnh nhập tay
 
 ```bash
 pip install -r requirements-dev.txt && pip install -e . --no-deps
@@ -52,7 +79,7 @@ python -m pytest -q tests/test_snapshot.py tests/test_sitegen.py   # nhanh, khô
 Lệnh từ chối ghi (mã thoát 2) nếu: phiên rơi vào cuối tuần, VN-Index đổi quá ±7%, số sai đơn vị,
 giá mua lớn hơn giá bán, hoặc dải giá không khớp phiên cuối. Khi bị từ chối: tra lại, không ép số cho qua.
 
-## Đẩy lên và kiểm tra
+### Đẩy lên và kiểm tra
 
 Đẩy đúng một tệp `config/snapshot.yaml` lên `Alexvnn295/dautu-site`, nhánh `main`, thông điệp
 `Số liệu <ngày>: <tóm tắt>`. Khoảng 10 phút sau, `https://dautu.dulieuphantich.com/data/meta.json` phải có

@@ -9,6 +9,7 @@
 #   BUILD_MODE   preview = số liệu nhập tay trong config/snapshot.yaml, ẩn mọi dữ liệu mẫu (mặc định)
 #                real    = tự thu thập dữ liệu thị trường (cần nguồn dữ liệu truy cập được từ máy dựng)
 #   SKIP_TESTS   1 = bỏ qua kiểm thử (chỉ dùng khi cần sửa gấp)
+#   LIVE_FETCH   0 = không lấy số liệu mới từ API công khai trước khi dựng (mặc định 1 = có lấy)
 set -euo pipefail
 
 SITE_URL="${SITE_URL:-https://dautu.dulieuphantich.com/}"
@@ -25,6 +26,12 @@ python tools/vendor.py
 if [ "${SKIP_TESTS:-0}" != "1" ]; then
   echo "== Kiểm thử"
   python -m pytest -q --ignore=tests/e2e -x
+fi
+
+if [ "${LIVE_FETCH:-1}" = "1" ] && [ "${BUILD_MODE}" != "real" ]; then
+  echo "== Lấy số liệu cuối ngày từ API công khai (VNDirect, DNSE, GiaVang.net, BTMC, gold-api.com, Vietcombank)"
+  # Nguồn lỗi hoặc lệch nhau → giữ nguyên config/snapshot.yaml đã kiểm duyệt trong repo, vẫn dựng bình thường.
+  python -m dautu.cli snapshot-fetch --budget 120 || echo "!! Không cập nhật được, dùng số liệu trong repo"
 fi
 
 echo "== Dựng (${BUILD_MODE}) cho ${SITE_URL}"

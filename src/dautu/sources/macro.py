@@ -71,7 +71,7 @@ def fetch_gold_btmc(f: Fetcher) -> list[dict]:
 
 
 def parse_giavang(payload) -> list[dict]:
-    """GiaVang.net: nghìn đồng/chỉ → đồng/lượng. Mã ``SJL1L10`` là vàng miếng SJC."""
+    """GiaVang.net → đồng/lượng (tự nhận đơn vị nguồn). Mã ``SJL1L10`` là vàng miếng SJC."""
     out = []
     for r in (payload or {}).get("data") or []:
         buy, sell = _num(r.get("buy")), _num(r.get("sell"))
@@ -79,9 +79,13 @@ def parse_giavang(payload) -> list[dict]:
             continue
         code = str(r.get("type_code") or r.get("type"))
         vn = code not in ("XAUUSD", "USDX")
-        k = 1000 * CHI_PER_LUONG if vn else 1
+        if vn:                                  # API từng trả nghìn đồng/chỉ, nay trả đồng/lượng: tự nhận đơn vị
+            from .live import to_dong_per_luong
+            buy, sell = to_dong_per_luong(buy), to_dong_per_luong(sell)
+            if not buy or not sell:
+                continue
         out.append({"name": "Vàng miếng SJC" if code == "SJL1L10" else code, "code": code,
-                    "buy": buy * k, "sell": sell * k, "updated": str(r.get("update_time") or r.get("date") or "")})
+                    "buy": buy, "sell": sell, "updated": str(r.get("update_time") or r.get("date") or "")})
     return out
 
 
