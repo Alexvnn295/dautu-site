@@ -31,7 +31,7 @@ fi
 if [ "${LIVE_FETCH:-1}" = "1" ] && [ "${BUILD_MODE}" != "real" ]; then
   echo "== Lấy số liệu cuối ngày từ API công khai (VNDirect, DNSE, GiaVang.net, BTMC, gold-api.com, Vietcombank)"
   # Nguồn lỗi hoặc lệch nhau → giữ nguyên config/snapshot.yaml đã kiểm duyệt trong repo, vẫn dựng bình thường.
-  python -m dautu.cli snapshot-fetch --budget 120 || echo "!! Không cập nhật được, dùng số liệu trong repo"
+  python -m dautu.cli snapshot-fetch --budget 120 --base-url "${SITE_URL%/}/data/snapshot.json" || echo "!! Không cập nhật được, dùng số liệu trong repo"
 fi
 
 echo "== Dựng (${BUILD_MODE}) cho ${SITE_URL}"
@@ -41,6 +41,9 @@ else
   python -m dautu.cli build --mode demo --snapshot --hide-demo --out "${OUT}" --site-url "${SITE_URL}"
 fi
 python -m dautu.cli check --dir "${OUT}"
+
+# Bản snapshot đầy đủ (kể cả mốc so sánh giá vàng) để lần dựng sau lấy làm gốc
+python -c "import json,sys,yaml; json.dump(yaml.safe_load(open('config/snapshot.yaml',encoding='utf-8')), open(sys.argv[1],'w',encoding='utf-8'), ensure_ascii=False, default=str)" "${OUT}/data/snapshot.json"
 
 echo "== Tiêu đề bảo mật"
 python tools/cf_headers.py "${OUT}"

@@ -207,6 +207,28 @@ def fetch_usd(f: Fetcher, day: str, issues: list[str]) -> dict | None:
     return None
 
 
+# ---------------------------------------------------------------- mốc so sánh giá vàng
+MAX_REF_GAP = 4                    # ngày: lần lưu trước cũ hơn thế thì không tính thay đổi (tránh so với giá cách cả tuần)
+
+
+def carry_ref(prev: dict | None, field: str, today: date) -> float | None:
+    """Giá làm mốc để tính thay đổi trong ngày: giá cuối của NGÀY TRƯỚC, không phải của lần lấy trước trong cùng ngày.
+
+    Cùng ngày → giữ mốc đã lưu (``ref``); lần lưu trước là ngày cũ hơn (≤ 4 ngày) → giá lần đó thành mốc; còn lại → không có mốc.
+    """
+    if not prev or not prev.get(field):
+        return None
+    try:
+        d = date.fromisoformat(str(prev.get("date") or ""))
+    except ValueError:
+        return None
+    if d == today:
+        return prev.get("ref")
+    if 0 < (today - d).days <= MAX_REF_GAP:
+        return prev[field]
+    return None
+
+
 # ---------------------------------------------------------------- bản vá
 SOURCE_LINE = ("Số liệu tự động từ API công khai: chỉ số, giá trị khớp lệnh, độ rộng và khối ngoại trên HOSE từ VNDirect FInfo "
                "(đối chiếu giá đóng cửa với DNSE Entrade); vàng SJC từ GiaVang.net (đối chiếu Bảo Tín Minh Châu); "
@@ -244,18 +266,14 @@ def build_patch(snap: dict, f: Fetcher, *, today: date | None = None, days: int 
 
     sjc = fetch_sjc(f, issues)
     if sjc:
-        prev = snap.get("gold") or {}
-        chg = sjc["sell"] - prev["sell"] if prev.get("sell") and str(prev.get("date") or "") != today.isoformat() else prev.get("chg_1d", 0)
-        if sjc["sell"] != prev.get("sell") or sjc["buy"] != prev.get("buy") or str(prev.get("date") or "") != today.isoformat():
-            patch["gold"] = {**sjc, "chg_1d": int(chg), "date": today.isoformat()}
+        ref = carry_ref(snap.get("gold"), "sell", today)
+        patch["gold"] = {**sjc, "chg_1d": int(sjc["sell"] - ref) if ref else 0, "date": today.isoformat(),
+                         **({"ref": int(ref)} if ref else {})}
     xau = fetch_world_gold(f, issues)
     if xau:
-        prev = snap.get("gold_world") or {}
-        if str(prev.get("date") or "") != today.isoformat():
-            chg = round(xau - prev["usd_oz"], 2) if prev.get("usd_oz") else 0
-        else:
-            chg = prev.get("chg_1d", 0)
-        patch["gold_world"] = {"usd_oz": xau, "chg_1d": chg, "date": today.isoformat()}
+        ref = carry_ref(snap.get("gold_world"), "usd_oz", today)
+        patch["gold_world"] = {"usd_oz": xau, "chg_1d": round(xau - ref, 2) if ref else 0, "date": today.isoformat(),
+                               **({"ref": ref} if ref else {})}
     usd = fetch_usd(f, today.isoformat(), issues)
     if usd:
         patch["usd"] = {**usd, "date": today.isoformat()}
@@ -264,3 +282,24 @@ def build_patch(snap: dict, f: Fetcher, *, today: date | None = None, days: int 
         keep = [s for s in snap.get("sources") or [] if s.startswith("Tiền gửi")]
         patch["sources"] = [SOURCE_LINE + f", cập nhật {datetime.now(VN):%d/%m/%Y %H:%M}", *keep]
     return patch, issues
+
+
+def pick_base(repo: dict, f: Fetcher, url: str) -> dict:
+    """Chọn gốc để gộp: bản snapshot đang chạy trên website nếu hợp lệ và không cũ hơn repo, ngược lại bản trong repo.
+
+    Mỗi lần dựng không ghi ngược vào repo, nên giá lần trước (mốc tính thay đổi giá vàng) chỉ còn ở bản đang chạy.
+    """
+    from .. import snapshot
+    try:
+        live_snap = f.request("live_base", url, params={"t": int(datetime.now(timezone.utc).timestamp())})
+    except FetchError as e:
+        print(f"[dautu] lưu ý: không đọc được bản đang chạy ({e}), dùng repo")
+        return repo
+    if not isinstance(live_snap, dict) or not live_snap.get("sessions") or not live_snap.get("indices"):
+        return repo
+    if snapshot.check(live_snap) or snapshot.sanity(live_snap):
+        print("[dautu] lưu ý: bản đang chạy không qua kiểm tra, dùng repo")
+        return repo
+    if str(live_snap.get("asof", "")) < str(repo.get("asof", "")):
+        return repo
+    return live_snap

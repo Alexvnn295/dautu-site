@@ -130,3 +130,36 @@ def test_no_cross_check_no_sessions():
     routes = {k: v for k, v in _routes().items() if not k.startswith("index&&")}
     patch, issues = live.build_patch(snapshot.load(ROOT), FakeFetcher(routes), today=date(2026, 12, 22))
     assert "sessions" not in patch and any("đối chiếu VN-Index" in i for i in issues)
+
+
+def test_carry_ref_uses_previous_day_not_previous_fetch():
+    d = date(2026, 12, 24)
+    assert live.carry_ref({"sell": 135e6, "date": "2026-12-23"}, "sell", d) == 135e6            # sang ngày mới: giá hôm qua là mốc
+    assert live.carry_ref({"sell": 136e6, "date": "2026-12-24", "ref": 135e6}, "sell", d) == 135e6   # cùng ngày: giữ mốc
+    assert live.carry_ref({"sell": 136e6, "date": "2026-12-24"}, "sell", d) is None               # cùng ngày, chưa có mốc
+    assert live.carry_ref({"sell": 130e6, "date": "2026-12-17"}, "sell", d) is None               # cách quá 4 ngày
+    assert live.carry_ref(None, "sell", d) is None
+
+
+def test_gold_change_is_against_yesterday():
+    snap = snapshot.load(ROOT)
+    snap["gold"] = {"buy": 130_000_000, "sell": 134_000_000, "chg_1d": 0, "date": "2026-12-21"}
+    snap["gold_world"] = {"usd_oz": 3600.0, "chg_1d": 0, "date": "2026-12-17"}
+    patch, _ = live.build_patch(snap, FakeFetcher(_routes()), today=date(2026, 12, 22))
+    assert patch["gold"]["chg_1d"] == 1_500_000 and patch["gold"]["ref"] == 134_000_000
+    assert patch["gold_world"]["chg_1d"] == 0 and "ref" not in patch["gold_world"]             # mốc cũ 5 ngày: không tính
+    again = snapshot.update(snap, patch)
+    patch2, _ = live.build_patch(again, FakeFetcher(_routes()), today=date(2026, 12, 22))
+    assert patch2["gold"]["chg_1d"] == 1_500_000                                               # lần lấy thứ hai trong ngày: vẫn so với hôm qua
+    assert "ref: 134000000" in snapshot.render(snapshot.update(again, patch2))
+
+
+def test_pick_base_prefers_newer_valid_live_snapshot():
+    repo = snapshot.load(ROOT)
+    newer = snapshot.update(repo, {"sessions": [{"date": "2026-12-22", "vnindex": 1620.0, "vn30": 1710.0, "hnx": 239.0, "upcom": 120.0}]})
+    assert live.pick_base(repo, FakeFetcher({"snapshot.json": newer}), "https://x/data/snapshot.json") is not repo
+    older = dict(repo, asof="2026-12-01")
+    assert live.pick_base(repo, FakeFetcher({"snapshot.json": older}), "https://x/data/snapshot.json") is repo
+    broken = dict(newer, indices=[dict(newer["indices"][0], last=1.0)] + newer["indices"][1:])
+    assert live.pick_base(repo, FakeFetcher({"snapshot.json": broken}), "https://x/data/snapshot.json") is repo
+    assert live.pick_base(repo, FakeFetcher({}), "https://x/data/snapshot.json") is repo         # không đọc được → repo

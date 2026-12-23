@@ -10,7 +10,9 @@ Website `dautu.dulieuphantich.com` lấy số liệu **thẳng từ API công kh
    gọi các API dưới đây, đối chiếu chéo, rồi ghi `config/snapshot.yaml` của lượt dựng.
 3. Nguồn nào lỗi hoặc hai nguồn lệch nhau → bỏ mục đó, giữ số đã kiểm duyệt trong repo. Kiểm thử không đạt → giữ bản đang chạy.
 
-Lịch sử phiên được dựng lại mỗi lần từ 21 ngày gần nhất của API, nên không cần ghi ngược vào repo.
+Lịch sử phiên được dựng lại mỗi lần từ 21 ngày gần nhất của API. Mỗi bản dựng còn xuất `/data/snapshot.json`; lần dựng sau
+lấy bản đó làm gốc (nếu hợp lệ và không cũ hơn repo), nhờ vậy giữ được mốc so sánh giá vàng (`ref` = giá ngày hôm trước)
+mà không cần ghi ngược vào repo. Thay đổi giá vàng chỉ tính khi lần lưu trước cách không quá 4 ngày; không có mốc thì để trống.
 Muốn lưu một mốc vào repo: chạy `snapshot-fetch` ở máy có Internet rồi commit `config/snapshot.yaml`.
 
 ## Nguồn

@@ -96,7 +96,7 @@ def cmd_check(args) -> int:
     return 3 if problems else 0
 
 
-def _write_snapshot(root: Path, snap: dict, patch: dict, dry_run: bool) -> int:
+def _write_snapshot(root: Path, snap: dict, patch: dict, dry_run: bool, force: bool = False) -> int:
     """Gộp bản vá, đối chiếu, ghi ``config/snapshot.yaml``. Mã 0 = ổn (kể cả không có gì đổi), 2 = số liệu lệch."""
     try:
         new = snapshot.update(snap, patch)
@@ -115,7 +115,7 @@ def _write_snapshot(root: Path, snap: dict, patch: dict, dry_run: bool) -> int:
     v = next(i for i in b["indices"] if i["key"] == "VNINDEX")
     print(f"[dautu] số liệu ngày {new['asof']}: VN-Index {v['last']:.2f} ({v['pts_1d']:+.2f}), {len(new['sessions'])} phiên lưu")
     strip = lambda s: {k: v for k, v in s.items() if k != "sources"}   # noqa: E731
-    if strip(yaml.safe_load(text)) == strip(snap):
+    if not force and strip(yaml.safe_load(text)) == strip(snap):
         print("[dautu] không có số liệu mới, giữ nguyên tệp")
         return 0
     if dry_run:
@@ -133,15 +133,20 @@ def cmd_snapshot_fetch(args) -> int:
     root = Path(args.root)
     snap = snapshot.load(root)
     f = Fetcher(budget_seconds=args.budget or None)
+    repo_snap = snap
+    if args.base_url:
+        snap = live.pick_base(snap, f, args.base_url)
     patch, issues = live.build_patch(snap, f, today=_date.fromisoformat(args.today) if args.today else None)
     for i in issues:
         print(f"[dautu] lưu ý: {i}")
     if not patch:
         print("[dautu] KHÔNG CÓ SỐ LIỆU: mọi nguồn đều lỗi hoặc trống", file=sys.stderr)
+        if snap is not repo_snap:                       # vẫn giữ số của bản đang chạy, không lùi về số cũ hơn trong repo
+            _write_snapshot(root, snap, {}, args.dry_run, force=True)
         return 3
     if args.save_patch:
         Path(args.save_patch).write_text(json.dumps(patch, ensure_ascii=False, indent=1), encoding="utf-8")
-    return _write_snapshot(root, snap, patch, args.dry_run)
+    return _write_snapshot(root, snap, patch, args.dry_run, force=snap is not repo_snap)
 
 
 def cmd_snapshot_update(args) -> int:
@@ -183,6 +188,7 @@ def main(argv: list[str] | None = None) -> int:
     sf.add_argument("--root", default=str(pipeline.ROOT))
     sf.add_argument("--today", help="ngày coi là hôm nay (YYYY-MM-DD), mặc định theo giờ Việt Nam")
     sf.add_argument("--budget", type=float, default=120, help="số giây tối đa cho việc gọi mạng")
+    sf.add_argument("--base-url", help="URL snapshot.json của bản đang chạy; mới hơn repo thì lấy làm gốc (giữ mốc so sánh giữa các lần dựng)")
     sf.add_argument("--save-patch", help="ghi bản vá lấy được ra tệp JSON (để kiểm tra)")
     sf.add_argument("--dry-run", action="store_true", help="chỉ kiểm tra và in kết quả, không ghi tệp")
     sf.set_defaults(fn=cmd_snapshot_fetch)
