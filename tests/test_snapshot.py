@@ -9,7 +9,7 @@ from dautu import snapshot
 
 def test_repo_snapshot_is_well_formed():
     snap = snapshot.load(ROOT)
-    assert snap and snap["asof"] and len(snap["sources"]) >= 3
+    assert snap and snap["asof"] and len(snap["sources"]) >= 2
     b = snapshot.board(snap)
     assert [i["key"] for i in b["indices"]] == ["VNINDEX", "VN30", "HNX", "UPCOM"]
     vni = b["indices"][0]

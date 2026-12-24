@@ -1,37 +1,37 @@
 # Số liệu thật cho dải giá trên cùng, nhập tay hoặc do lượt cập nhật tự động ghi (dautu snapshot-update).
 # Chỉ dùng khi dựng với cờ --snapshot. Khi pipeline chạy dữ liệu thật thì bỏ cờ này.
-asof: "2026-12-21"
+asof: "2026-12-23"
 indices:
-  - {key: "VNINDEX", name: "VN-Index", last: 1618.66, pts_1d: -24.67, prev_year_close: 1784.49}
-  - {key: "VN30", name: "VN30", last: 1709.03, pts_1d: -26.81}
-  - {key: "HNX", name: "HNX-Index", last: 238.68, pts_1d: -1.07}
-  - {key: "UPCOM", name: "UPCoM-Index", last: 119.66, pts_1d: -1.44}
-gold: {name: "Vàng miếng SJC", buy: 131500000, sell: 135500000, chg_1d: 0}
+  - {key: "VNINDEX", name: "VN-Index", last: 1605.59, pts_1d: -14, prev_year_close: 1784.49}
+  - {key: "VN30", name: "VN30", last: 1700.28, pts_1d: -11.79}
+  - {key: "HNX", name: "HNX-Index", last: 245.72, pts_1d: 1.48}
+  - {key: "UPCOM", name: "UPCoM-Index", last: 120.21, pts_1d: 0.82}
+gold: {name: "Vàng miếng SJC", buy: 130500000, sell: 134500000, chg_1d: 0, date: "2026-12-24"}
 # Vàng thế giới (USD/ounce). Quy đổi ra đồng/lượng trong mã: 1 lượng = 37,5 g = 1,20565 ounce, theo giá bán USD bên dưới.
-gold_world: {usd_oz: 3695, chg_1d: 34, date: "2026-12-18"}
-usd: {buy: 25850, sell: 26260, date: "2026-12-17"}
+gold_world: {usd_oz: 3603.06, chg_1d: 0, date: "2026-12-24"}
+usd: {buy: 25840, sell: 26250, date: "2026-12-24"}
 deposit: {rate_12m: 6.8}
 # Lịch sử phiên gần đây (đóng cửa VN-Index). Phiên nào có đủ chi tiết thì ghi thêm:
 # value = giá trị khớp lệnh HOSE (tỷ đồng, không gồm thoả thuận); foreign = khối ngoại mua(+)/bán(−) ròng trên HOSE (tỷ đồng);
 # adv/dec/unch = số mã tăng/giảm/đứng giá trên HOSE.
 sessions:
-  - {date: "2026-12-04", vnindex: 1659.55}
-  - {date: "2026-12-07", vnindex: 1657.8}
-  - {date: "2026-12-08", vnindex: 1642.96}
-  - {date: "2026-12-09", vnindex: 1671.98}
-  - {date: "2026-12-10", vnindex: 1672.03}
-  - {date: "2026-12-11", vnindex: 1660.1}
-  - {date: "2026-12-14", vnindex: 1662.02, vn30: 1765.4, hnx: 228.32, upcom: 119.48, value: 7784.15, foreign: -385.4, adv: 155, dec: 161, unch: 65}
-  - {date: "2026-12-15", vnindex: 1659.18, vn30: 1769.14, hnx: 226.35, upcom: 119.93, value: 7537.92, foreign: 89.03, adv: 169, dec: 143, unch: 63}
-  - {date: "2026-12-16", vnindex: 1657.6, vn30: 1757.91, hnx: 230.83, upcom: 120.3, value: 8080.73, foreign: -585.06, adv: 202, dec: 122, unch: 53}
-  - {date: "2026-12-17", vnindex: 1648.63, vn30: 1744.23, hnx: 236.39, upcom: 120.41, value: 7256.65, foreign: -744.11, adv: 137, dec: 167, unch: 68}
-  - {date: "2026-12-18", vnindex: 1643.33, vn30: 1735.84, hnx: 239.75, upcom: 121.1, value: 9412.36, foreign: 108.55, adv: 127, dec: 199, unch: 46}
-  - {date: "2026-12-21", vnindex: 1618.66, vn30: 1709.03, hnx: 238.68, upcom: 119.66, foreign: -765.08, adv: 63, dec: 270, unch: 40}
+  - {date: "2026-12-03", vnindex: 1649.74, vn30: 1753.24, hnx: 224.84, upcom: 120.34, value: 9753.88, foreign: -973.54, adv: 70, dec: 227, unch: 53}
+  - {date: "2026-12-04", vnindex: 1659.55, vn30: 1766.97, hnx: 225.67, upcom: 120.43, value: 9094.19, foreign: 164.75, adv: 148, dec: 139, unch: 67}
+  - {date: "2026-12-07", vnindex: 1657.8, vn30: 1767.29, hnx: 226.51, upcom: 120.19, value: 8015.51, foreign: 50.69, adv: 128, dec: 181, unch: 59}
+  - {date: "2026-12-08", vnindex: 1642.96, vn30: 1749.72, hnx: 223.39, upcom: 119.45, value: 10720.23, foreign: -1990.05, adv: 73, dec: 231, unch: 43}
+  - {date: "2026-12-09", vnindex: 1671.98, vn30: 1773.07, hnx: 227.3, upcom: 119.33, value: 10646.93, foreign: 406.16, adv: 201, dec: 108, unch: 51}
+  - {date: "2026-12-10", vnindex: 1672.03, vn30: 1772.89, hnx: 227.64, upcom: 119.18, value: 7005.48, foreign: -59.98, adv: 132, dec: 155, unch: 60}
+  - {date: "2026-12-11", vnindex: 1660.1, vn30: 1755.96, hnx: 226.83, upcom: 119.24, value: 7953.49, foreign: -734.25, adv: 108, dec: 192, unch: 68}
+  - {date: "2026-12-14", vnindex: 1662.02, vn30: 1765.4, hnx: 228.32, upcom: 119.48, value: 7799.71, foreign: -399.75, adv: 148, dec: 153, unch: 65}
+  - {date: "2026-12-15", vnindex: 1659.18, vn30: 1769.14, hnx: 226.35, upcom: 119.93, value: 7549.99, foreign: 121.46, adv: 150, dec: 140, unch: 63}
+  - {date: "2026-12-16", vnindex: 1657.6, vn30: 1757.91, hnx: 230.83, upcom: 120.3, value: 8093.16, foreign: -588.67, adv: 188, dec: 117, unch: 53}
+  - {date: "2026-12-17", vnindex: 1648.63, vn30: 1744.23, hnx: 236.39, upcom: 120.41, value: 7268.51, foreign: -746.95, adv: 127, dec: 158, unch: 68}
+  - {date: "2026-12-18", vnindex: 1643.33, vn30: 1735.84, hnx: 239.75, upcom: 121.1, value: 9424.43, foreign: 107.52, adv: 120, dec: 195, unch: 46}
+  - {date: "2026-12-21", vnindex: 1618.66, vn30: 1709.03, hnx: 238.68, upcom: 119.66, value: 9568.03, foreign: -765.09, adv: 57, dec: 258, unch: 40}
+  - {date: "2026-12-22", vnindex: 1619.59, vn30: 1712.07, hnx: 244.24, upcom: 119.39, value: 8800.78, foreign: 360, adv: 138, dec: 156, unch: 64}
+  - {date: "2026-12-23", vnindex: 1605.59, vn30: 1700.28, hnx: 245.72, upcom: 120.21, value: 6692, foreign: -229.83, adv: 87, dec: 209, unch: 63}
 sources:
-  - "Chỉ số, khối ngoại, độ rộng: bản tin chứng khoán các phiên 04–18/12/2026 (Finhay, dữ liệu Vietstock); phiên 21/12/2026: Vietstock Daily, Tin nhanh Chứng khoán, VietnamPlus, Thương Trường, Báo Công Luận. VN-Index cuối 2025: 1.784,49 điểm"
-  - "Giá trị khớp lệnh HOSE phiên 21/12/2026 để trống vì các nguồn lệch nhau (9.568 và trên 9.600 tỷ đồng)"
-  - "Vàng SJC: niêm yết sáng 18/12/2026 (Thời báo Tài chính Việt Nam, Báo Lào Cai); vàng thế giới 18/12/2026: 3.695 USD/ounce (Báo Lào Cai)"
-  - "USD: niêm yết Vietcombank 15 giờ 30 ngày 17/12/2026 (CafeF)"
+  - "Số liệu tự động từ API công khai: chỉ số, giá trị khớp lệnh, độ rộng và khối ngoại trên HOSE từ VNDirect FInfo (đối chiếu giá đóng cửa với DNSE Entrade); vàng SJC từ GiaVang.net (đối chiếu Bảo Tín Minh Châu); vàng thế giới từ gold-api.com; tỷ giá USD từ Vietcombank, cập nhật 24/12/2026 01:10"
   - "Tiền gửi: lãi suất trực tuyến 12 tháng nhóm Big4, kiểm tra ngày 12/12/2026"
 # Dự báo thời tiết cho giao diện theo mùa (cùng định dạng mà pipeline ghi từ MET Norway). kind: nang | may | mua | giong
 climate:

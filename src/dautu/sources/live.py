@@ -235,7 +235,7 @@ SOURCE_LINE = ("Số liệu tự động từ API công khai: chỉ số, giá t
                "vàng thế giới từ gold-api.com; tỷ giá USD từ Vietcombank")
 
 
-def build_patch(snap: dict, f: Fetcher, *, today: date | None = None, days: int = 21) -> tuple[dict, list[str]]:
+def build_patch(snap: dict, f: Fetcher, *, today: date | None = None, days: int = 40) -> tuple[dict, list[str]]:
     """Lấy số liệu mới và trả (bản vá cho ``snapshot.update``, danh sách vấn đề). Không ghi tệp."""
     today = today or today_vn()
     since = (today - timedelta(days=days)).isoformat()

@@ -112,7 +112,7 @@ def test_build_patch_merges_into_repo_snapshot():
     assert patch["gold_world"]["usd_oz"] == 3617.09 and "VNDirect" in patch["sources"][0]
     new = snapshot.update(snap, patch)
     assert snapshot.check(new) == [] and snapshot.sanity(new) == []
-    assert new["asof"] == "2026-12-21"
+    assert new["asof"] == max(snap["asof"], "2026-12-21")
 
 
 def test_build_patch_skips_what_fails():
