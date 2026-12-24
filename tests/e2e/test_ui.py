@@ -308,7 +308,7 @@ def test_unknown_fund_and_stock_show_friendly_message(session):
     page = session.open("quy-mo-KHONGCO")
     assert session.text("#app h1") == "Không có quỹ KHONGCO" and "không có trong dữ liệu" in page.locator("#app .empty").inner_text()
     session.go("co-phieu-ZZZ")
-    assert session.text("#app h1") == "Không có mã ZZZ" and "không nằm trong rổ" in page.locator("#app .empty").inner_text()
+    assert session.text("#app h1") == "Không có mã ZZZ" and "không nằm trong danh mục" in page.locator("#app .empty").inner_text()
     assert session.problems == []
 
 
@@ -617,7 +617,7 @@ def test_javascript_disabled_still_shows_content(make_session):
     s = make_session(java_script_enabled=False)
     s.page.goto(f"{s.base}/index.html")
     text = s.page.locator("main").inner_text()
-    assert "Trang cần bật JavaScript" in text and "Lãi kép là gì" in text and s.page.locator("main .alist a").count() == 16
+    assert "Trang cần bật JavaScript" in text and "Lãi kép là gì" in text and s.page.locator("main .alist a").count() == 17
 
 
 # ---------------------------------------------------------------- sự cố và an toàn

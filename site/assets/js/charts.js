@@ -276,6 +276,47 @@
     return node;
   };
 
+  // ---- Bản đồ nhiệt: ô lớn theo quy mô, màu theo biến động (hai cực, xám quanh 0) -----------------
+  // o: {title, sub, groups: [{name, items: [{name, full, size, chg, href}]}], max, sizeName, sizeFmt, chgName, chgFmt, table}
+  DT.treemapFigure = function (o) {
+    var sh = shell(o);
+    var fig = mount(sh, function (tk, width) {
+      var opt = baseOption(tk), narrow = width < 560, total = 0;
+      o.groups.forEach(function (g) { g.items.forEach(function (it) { total += it.size; }); });
+      var area = width * (o.height || 320) * 0.9 / (total || 1);                 // điểm ảnh vuông cho mỗi đơn vị quy mô
+      function node(it) {
+        var side = Math.sqrt(it.size * area);                                    // ô nhỏ: chỉ ghi mã; quá nhỏ: không ghi chữ
+        it.lab = side < (narrow ? 30 : 32) ? 0 : side < (narrow ? 52 : 60) ? 1 : 2;
+        var k = it.chg == null ? 0 : Math.min(1, Math.abs(it.chg) / o.max);
+        var bg = DT.mix(it.chg >= 0 ? tk.pos : tk.neg, tk.mid, it.chg ? (12 + k * 78) / 100 : 0);
+        return { name: it.name, value: it.size, item: it, itemStyle: { color: DT.css(bg) }, label: { color: DT.inkOn(bg) } };
+      }
+      delete opt.grid;
+      opt.tooltip.formatter = function (p) {
+        var it = p.data && p.data.item;
+        if (!it) return tipBox(p.name, [{ color: "transparent", name: o.sizeName, value: o.sizeFmt(p.value) }]);
+        return tipBox(it.name + " · " + it.full, [{ color: p.color, name: o.chgName, value: it.chg == null ? "—" : o.chgFmt(it.chg) }, { color: "transparent", name: o.sizeName, value: o.sizeFmt(it.size) }]);
+      };
+      opt.series = [{
+        type: "treemap", roam: false, nodeClick: false, breadcrumb: { show: false }, left: 0, right: 0, top: 0, bottom: 0, animation: false,
+        squareRatio: 0.9, visibleMin: 1, childrenVisibleMin: 1,
+        label: { show: true, fontSize: narrow ? 11 : 12.5, lineHeight: narrow ? 13 : 16, overflow: "truncate",
+          formatter: function (p) { var it = p.data.item; return !it ? p.name : !it.lab ? "" : it.name + (it.lab < 2 || it.chg == null ? "" : "\n" + o.chgFmt(it.chg)); } },
+        upperLabel: { show: true, height: narrow ? 17 : 20, color: tk.ink, fontSize: narrow ? 10.5 : 12, fontWeight: 600, overflow: "truncate" },
+        itemStyle: { borderColor: tk.surface, borderWidth: 1, gapWidth: 1 },
+        levels: [{ itemStyle: { borderColor: tk.surface, borderWidth: 0, gapWidth: 4 }, upperLabel: { show: false } },
+          { itemStyle: { borderColor: tk.surface, borderWidth: 1, gapWidth: 1, color: tk.surface } }, {}],
+        data: o.groups.map(function (g) { return { name: g.name, children: g.items.map(node) }; })
+      }];
+      return opt;
+    });
+    // Bấm vào ô mở trang chi tiết; người dùng bàn phím dùng bảng số liệu (có liên kết từng mã).
+    var draw = fig.redraw, bound = null;
+    function bind() { var c = fig.chart && fig.chart(); if (c && c !== bound) { bound = c; c.on("click", function (p) { if (p.data && p.data.item) location.hash = p.data.item.href; }); } }
+    if (draw) requestAnimationFrame(function () { requestAnimationFrame(bind); });
+    return fig;
+  };
+
   // Thanh phân đoạn cao (một tổng chia ≤ 6 phần) + chú giải tên.
   DT.segBar = function (parts) {
     var total = parts.reduce(function (a, p) { return a + p.value; }, 0) || 1, box = el("div");

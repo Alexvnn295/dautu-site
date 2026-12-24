@@ -32,13 +32,15 @@ if [ "${LIVE_FETCH:-1}" = "1" ] && [ "${BUILD_MODE}" != "real" ]; then
   echo "== Lấy số liệu cuối ngày từ API công khai (VNDirect, DNSE, GiaVang.net, BTMC, gold-api.com, Vietcombank)"
   # Nguồn lỗi hoặc lệch nhau → giữ nguyên config/snapshot.yaml đã kiểm duyệt trong repo, vẫn dựng bình thường.
   python -m dautu.cli snapshot-fetch --budget 120 --base-url "${SITE_URL%/}/data/snapshot.json" || echo "!! Không cập nhật được, dùng số liệu trong repo"
+  echo "== Lấy danh mục cổ phiếu theo dõi (config/watchlist.yaml)"
+  python -m dautu.cli stocks-fetch --budget 300 --base-url "${SITE_URL}" --out build/stocks_pack.json || echo "!! Danh mục cổ phiếu: không có lượt mới"
 fi
 
 echo "== Dựng (${BUILD_MODE}) cho ${SITE_URL}"
 if [ "${BUILD_MODE}" = "real" ]; then
   python -m dautu.cli build --mode real --out "${OUT}" --site-url "${SITE_URL}" --budget 900
 else
-  python -m dautu.cli build --mode demo --snapshot --hide-demo --out "${OUT}" --site-url "${SITE_URL}"
+  python -m dautu.cli build --mode demo --snapshot --hide-demo --stocks build/stocks_pack.json --out "${OUT}" --site-url "${SITE_URL}"
 fi
 python -m dautu.cli check --dir "${OUT}"
 

@@ -17,7 +17,10 @@
     ["du-lieu", "Trạng thái dữ liệu", "cap nhat nguon chat luong"],
     ["kenh-dau-tu", "So sánh kênh đầu tư", "kenh tiet kiem vang usd co phieu", "channels"],
     ["quy-mo", "Quỹ mở", "quy nav", "funds"],
-    ["co-phieu", "Bộ lọc cổ phiếu", "co phieu loc ma", "stocks"]
+    ["co-phieu", "Bộ lọc cổ phiếu", "co phieu loc ma vn30 chung khoan", "stocks"],
+    ["co-phieu-ban-do", "Bản đồ nhiệt cổ phiếu", "heatmap ban do nhiet nganh", "stocks"],
+    ["co-phieu-nganh", "Cổ phiếu theo ngành", "nganh ngan hang bat dong san chung khoan thep", "stocks"],
+    ["co-phieu-so-sanh", "So sánh cổ phiếu", "so sanh ma compare", "stocks"]
   ];
   var index = null;
 
@@ -28,6 +31,7 @@
     });
     var q = DT.acct.quotes();
     Object.keys(q).forEach(function (k) {
+      if (q[k].href) return;                       // cổ phiếu có mục riêng bên dưới
       items.push({ title: q[k].name, keywords: k + " " + q[k].kind, kind: q[k].kind, href: "#theo-doi", boost: 5,
         meta: fmt.num(q[k].value, q[k].digits) + " " + q[k].unit });
     });

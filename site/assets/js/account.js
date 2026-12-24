@@ -65,6 +65,8 @@
 
   // ---- Giá cuối ngày cho theo dõi/cảnh báo/tìm kiếm ----------------------------------------
   A.setMarket = function (market) { A.market = market; emit(); };
+  A.stockKey = function (sym) { return "CP_" + sym; };
+  A.setStocks = function (rows) { A.stocks = rows || []; emit(); };
   A.quotes = function () {
     var m = A.market || {}, b = m.board, out = {}, sess = (b && b.sessions) || [];
     var COL = { VNINDEX: "vnindex", VN30: "vn30", HNX: "hnx", UPCOM: "upcom" };
@@ -79,6 +81,10 @@
       chg: s.gold_world.chg_1d ? s.gold_world.chg_1d / (s.gold_world.usd_oz - s.gold_world.chg_1d) : null, date: s.gold_world.date, unit: "USD/ounce" };
     if (s.usd) out.USD = { key: "USD", name: "Đô la Mỹ (giá bán)", kind: "Ngoại tệ", value: s.usd.sell, chg: null, digits: 0, date: s.usd.date || (b && b.asof), unit: "₫" };
     if (s.deposit) out.DEPOSIT = { key: "DEPOSIT", name: "Lãi suất tiền gửi 12 tháng", kind: "Lãi suất", value: s.deposit.rate_12m, chg: null, digits: 1, unit: "%/năm" };
+    (A.stocks || []).forEach(function (r) {
+      out[A.stockKey(r.symbol)] = { key: A.stockKey(r.symbol), name: r.symbol, kind: "Cổ phiếu", full: r.name, value: r.price, chg: r.chg_1d, digits: 0, date: r.date, unit: "₫",
+        spark: r.spark, href: "#co-phieu-" + r.symbol };
+    });
     return out;
   };
   A.triggered = function () { return C.evalAlerts(A.alerts, A.quotes()); };

@@ -84,8 +84,8 @@ def test_pricing_toggle_and_waitlist_is_honest(session):
     modal = page.locator(".modal")
     assert modal.is_visible() and page.locator('.modal input[value="year"]').is_checked()
     modal.locator("button[type=submit]").click()
-    # Bản xem trước không có máy chủ nhận biểu mẫu và chưa có email liên hệ: phải nói thật là chưa nhận đăng ký.
-    assert "chưa mở nhận đăng ký" in modal.inner_text()
+    # Không có máy chủ nhận biểu mẫu: phải nói thật là đăng ký chỉ hoàn tất khi người dùng tự gửi thư.
+    assert "Đăng ký hoàn tất khi bạn bấm gửi thư đó" in modal.inner_text()
     assert session.problems == []
 
 

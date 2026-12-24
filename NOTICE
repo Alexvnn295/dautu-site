@@ -17,6 +17,9 @@ Dữ liệu thị trường mà pipeline lấy về KHÔNG thuộc dự án này
      config/industries.json là bảng phân ngành 24 nhóm lấy từ backend/etl/data/industry-mapping.json của dự án này
      (giữ nguyên mã và tên nhóm, bỏ cột ghi chú), dùng theo giấy phép MIT.
 
+   - vn-market-data — tác giả Mino (ternlabs) — MIT License — https://github.com/ternlabs/vn-market-data
+     Tham khảo cách ghép nhiều nguồn và lùi về bản lưu gần nhất cho danh mục cổ phiếu (src/dautu/stocks_live.py); không chép mã.
+
 2. Thư viện đi kèm bản dựng website (tự host, xem site/assets/vendor/THIRD-PARTY.txt sau khi chạy tools/vendor.py)
    - Apache ECharts — Apache License 2.0 — https://echarts.apache.org
    - Be Vietnam Pro (qua @fontsource) — SIL Open Font License 1.1 — https://github.com/bettergui/BeVietnamPro

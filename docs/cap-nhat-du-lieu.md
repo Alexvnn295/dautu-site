@@ -32,11 +32,27 @@ Muốn lưu một mốc vào repo: chạy `snapshot-fetch` ở máy có Internet
 Lưu ý: các API chứng khoán và vàng là API công khai của doanh nghiệp, không có cam kết dịch vụ; chúng có thể đổi định dạng.
 Khi đó `snapshot-fetch` báo lỗi và site giữ số cũ. Lãi suất tiền gửi vẫn nhập tay (không có API công khai ổn định).
 
+## Danh mục cổ phiếu
+
+Mã theo dõi nằm trong `config/watchlist.yaml` (rổ VN30 + mã thanh khoản hoặc vốn hoá lớn). Mỗi lần dựng, `stocks-fetch` lấy:
+
+| Mục | Nguồn | Đối chiếu |
+|---|---|---|
+| Giá điều chỉnh 5 năm | DNSE Entrade | VNDirect FInfo `adClose` gần đây (≤ 0,5%) và một năm trước (≤ 2%); lệch → dùng chuỗi VNDirect, không có → bỏ mã |
+| P/E, P/B, vốn hoá, cổ tức/giá | VNDirect FInfo `v4/ratios` (51006, 51012, 51003, 51033) | Quy về giá đóng cửa mới nhất |
+| ROE, ROA, nợ/vốn | `ratios.json` của vnstock-js | — |
+| Khối ngoại 20 phiên | VNDirect FInfo `v4/foreigns` | `buyVal − sellVal` |
+
+Lấy được dưới 60% danh mục → dùng lại danh mục của bản đang chạy; không có cả hai → ẩn mục Cổ phiếu.
+**Rà rổ VN30 mỗi tháng 1 và tháng 7** sau khi HOSE công bố: sửa `vn30`, `others`, `vn30_effective`, `reviewed`.
+Cờ `vn30` trong dữ liệu vnstock-js đang cũ (còn DGC, PLX, TPB) nên không dùng.
+
 ## Lệnh
 
 ```bash
 python -m dautu.cli snapshot-fetch --dry-run              # lấy, đối chiếu, in kết quả, không ghi tệp
 python -m dautu.cli snapshot-fetch --save-patch patch.json # lấy và ghi config/snapshot.yaml, lưu bản vá để soát
+python -m dautu.cli stocks-fetch --out build/stocks_pack.json # lấy danh mục cổ phiếu
 python -m dautu.cli snapshot-update --patch patch.json    # nhập tay (dự phòng khi API hỏng)
 ```
 

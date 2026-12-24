@@ -32,6 +32,16 @@
       el("span", { class: "tag", text: "Gói " + (A.plan === "pro" ? "Pro" : "Miễn phí") }),
       el("span", { class: "muted small", text: "Lưu trên " + A.where() })]);
   }
+  DT.watchToggle = function (sym) {                    // nút Theo dõi dùng ở bảng và trang chi tiết cổ phiếu
+    var key = A.stockKey(sym), b = el("button", { type: "button", class: "btn quiet small star" });
+    function draw() {
+      var on = A.watch.some(function (w) { return w.key === key; });
+      b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", (on ? "Bỏ theo dõi " : "Theo dõi ") + sym); b.textContent = on ? "★" : "☆";
+    }
+    b.addEventListener("click", function () { if (b.getAttribute("aria-pressed") === "true") A.removeWatch(key); else addWatch(key, sym); draw(); });
+    A.ready.then(draw); draw();
+    return b;
+  };
   function addWatch(key, name) {
     var r = A.addWatch({ key: key, name: name });
     if (r.ok) DT.toast("Đã thêm " + name + " vào danh sách theo dõi");
@@ -58,7 +68,7 @@
     var q = quotes[w.key], mine = A.alerts.filter(function (a) { return a.key === w.key; });
     var on = {}; hits.forEach(function (h) { on[h.alert.id] = true; });
     var rm = el("button", { type: "button", class: "btn quiet", text: "Bỏ theo dõi", "aria-label": "Bỏ theo dõi " + (q ? q.name : w.name), onclick: function () { A.removeWatch(w.key); } });
-    var top = el("div", { class: "wc-top" }, [el("div", {}, [el("div", { class: "wc-kind small muted", text: q ? q.kind : "Chờ dữ liệu" }), el("h3", { text: q ? q.name : w.name })]), rm]);
+    var top = el("div", { class: "wc-top" }, [el("div", {}, [el("div", { class: "wc-kind small muted", text: q ? q.kind : "Chờ dữ liệu" }), el("h3", {}, q && q.href ? el("a", { href: q.href, text: q.name }) : (q ? q.name : w.name)), q && q.full ? el("div", { class: "small muted", text: q.full }) : null]), rm]);
     var kids = [top];
     if (q) {
       kids.push(el("div", { class: "wc-val" }, [el("span", { class: "val num", text: fmt.num(q.value, q.digits) }), el("span", { class: "muted small", text: " " + q.unit }),
@@ -84,7 +94,7 @@
         hits.map(function (h) { return A.describe(h.alert); }).join("; ") + "."]));
       var free = Object.keys(quotes).filter(function (k) { return !A.watch.some(function (w) { return w.key === k; }); });
       if (free.length) {
-        var sel = DT.select("watch-add", free.map(function (k) { return [k, quotes[k].name + " · " + quotes[k].kind]; }), free[0], function () {});
+        var sel = DT.select("watch-add", free.map(function (k) { return [k, quotes[k].name + " · " + (quotes[k].full || quotes[k].kind)]; }), free[0], function () {});
         root.appendChild(el("form", { class: "controls add-row", onsubmit: function (e) { e.preventDefault(); addWatch(sel.value, quotes[sel.value].name); } },
           [DT.field("Thêm vào danh sách", sel), el("button", { type: "submit", class: "btn primary", text: "Theo dõi" })]));
       }

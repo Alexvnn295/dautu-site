@@ -1,0 +1,19 @@
+# Danh mục cổ phiếu theo dõi trên website (trang Cổ phiếu). Đổi danh mục tại đây, không cần sửa mã.
+#
+# Quy tắc chọn (lập ngày 24/12/2026, không phải đánh giá triển vọng):
+#   1. Toàn bộ 30 mã trong rổ VN30.
+#   2. Mã HOSE, HNX, UPCoM có giá trị khớp lệnh bình quân hai phiên 09/12 và 23/12/2026 từ 14 tỷ đồng/phiên (nguồn VNDirect FInfo).
+#   3. Bảy mã vốn hoá lớn nhưng giao dịch ít hơn: ACV, BCM, HVN, NAB, OCB, REE, VGI.
+# Rà lại hai lần mỗi năm, sau khi HOSE công bố rổ VN30 (thứ Tư tuần thứ ba của tháng 1 và tháng 7).
+reviewed: "2026-12-24"
+vn30_effective: "2026-08-03"          # kỳ tháng 7/2026: thêm MCH, TCX; loại PLX, TPB. Trước đó BSR thay DGC (05/2026)
+vn30: [ACB, BID, BSR, CTG, FPT, GAS, GVR, HDB, HPG, LPB, MBB, MCH, MSN, MWG, SAB,
+       SHB, SSB, SSI, STB, TCB, TCX, VCB, VHM, VIB, VIC, VJC, VNM, VPB, VPL, VRE]
+others: [AAS, ACV, ANV, BAF, BCM, BSI, BVH, CEO, CII, CMG, CTD, CTS, DBC, DCM, DGC, DGW, DIG, DMX, DPM, DXG,
+         EIB, FRT, FTS, GEE, GEX, GMD, HAG, HCM, HDC, HDG, HSG, HUT, HVN, IDC, KBC, KDH, KHG, KLB, LPS, MBS,
+         MSB, MSR, NAB, NAF, NKG, NLG, NVB, NVL, OCB, ORS, PC1, PDR, PLX, PNJ, POW, PVD, PVS, PVT, REE, SBT,
+         SHS, TCH, TPB, VC3, VCG, VCI, VCK, VGI, VIX, VND, VPI, VSC, VTP]
+# Mã chưa có trong danh mục công khai của vnstock-js (mới niêm yết): ghi tên, sàn, ngành tại đây.
+names:
+  DMX: {name: "CTCP Đầu tư Điện Máy Xanh", exchange: HOSE, sector: "Bán buôn và Bán lẻ"}
+  LPS: {name: "CTCP Chứng khoán LPBank", exchange: HOSE, sector: "Công ty Chứng khoán"}

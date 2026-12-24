@@ -17,7 +17,7 @@ import sys
 import yaml
 from pathlib import Path
 
-from . import compliance, demo, pipeline, sitegen, validate, snapshot
+from . import compliance, demo, pipeline, sitegen, stocks_live, validate, snapshot
 from .http import Fetcher
 
 
@@ -67,6 +67,13 @@ def cmd_build(args) -> int:
             return 3
         snapshot.hide_demo(packs)
         extra = {}
+        if args.stocks and Path(args.stocks).exists():
+            pack = json.loads(Path(args.stocks).read_text(encoding="utf-8"))
+            bad = stocks_live.check(pack, len(stocks_live.load_watchlist(root)["codes"]))
+            if bad:
+                print("[dautu] BỎ QUA danh mục cổ phiếu:", "; ".join(bad[:8]))
+            else:
+                extra = stocks_live.apply(packs, pack)
     stats = sitegen.build_site(packs, cfg, root, out, extra)
     hits = compliance.scan_dir(out)
     links = sitegen.check_links(out)
@@ -151,6 +158,32 @@ def cmd_snapshot_fetch(args) -> int:
     return _write_snapshot(root, snap, patch, args.dry_run, force=snap is not repo_snap)
 
 
+def cmd_stocks_fetch(args) -> int:
+    """Lấy danh mục cổ phiếu theo dõi (config/watchlist.yaml) từ API công khai; không đạt thì dùng bản đang chạy."""
+    root = Path(args.root)
+    watch = stocks_live.load_watchlist(root)
+    f = Fetcher(budget_seconds=args.budget or None)
+    now = pipeline.load_config(root)["reference"].get("deposit_now") or {}
+    data, issues = stocks_live.collect(watch, f)
+    pack = stocks_live.build(watch, data, float(now.get("rate_12m") or 5.0) / 100.0)
+    errs = stocks_live.check(pack, len(watch["codes"]))
+    for i in issues:
+        print(f"[dautu] lưu ý: {i}")
+    code = 0
+    if errs:
+        print("[dautu] danh mục mới KHÔNG ĐẠT: " + "; ".join(errs[:8]), file=sys.stderr)
+        pack = stocks_live.previous(Fetcher(budget_seconds=60, min_interval=0.05), args.base_url) if args.base_url else None
+        if not pack or stocks_live.check(pack, len(watch["codes"])):
+            return 3
+        print("[dautu] dùng lại danh mục của bản đang chạy")
+        code = 4
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(pack, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    print(f"[dautu] danh mục cổ phiếu: {len(pack['stocks']['rows'])}/{len(watch['codes'])} mã, giá ngày {pack['stocks']['asof']} → {out}")
+    return code
+
+
 def cmd_snapshot_update(args) -> int:
     """Nạp bản vá JSON vào config/snapshot.yaml; chỉ ghi khi qua mọi bước đối chiếu."""
     root = Path(args.root)
@@ -173,6 +206,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="thay dải giá trên cùng bằng số liệu thật nhập tay trong config/snapshot.yaml")
     b.add_argument("--hide-demo", action="store_true",
                    help="bỏ toàn bộ dữ liệu mẫu, ẩn mục Kênh đầu tư, Quỹ mở, Cổ phiếu (dùng kèm --snapshot cho bản xem trước)")
+    b.add_argument("--stocks", help="tệp JSON do stocks-fetch tạo: đưa danh mục cổ phiếu thật vào bản dựng (dùng kèm --hide-demo)")
     b.add_argument("--standalone", action="store_true",
                    help="chỉ dựng ứng dụng một trang (index.html + assets + data), dùng khi xuất bản làm Artifact")
     b.add_argument("--no-repo-link", action="store_true", help="bỏ liên kết “Mã nguồn” ở chân trang")
@@ -194,6 +228,12 @@ def main(argv: list[str] | None = None) -> int:
     sf.add_argument("--save-patch", help="ghi bản vá lấy được ra tệp JSON (để kiểm tra)")
     sf.add_argument("--dry-run", action="store_true", help="chỉ kiểm tra và in kết quả, không ghi tệp")
     sf.set_defaults(fn=cmd_snapshot_fetch)
+    st = sub.add_parser("stocks-fetch", help="lấy danh mục cổ phiếu theo dõi từ API công khai, ghi ra tệp JSON cho bước build --stocks")
+    st.add_argument("--root", default=str(pipeline.ROOT))
+    st.add_argument("--out", default="build/stocks_pack.json")
+    st.add_argument("--budget", type=float, default=300, help="số giây tối đa cho việc gọi mạng")
+    st.add_argument("--base-url", help="URL website đang chạy: lấy lại danh mục cũ khi lượt mới không đạt")
+    st.set_defaults(fn=cmd_stocks_fetch)
     args = ap.parse_args(argv)
     return args.fn(args)
 

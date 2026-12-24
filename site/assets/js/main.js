@@ -15,6 +15,7 @@
     if (h === "quy-mo") return ["funds", null];
     if (h.indexOf("quy-mo-") === 0) return ["fund", h.slice(7)];
     if (h === "co-phieu") return ["stocks", null];
+    if (["co-phieu-ban-do", "co-phieu-nganh", "co-phieu-so-sanh"].indexOf(h) >= 0) return ["stocks", h.slice(9)];
     if (h.indexOf("co-phieu-") === 0) return ["stock", h.slice(9)];
     if (h === "cong-cu") return ["tools", null];
     if (h === "danh-muc") return ["portfolio", null];
@@ -35,8 +36,8 @@
   DT.isHidden = function (key) { return !!(DT.meta && DT.meta.hidden && DT.meta.hidden.indexOf(key) >= 0); };
   function waitingView() {
     return el("section", { class: "view" }, [el("header", {}, [el("h1", { text: "Mục này mở khi có dữ liệu thật" }),
-      el("p", { class: "lede", text: "Trang chỉ hiển thị số liệu đã kiểm chứng. Bảng quỹ mở, cổ phiếu và so sánh kênh đầu tư sẽ xuất hiện sau lượt lấy dữ liệu tự động đầu tiên." })]),
-      el("p", {}, el("a", { href: "#tong-quan", text: "Về trang Tổng quan" }))]);
+      el("p", { class: "lede", text: "Trang chỉ hiển thị số liệu đã kiểm chứng. Mục này sẽ xuất hiện sau lượt lấy dữ liệu tự động đầu tiên." })]),
+      el("p", {}, [el("a", { href: "#tong-quan", text: "Về trang Tổng quan" }), DT.meta && DT.meta.site.url && DT.meta.site.url.indexOf(location.host) < 0 ? el("span", {}, [" · ", el("a", { href: DT.meta.site.url + location.hash, target: "_blank", rel: "noopener", text: "Mở trên website" })]) : null])]);
   }
 
   var token = 0;
@@ -95,6 +96,7 @@
     var meta = r[0];
     DT.meta = meta; DT.siteName = meta.site.name;
     DT.acct.setMarket(r[1]);
+    if (!DT.isHidden("stocks")) DT.load("stocks").then(function (s) { DT.acct.setStocks(s.rows); }).catch(function () { /* trang Cổ phiếu tự báo lỗi */ });
     DT.load("commerce").then(function (c) { DT.acct.commerce = c; }).catch(function () { /* không có gói: dùng giới hạn mặc định */ });
     var news = document.getElementById("ftr-news");
     if (news) news.replaceChildren(DT.signupForm("newsletter", { idSuffix: "ftr" }));
@@ -106,7 +108,7 @@
       hf.hidden = false; hf.classList.add("preview");
       hf.querySelector(".wrap").replaceChildren(
         el("b", { text: "Bản xem trước: chỉ hiện số liệu thật đã kiểm chứng" + (meta.snapshot ? ", cập nhật ngày " + fmt.date(meta.snapshot.asof) : "") + "." }),
-        document.createTextNode(" Quỹ mở, cổ phiếu và so sánh kênh sẽ mở khi hệ thống lấy dữ liệu tự động chạy. "),
+        document.createTextNode(" " + (DT.isHidden("stocks") ? "Quỹ mở, cổ phiếu và so sánh kênh" : "Quỹ mở và so sánh kênh") + " sẽ mở khi có dữ liệu tự động. "),
         meta.snapshot ? el("details", { class: "src" }, [el("summary", { text: "Nguồn số liệu" }),
           el("ul", {}, meta.snapshot.sources.map(function (s) { return el("li", { text: s }); }))]) : null);
     } else if (meta.mode === "demo") {

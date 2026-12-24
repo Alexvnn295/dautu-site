@@ -514,3 +514,14 @@ a.feature:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .hdr .nav a[aria-current="page"] { color: var(--accent); }
 .feature, .plan, .plan-mini, .watch-card, .acct-grid .panel { border-color: rgba(191, 201, 195, .55); }
 .f-ic { stroke: var(--accent-2); }
+
+/* Danh mục cổ phiếu */
+.subtabs { margin: 0 0 16px; }
+.subtabs a.chip { text-decoration: none; }
+.chip[aria-current="page"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.symcell { display: flex; align-items: flex-start; gap: 6px; }
+.btn.star { min-width: 32px; min-height: 32px; padding: 0; font-size: 18px; line-height: 1; justify-content: center; }
+.figs2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--gap); }
+.tbl.facts { max-width: 620px; }
+.tbl.facts th { position: static; font-size: 14px; color: var(--ink); white-space: normal; }
+.tbl.facts .sub2 { max-width: none; white-space: normal; }
