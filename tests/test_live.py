@@ -163,3 +163,21 @@ def test_pick_base_prefers_newer_valid_live_snapshot():
     broken = dict(newer, indices=[dict(newer["indices"][0], last=1.0)] + newer["indices"][1:])
     assert live.pick_base(repo, FakeFetcher({"snapshot.json": broken}), "https://x/data/snapshot.json") is repo
     assert live.pick_base(repo, FakeFetcher({}), "https://x/data/snapshot.json") is repo         # không đọc được → repo
+
+
+def test_intraday_session_is_not_taken_before_close():
+    from datetime import datetime
+    routes = _routes()
+    patch, _ = live.build_patch(snapshot.load(ROOT), FakeFetcher(routes), today=date(2026, 12, 21), closed=False)
+    assert all(s["date"] < "2026-12-21" for s in patch["sessions"])          # số tạm trong phiên: không lấy
+    assert not live.session_closed(datetime.fromisoformat("2026-12-24T10:22:00+07:00"))
+    assert live.session_closed(datetime.fromisoformat("2026-12-24T16:45:00+07:00"))
+    assert live.session_closed(datetime.fromisoformat("2026-12-24T09:45:00+00:00"))          # 16:45 giờ VN
+
+
+def test_drop_open_session_from_base():
+    snap = snapshot.update(snapshot.load(ROOT), {"sessions": [{"date": "2026-12-31", "vnindex": 1600.0, "vn30": 1700.0,
+                                                               "hnx": 240.0, "upcom": 120.0}]})
+    out = live.drop_open_session(snap, date(2026, 12, 31), closed=False)
+    assert out["asof"] < "2026-12-31" and snapshot.check(out) == []
+    assert live.drop_open_session(snap, date(2026, 12, 31), closed=True) is snap

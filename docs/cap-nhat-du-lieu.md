@@ -8,7 +8,9 @@ Website `dautu.dulieuphantich.com` lấy số liệu **thẳng từ API công kh
    **16:45** (sau đóng cửa), **21:15** (khối ngoại đã chốt). Mỗi lần gọi Deploy Hook của Workers Builds.
 2. Cloudflare dựng lại từ nhánh `main`. Bước `python -m dautu.cli snapshot-fetch` trong `tools/cloudflare_build.sh`
    gọi các API dưới đây, đối chiếu chéo, rồi ghi `config/snapshot.yaml` của lượt dựng.
-3. Nguồn nào lỗi hoặc hai nguồn lệch nhau → bỏ mục đó, giữ số đã kiểm duyệt trong repo. Kiểm thử không đạt → giữ bản đang chạy.
+3. Trong giờ giao dịch (trước 15:30) API trả số tạm của phiên hôm nay: **không lấy** phiên hôm nay, và bỏ nó khỏi bản gốc nếu lần dựng trước đã lưu.
+   Lượt 10:15 chỉ cập nhật vàng, tỷ giá; phiên hôm nay vào từ lượt 16:45.
+4. Nguồn nào lỗi hoặc hai nguồn lệch nhau → bỏ mục đó, giữ số đã kiểm duyệt trong repo. Kiểm thử không đạt → giữ bản đang chạy.
 
 Lịch sử phiên được dựng lại mỗi lần từ 40 ngày gần nhất của API (khoảng 28 phiên). Mỗi bản dựng còn xuất `/data/snapshot.json`; lần dựng sau
 lấy bản đó làm gốc (nếu hợp lệ và không cũ hơn repo), nhờ vậy giữ được mốc so sánh giá vàng (`ref` = giá ngày hôm trước)

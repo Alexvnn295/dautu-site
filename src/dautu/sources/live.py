@@ -49,6 +49,26 @@ def today_vn() -> date:
     return datetime.now(VN).date()
 
 
+CLOSE_VN = (15, 30)              # HOSE đóng cửa 15:00 (ATC 14:30–14:45, thoả thuận tới 15:00); 15:30 cho chắc
+
+
+def session_closed(now: datetime | None = None) -> bool:
+    n = (now or datetime.now(VN)).astimezone(VN)
+    return (n.hour, n.minute) >= CLOSE_VN
+
+
+def drop_open_session(snap: dict, today: date, closed: bool) -> dict:
+    """Bỏ phiên hôm nay khỏi bản gốc nếu phiên chưa chốt (bản dựng trước có thể đã lưu số tạm trong phiên)."""
+    from .. import snapshot
+    if closed or not snap or not any(str(s["date"]) >= today.isoformat() for s in snap.get("sessions") or []):
+        return snap
+    kept = [s for s in snap["sessions"] if str(s["date"]) < today.isoformat()]
+    if not kept:
+        return snap
+    base = dict(snap, sessions=kept[:-1])
+    return snapshot.update(base, {"sessions": [kept[-1]], "pts": {k: 0 for k in ("VN30", "HNX", "UPCOM")}})
+
+
 # ---------------------------------------------------------------- chứng khoán
 def parse_finfo_prices(payload) -> dict[str, dict]:
     """``vnmarket_prices`` của một chỉ số → {ngày: {close, nm_value, acc_value, pt_value, adv, dec, unch}} (tiền tính bằng đồng)."""
@@ -235,8 +255,15 @@ SOURCE_LINE = ("Số liệu tự động từ API công khai: chỉ số, giá t
                "vàng thế giới từ gold-api.com; tỷ giá USD từ Vietcombank")
 
 
-def build_patch(snap: dict, f: Fetcher, *, today: date | None = None, days: int = 40) -> tuple[dict, list[str]]:
-    """Lấy số liệu mới và trả (bản vá cho ``snapshot.update``, danh sách vấn đề). Không ghi tệp."""
+def build_patch(snap: dict, f: Fetcher, *, today: date | None = None, days: int = 40,
+                closed: bool | None = None) -> tuple[dict, list[str]]:
+    """Lấy số liệu mới và trả (bản vá cho ``snapshot.update``, danh sách vấn đề). Không ghi tệp.
+
+    ``closed``: phiên hôm nay đã chốt chưa. Mặc định theo đồng hồ (sau 15:30 giờ VN); trong phiên, API trả số tạm thời
+    của ngày hôm nay → không lấy phiên hôm nay. Khi truyền ``today`` cố định (kiểm thử) thì coi như đã chốt.
+    """
+    if closed is None:
+        closed = today is not None or session_closed()
     today = today or today_vn()
     since = (today - timedelta(days=days)).isoformat()
     issues: list[str] = []
@@ -260,7 +287,7 @@ def build_patch(snap: dict, f: Fetcher, *, today: date | None = None, days: int 
     if not checks.get("VNINDEX"):
         issues.append("Không có nguồn đối chiếu VN-Index → không cập nhật phiên")
     else:
-        sessions = [r for r in build_sessions(prices, foreign, checks, issues) if r["date"] <= today.isoformat()]
+        sessions = [r for r in build_sessions(prices, foreign, checks, issues) if r["date"] < today.isoformat() or (closed and r["date"] == today.isoformat())]
         if sessions:
             patch["sessions"] = sessions
 

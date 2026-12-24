@@ -136,6 +136,8 @@ def cmd_snapshot_fetch(args) -> int:
     repo_snap = snap
     if args.base_url:
         snap = live.pick_base(snap, f, args.base_url)
+    if not args.today:
+        snap = live.drop_open_session(snap, live.today_vn(), live.session_closed())
     patch, issues = live.build_patch(snap, f, today=_date.fromisoformat(args.today) if args.today else None)
     for i in issues:
         print(f"[dautu] lưu ý: {i}")
