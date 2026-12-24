@@ -13,6 +13,10 @@ others: [AAS, ACV, ANV, BAF, BCM, BSI, BVH, CEO, CII, CMG, CTD, CTS, DBC, DCM, D
          EIB, FRT, FTS, GEE, GEX, GMD, HAG, HCM, HDC, HDG, HSG, HUT, HVN, IDC, KBC, KDH, KHG, KLB, LPS, MBS,
          MSB, MSR, NAB, NAF, NKG, NLG, NVB, NVL, OCB, ORS, PC1, PDR, PLX, PNJ, POW, PVD, PVS, PVT, REE, SBT,
          SHS, TCH, TPB, VC3, VCG, VCI, VCK, VGI, VIX, VND, VPI, VSC, VTP]
+# Thông báo hiện ở đầu trang Cổ phiếu cho tới hết ngày "until".
+notices:
+  - until: "2026-12-31"
+    text: "Cổ phiếu niêm yết HNX tạm ngừng giao dịch ngày 24 và 25/12/2026 để chuyển sang HOSE, giao dịch lại từ 28/12/2026. Các mã này giữ giá đóng cửa ngày 23/12 cho tới khi có phiên mới."
 # Mã chưa có trong danh mục công khai của vnstock-js (mới niêm yết): ghi tên, sàn, ngành tại đây.
 names:
   DMX: {name: "CTCP Đầu tư Điện Máy Xanh", exchange: HOSE, sector: "Bán buôn và Bán lẻ"}

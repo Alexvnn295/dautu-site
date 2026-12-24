@@ -19,7 +19,11 @@ def load(root: Path) -> dict | None:
 
 def board(snap: dict) -> dict:
     idx = []
+    rows = sorted(snap.get("sessions") or [], key=lambda r: str(r["date"]))
     for r in snap.get("indices") or []:
+        col = dict(IDX_COLS).get(r.get("key"))
+        if rows and col and col not in rows[-1] and any(col in x for x in rows):
+            continue                                            # chỉ số không có số ở phiên cuối (tạm ngừng, ngừng tính): không hiện số cũ
         last, pts = float(r["last"]), float(r.get("pts_1d") or 0.0)
         prev = last - pts
         rec = {"key": r.get("key", r["name"]), "name": r["name"], "last": last, "pts_1d": pts,
@@ -168,8 +172,9 @@ def update(snap: dict, patch: dict) -> dict:
     for key, col in IDX_COLS:
         if key in idx and col in last:
             idx[key]["last"] = last[col]
-            if prev and col in prev:
-                idx[key]["pts_1d"] = round(last[col] - prev[col], 2)
+            before = next((x for x in reversed(rows[:-1]) if col in x), None)      # phiên gần nhất có số của chỉ số này
+            if before:
+                idx[key]["pts_1d"] = round(last[col] - before[col], 2)
             elif (patch.get("pts") or {}).get(key) is not None:
                 idx[key]["pts_1d"] = float(patch["pts"][key])
             else:

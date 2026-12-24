@@ -181,3 +181,23 @@ def test_drop_open_session_from_base():
     out = live.drop_open_session(snap, date(2026, 12, 31), closed=False)
     assert out["asof"] < "2026-12-31" and snapshot.check(out) == []
     assert live.drop_open_session(snap, date(2026, 12, 31), closed=True) is snap
+
+
+def test_placeholder_row_of_halted_exchange_is_ignored():
+    """24/12/2026: HNX tạm ngừng để chuyển sang HOSE, API vẫn trả một dòng khối lượng 0 lặp lại giá hôm trước."""
+    days = {"2026-12-23": 245.72, "2026-12-24": 245.72}
+    hnx = live.parse_finfo_prices({"data": [{"date": d, "close": c, "accumulatedVol": 0 if d.endswith("24") else 5e7} for d, c in days.items()]})
+    vni = {d: {"close": v} for d, v in (("2026-12-23", 1605.59), ("2026-12-24", 1571.11))}
+    rows = live.build_sessions({"VNINDEX": vni, "HNX": hnx}, {}, {"VNINDEX": {d: v["close"] for d, v in vni.items()}, "HNX": days}, [])
+    assert rows[0]["hnx"] == 245.72 and "hnx" not in rows[1]
+
+
+def test_index_without_last_session_leaves_the_board_and_can_return():
+    snap = snapshot.load(ROOT)
+    day = lambda d, v, **k: {"sessions": [{"date": d, "vnindex": v, "vn30": 1700.0, "upcom": 120.0, **k}]}   # noqa: E731
+    halted = snapshot.update(snap, day("2026-12-30", 1600.0))
+    assert snapshot.check(halted) == [] and "HNX" not in [i["key"] for i in snapshot.board(halted)["indices"]]
+    back = snapshot.update(halted, day("2026-12-31", 1601.0, hnx=250.0))
+    hnx = next(i for i in snapshot.board(back)["indices"] if i["key"] == "HNX")
+    before = [s["hnx"] for s in snap["sessions"] if "hnx" in s][-1]
+    assert hnx["last"] == 250.0 and hnx["pts_1d"] == pytest.approx(250.0 - before, abs=0.006)

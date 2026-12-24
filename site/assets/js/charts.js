@@ -286,7 +286,7 @@
       var area = width * (o.height || 320) * 0.9 / (total || 1);                 // điểm ảnh vuông cho mỗi đơn vị quy mô
       function node(it) {
         var side = Math.sqrt(it.size * area);                                    // ô nhỏ: chỉ ghi mã; quá nhỏ: không ghi chữ
-        it.lab = side < (narrow ? 30 : 32) ? 0 : side < (narrow ? 52 : 60) ? 1 : 2;
+        it.lab = side < (narrow ? 30 : 32) ? 0 : side < (narrow ? 56 : 70) ? 1 : 2;
         var k = it.chg == null ? 0 : Math.min(1, Math.abs(it.chg) / o.max);
         var bg = DT.mix(it.chg >= 0 ? tk.pos : tk.neg, tk.mid, it.chg ? (12 + k * 78) / 100 : 0);
         return { name: it.name, value: it.size, item: it, itemStyle: { color: DT.css(bg) }, label: { color: DT.inkOn(bg) } };

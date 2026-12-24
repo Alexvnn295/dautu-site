@@ -211,6 +211,7 @@
       root.appendChild(el("nav", { class: "chips subtabs", "aria-label": "Cách xem cổ phiếu" }, TABS.map(function (t) {
         return el("a", { class: "chip", href: "#co-phieu" + (t[0] ? "-" + t[0] : ""), text: t[1], "aria-current": t[0] === cur ? "page" : null });
       })));
+      (data.notices || []).forEach(function (n) { root.appendChild(el("p", { class: "hit-banner", role: "note", text: n })); });
       root.appendChild({ "": screener, "ban-do": heatmap, nganh: sectors, "so-sanh": compare }[cur](data));
       root.appendChild(el("p", { class: "note", style: { "margin-top": "14px" }, text: sourceNote(data) +
         " Trang này là công cụ tra cứu và sàng lọc; nó không cho biết mã nào phù hợp với bạn." }));

@@ -79,7 +79,7 @@ def parse_finfo_prices(payload) -> dict[str, dict]:
             continue
         out[d] = {"close": round(c, 2), "nm_value": _n(r.get("nmValue")), "acc_value": _n(r.get("accumulatedVal")),
                   "pt_value": _n(r.get("ptValue")), "adv": _n(r.get("advances")), "dec": _n(r.get("declines")),
-                  "unch": _n(r.get("noChange"))}
+                  "unch": _n(r.get("noChange")), "vol": _n(r.get("accumulatedVol"))}
     return out
 
 
@@ -140,7 +140,7 @@ def build_sessions(prices: dict[str, dict[str, dict]], foreign: dict[str, float]
         row: dict = {"date": d}
         for code, col in INDEX_CODES.items():
             p = (prices.get(code) or {}).get(d)
-            if not p:
+            if not p or p.get("vol") == 0:      # khối lượng 0 = dòng giữ chỗ (sàn không giao dịch), không phải phiên thật
                 continue
             chk = (checks.get(code) or {}).get(d)
             if chk is not None and abs(chk - p["close"]) > TOL_INDEX:

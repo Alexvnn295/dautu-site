@@ -88,3 +88,11 @@ def test_build_with_stocks_pack(pack, tmp_path):
     f.write_text(json.dumps({"stocks": {"rows": []}, "series": {}}), encoding="utf-8")                  # gói hỏng → ẩn mục như cũ
     assert cli.main(["build", "--mode", "demo", "--snapshot", "--hide-demo", "--stocks", str(f), "--out", str(out)]) == 0
     assert "stocks" in json.loads((out / "data/meta.json").read_text(encoding="utf-8"))["hidden"]
+
+
+def test_hnx_becomes_hose_after_transfer_and_notice_expires(watch):
+    from datetime import date
+    a, _ = sl.collect(watch, StockServer(watch), today=TODAY)
+    b, _ = sl.collect(watch, StockServer(watch), today=date(2026, 12, 28))
+    assert "HNX" in set(a["listing"]["exchange"]) and "HNX" not in set(b["listing"]["exchange"])
+    assert sl.build(watch, a, 0.068)["stocks"]["notices"] and not sl.build(watch, {**a, "today": date(2027, 1, 5)}, 0.068)["stocks"]["notices"]

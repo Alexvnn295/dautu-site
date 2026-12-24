@@ -35,6 +35,7 @@ FOREIGN_SESSIONS = 20
 MIN_SHARE = 0.6                    # cần lấy được ít nhất 60% danh mục mới thay bản đang chạy
 TOL_PRICE = 0.005                  # 0,5% giữa hai nguồn giá đã điều chỉnh (làm tròn hai chữ số nghìn đồng)
 TOL_PRICE_OLD = 0.02               # mốc một năm trước: hai nguồn có thể khác nhau chút ít khi điều chỉnh cổ tức
+HNX_TO_HOSE = date(2026, 12, 28)   # toàn bộ cổ phiếu niêm yết HNX chuyển sang giao dịch tại HOSE từ ngày này
 CHUNK = 50                         # số mã mỗi lần gọi gộp
 
 
@@ -174,6 +175,9 @@ def collect(watch: dict, f: Fetcher, *, today: date | None = None, closed: bool 
     if extra:
         listing = pd.concat([listing, pd.DataFrame(extra)], ignore_index=True)
 
+    if today >= HNX_TO_HOSE and len(listing):
+        listing.loc[listing["exchange"] == "HNX", "exchange"] = "HOSE"
+
     fields = "code,date,adClose"
     recent = (today - timedelta(days=12)).isoformat()
     y0, y1 = (today - timedelta(days=370)).isoformat(), (today - timedelta(days=364)).isoformat()
@@ -247,7 +251,7 @@ def collect(watch: dict, f: Fetcher, *, today: date | None = None, closed: bool 
     except FetchError as e:
         issues.append(f"VN-Index (để tính beta) lỗi: {e}")
     return {"listing": listing, "prices": prices, "ratios": ratios, "ratios_date": ratios_date, "fa_date": fa_date,
-            "foreign": foreign, "bench": bench, "unchecked": unchecked}, issues
+            "foreign": foreign, "bench": bench, "today": today, "unchecked": unchecked}, issues
 
 
 def rescale(raw: dict[str, tuple[str, float]], df: pd.DataFrame) -> dict[str, float]:
@@ -293,6 +297,7 @@ def build(watch: dict, data: dict, rf: float) -> dict:
                      "fr": {"d": [d for d, _ in fr], "v": [round(v, 2) for _, v in fr]}}
     return {"stocks": {
         "asof": asof, "rows": rows, "ratios_date": data["ratios_date"], "fa_date": data["fa_date"],
+        "notices": [n["text"] for n in watch.get("notices") or [] if data["today"] <= date.fromisoformat(str(n["until"]))],
         "reviewed": str(watch.get("reviewed") or ""), "vn30_effective": str(watch.get("vn30_effective") or ""),
         "source": "DNSE Entrade, " + ("đối chiếu VNDirect" if len(data["unchecked"]) < len(rows) / 2 else "lượt này chưa đối chiếu được với VNDirect"), "ratios_source": "VNDirect (P/E, P/B, vốn hoá, cổ tức) và Vietcap qua bộ dữ liệu vnstock-js (ROE, ROA)",
         "foreign_source": "VNDirect", "files": True}, "series": series}
