@@ -5,10 +5,13 @@
 // DEPLOY_HOOK_URL là secret (Settings > Variables and secrets), không nằm trong repo.
 // Trong phiên, trang đang mở hỏi /api/live mỗi phút (worker/live.js) nên không cần dựng lại để có giá mới.
 import { handleLive } from "./live.js";
+import { handleCrypto } from "./crypto.js";
 
 export default {
   async fetch(request, env, ctx) {
-    if (new URL(request.url).pathname === "/api/live") return handleLive(request, env, ctx);
+    const path = new URL(request.url).pathname;
+    if (path === "/api/live") return handleLive(request, env, ctx);
+    if (path === "/api/crypto") return handleCrypto(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 

@@ -623,6 +623,8 @@ a.feature:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .re-bars em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 @media (max-width: 560px) { .re-bars.wide li { grid-template-columns: minmax(0, 1fr) auto; } .re-bars.wide i { grid-column: 1 / -1; order: 3; } }
 .weekly .tbl.re-text td { white-space: normal; min-width: 110px; }
+.weekly .tbl.re-text td, .weekly .tbl.re-text th { text-align: left; }
+.weekly .tbl.re-text tbody th { min-width: 84px; }
 .prose .re-policy { list-style: none; padding: 0; margin: 0; }
 .re-policy li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .re-policy span { font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 15px; }
@@ -636,4 +638,28 @@ a.feature:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .realty .tiles { margin: 0 0 14px; }
 .realty .controls { margin: 10px 0 16px; }
 .realty .boxed .tbl th, .realty .boxed .tbl td { padding-left: 10px; }
-#realty-card .re-tiles { margin-top: 14px; }
+#realty-card .re-tiles, #crypto-card .re-tiles { margin-top: 14px; }
+
+/* Crypto */
+.cr-bar { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.cr-name { display: grid; line-height: 1.25; }
+.cr-name small { color: var(--ink-2); font-size: 13px; }
+.cr-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.cr-pick button { font: inherit; font-size: 14px; min-height: 36px; padding: 4px 11px; border: 1px solid var(--line-2); border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
+.cr-pick button[aria-pressed="true"] { background: var(--ink); color: var(--plane); border-color: var(--ink); }
+.cr-pick button:disabled { color: var(--ink-2); opacity: .55; cursor: not-allowed; }
+.crypto .fig + .fig, .crypto [data-slot="charts"] > div + .fig { margin-top: 26px; }
+
+/* Sáu nhóm kênh đầu tư */
+.rv-grid a.ch-card b { font-size: 18px; line-height: 1.3; }
+.rv-grid a.ch-card span { font-size: 15px; color: var(--ink-2); }
+.prose.ch-hub { max-width: 1040px; }
+.ch-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px 36px; margin-bottom: 14px; }
+.realty .ch-item { margin: 0; border-top: 2px solid var(--ink); padding-top: 12px; }
+.ch-item h2 { font-size: 20px; margin: 0 0 2px; }
+.ch-item > p { margin: 0 0 8px; color: var(--ink-2); }
+.ch-item dl { margin: 0; }
+.ch-item dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.ch-item dt { color: var(--ink-2); font-weight: 400; }
+.ch-item dd { margin: 0; }
+.prose .ch-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; }

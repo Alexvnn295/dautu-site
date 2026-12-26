@@ -17,7 +17,7 @@ import sys
 import yaml
 from pathlib import Path
 
-from . import compliance, demo, pipeline, realty, review, sitegen, stocks_live, validate, snapshot, weekly
+from . import channels, compliance, crypto, demo, pipeline, realty, review, sitegen, stocks_live, validate, snapshot, weekly
 from .http import FetchError, Fetcher
 
 
@@ -90,7 +90,16 @@ def cmd_build(args) -> int:
             events, pages = review.events_pack(evs, hist, pk), [review.events_page(evs, hist, pk)]
             extra[review.STORE] = json.dumps(review.pack_rows(hist), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         extra[weekly.STORE] = json.dumps({"reports": store}, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    stats = sitegen.build_site(packs, cfg, root, out, extra, reports, events, pages, realty.load(root))
+    coins, ccfg = None, crypto.load(root)
+    if ccfg and args.crypto and Path(args.crypto).exists():
+        cp = json.loads(Path(args.crypto).read_text(encoding="utf-8"))
+        bad = crypto.check(cp, ccfg)
+        if bad:
+            print("[dautu] BỎ QUA mục crypto:", "; ".join(bad[:8]))
+        else:
+            coins = crypto.item(ccfg, cp)
+            extra[crypto.STORE] = coins["store"]
+    stats = sitegen.build_site(packs, cfg, root, out, extra, reports, events, pages, realty.load(root), coins, channels.load(root))
     hits = compliance.scan_dir(out)
     links = sitegen.check_links(out)
     for h in hits:
@@ -200,6 +209,29 @@ def cmd_stocks_fetch(args) -> int:
     return code
 
 
+def cmd_crypto_fetch(args) -> int:
+    """Giá đóng cửa ngày của các đồng trong config/crypto.yaml; không đạt thì dùng gói đang chạy trên website."""
+    cfg = crypto.load(Path(args.root))
+    pack, issues = crypto.collect(cfg, Fetcher(budget_seconds=args.budget or None, min_interval=0.25))
+    for i in issues:
+        print(f"[dautu] lưu ý: {i}")
+    errs, code = crypto.check(pack, cfg), 0
+    old = crypto.previous(Fetcher(budget_seconds=60), args.base_url) if args.base_url and (errs or not pack["caps"] or not pack["global"]) else None
+    if errs:
+        print("[dautu] giá crypto mới KHÔNG ĐẠT: " + "; ".join(errs[:8]), file=sys.stderr)
+        if not old or crypto.check(old, cfg):
+            return 3
+        print(f"[dautu] dùng lại giá crypto của bản đang chạy, ngày {old['asof']}")
+        pack, code = old, 4
+    elif old and not crypto.check(old, cfg) and (date.fromisoformat(pack["asof"]) - date.fromisoformat(old["asof"])).days <= 3:
+        pack["caps"], pack["global"] = pack["caps"] or old.get("caps") or {}, pack["global"] or old.get("global")      # vốn hóa cũ tối đa 3 ngày
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(pack, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    print(f"[dautu] crypto: {len(pack['series'])}/{len(cfg['coins'])} đồng, giá ngày {pack['asof']}, nguồn {pack['source']} → {out}")
+    return code
+
+
 def cmd_weekly(args) -> int:
     """Bản ghi các tuần đã khép và lịch sử phiên, nối với phần đã đăng trên website; bài tháng, quý, năm dựng từ lịch sử này."""
     from datetime import date as _date
@@ -250,6 +282,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="bỏ toàn bộ dữ liệu mẫu, ẩn mục Kênh đầu tư, Quỹ mở, Cổ phiếu (dùng kèm --snapshot cho bản xem trước)")
     b.add_argument("--stocks", help="tệp JSON do stocks-fetch tạo: đưa danh mục cổ phiếu thật vào bản dựng (dùng kèm --hide-demo)")
     b.add_argument("--weekly", help="tệp JSON do lệnh weekly tạo: đưa các bài tổng kết tuần vào bản dựng")
+    b.add_argument("--crypto", help="tệp JSON do crypto-fetch tạo: đưa mục Crypto vào bản dựng")
     b.add_argument("--standalone", action="store_true",
                    help="chỉ dựng ứng dụng một trang (index.html + assets + data), dùng khi xuất bản làm Artifact")
     b.add_argument("--no-repo-link", action="store_true", help="bỏ liên kết “Mã nguồn” ở chân trang")
@@ -277,6 +310,12 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument("--budget", type=float, default=300, help="số giây tối đa cho việc gọi mạng")
     st.add_argument("--base-url", help="URL website đang chạy: lấy lại danh mục cũ khi lượt mới không đạt")
     st.set_defaults(fn=cmd_stocks_fetch)
+    cr = sub.add_parser("crypto-fetch", help="lấy giá đóng cửa ngày của các đồng trong config/crypto.yaml, ghi ra tệp JSON cho bước build --crypto")
+    cr.add_argument("--root", default=str(pipeline.ROOT))
+    cr.add_argument("--out", default="build/crypto_pack.json")
+    cr.add_argument("--budget", type=float, default=90, help="số giây tối đa cho việc gọi mạng")
+    cr.add_argument("--base-url", help="URL website đang chạy: lấy lại gói cũ khi lượt mới không đạt")
+    cr.set_defaults(fn=cmd_crypto_fetch)
     w = sub.add_parser("weekly", help="tạo bài tổng kết tuần từ config/snapshot.yaml và gói cổ phiếu, ghi ra tệp JSON cho bước build --weekly")
     w.add_argument("--root", default=str(pipeline.ROOT))
     w.add_argument("--stocks", default="build/stocks_pack.json")

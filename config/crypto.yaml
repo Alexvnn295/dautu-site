@@ -1,0 +1,84 @@
+# Mục Crypto. Giá, vốn hóa và các thẻ trạng thái tính tự động ở mỗi lần dựng (src/dautu/crypto.py); tệp này chỉ giữ
+# danh sách đồng theo dõi và phần người soạn viết, mỗi khối ghi nguồn đã mở đọc. Chỉ nêu sự việc: không khuyến nghị,
+# không dự báo giá, không giới thiệu hay dẫn liên kết tới sàn giao dịch (Nghị định 284/2026 phạt quảng cáo sàn chưa được cấp phép).
+updated: "2026-12-26"
+coins:                                   # coingecko: mã trên CoinGecko, dùng lấy vốn hóa. Bỏ TON: đã ngừng trên Binance từ 6/2026
+  - {symbol: BTC, name: "Bitcoin", group: "Thanh toán", coingecko: bitcoin, about: "Đồng đầu tiên, nguồn cung tối đa 21 triệu"}
+  - {symbol: ETH, name: "Ethereum", group: "Nền tảng", coingecko: ethereum, about: "Nền tảng hợp đồng thông minh lớn nhất"}
+  - {symbol: BNB, name: "BNB", group: "Nền tảng", coingecko: binancecoin, about: "Đồng của mạng BNB Chain"}
+  - {symbol: XRP, name: "XRP", group: "Thanh toán", coingecko: ripple, about: "Thanh toán xuyên biên giới"}
+  - {symbol: SOL, name: "Solana", group: "Nền tảng", coingecko: solana, about: "Nền tảng tốc độ cao, phí thấp"}
+  - {symbol: TRX, name: "TRON", group: "Nền tảng", coingecko: tron, about: "Mạng dùng nhiều để chuyển stablecoin"}
+  - {symbol: ZEC, name: "Zcash", group: "Thanh toán", coingecko: zcash, about: "Đồng tiền chú trọng riêng tư"}
+  - {symbol: DOGE, name: "Dogecoin", group: "Thanh toán", coingecko: dogecoin, about: "Khởi đầu là đồng tiền đùa vui"}
+  - {symbol: LINK, name: "Chainlink", group: "Ứng dụng", coingecko: chainlink, about: "Đưa dữ liệu bên ngoài vào chuỗi khối"}
+  - {symbol: ADA, name: "Cardano", group: "Nền tảng", coingecko: cardano, about: "Nền tảng hợp đồng thông minh"}
+  - {symbol: XLM, name: "Stellar", group: "Thanh toán", coingecko: stellar, about: "Chuyển tiền quốc tế"}
+  - {symbol: BCH, name: "Bitcoin Cash", group: "Thanh toán", coingecko: bitcoin-cash, about: "Tách từ Bitcoin năm 2017"}
+  - {symbol: LTC, name: "Litecoin", group: "Thanh toán", coingecko: litecoin, about: "Ra đời năm 2011, dựa trên mã Bitcoin"}
+  - {symbol: NEAR, name: "NEAR", group: "Nền tảng", coingecko: near, about: "Nền tảng hợp đồng thông minh"}
+  - {symbol: UNI, name: "Uniswap", group: "Ứng dụng", coingecko: uniswap, about: "Đồng quản trị của giao thức hoán đổi Uniswap"}
+  - {symbol: AVAX, name: "Avalanche", group: "Nền tảng", coingecko: avalanche-2, about: "Nền tảng nhiều chuỗi con"}
+  - {symbol: SUI, name: "Sui", group: "Nền tảng", coingecko: sui, about: "Nền tảng ra mắt năm 2023"}
+  - {symbol: AAVE, name: "Aave", group: "Ứng dụng", coingecko: aave, about: "Đồng quản trị của giao thức cho vay Aave"}
+  - {symbol: DOT, name: "Polkadot", group: "Nền tảng", coingecko: polkadot, about: "Kết nối nhiều chuỗi khối"}
+sources:
+  year: {name: "Bitcoin.com News", url: "https://news.bitcoin.com/featured/year-bitcoin-2026-from-97k-high-40k-quantum-crash/"}
+  bnews: {name: "Bnews", url: "https://bnews.vn/nam-nhieu-song-gio-cua-thi-truong-tien-ma-hoa/467509.html"}
+  vne: {name: "VnExpress, 25/12/2026", url: "https://vnexpress.net/mot-nam-mon-moi-cho-san-crypto-trong-nuoc-5159731.html"}
+  vneco5: {name: "VnEconomy", url: "https://vneconomy.vn/thi-truong-thi-diem-tai-san-ma-hoa-co-kip-khoi-dong-trong-thang-cuoi-nam.htm"}
+  tatc: {name: "Tạp chí Tòa án", url: "https://tapchitoaan.vn/chinh-phu-ban-hanh-nghi-dinh-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-tai-san-ma-hoa-va-thi-truong-tai-san-ma-hoa16019.html"}
+  lvn: {name: "LuatVietnam", url: "https://luatvietnam.vn/linh-vuc-khac/mo-san-giao-dich-tai-san-ma-hoa-khi-chua-duoc-cap-phep-bi-phat-bao-nhieu-883-113049-article.html"}
+  tax: {name: "VnBusiness", url: "https://vnbusiness.vn/ca-nhan-chuyen-nhuong-tai-san-ma-hoa-se-chiu-thue-01.html"}
+  ttx: {name: "Báo Tin tức, 19/12/2026", url: "https://baotintuc.vn/thi-diem-san-tai-san-ma-hoa-dua-giao-dich-vao-khuon-kho-minh-bach-post1412352.html"}
+state:                                   # thẻ do người soạn đánh giá; các thẻ còn lại do máy tính. mark: 1 thuận lợi, 0 trung tính, −1 bất lợi
+  - {name: "Dòng vốn ETF", word: "Rút ròng", mark: -1, text: "Quỹ ETF bitcoin ở Mỹ bị rút khoảng 7 tỷ USD trong năm 2026, tính đến giữa tháng 12"}
+  - {name: "Pháp lý Việt Nam", word: "Đang chờ", mark: 0, text: "Khung thí điểm đã có, chưa sàn nào được cấp phép"}
+points:
+  - head: "Năm giảm giá, và giảm trên diện rộng"
+    text: "Bitcoin lên hơn 97.000 USD ngày 14/1, hồi lại quanh 86.600 USD trong tháng 9 rồi rơi xuống 40.782 USD ngày 5/12. Vốn hóa toàn thị trường từ hơn 3.000 tỷ USD trong quý III còn khoảng 1.790 tỷ USD giữa tháng 12."
+    sources: [year, bnews]
+  - head: "Dòng tiền tổ chức đảo chiều"
+    text: "Các quỹ ETF bitcoin giao ngay ở Mỹ bị rút 4,5 tỷ USD trong tháng 6 và 6,2 tỷ USD trong tháng 11, mức cao nhất từ trước tới nay của một tháng. Cùng lúc, Fed tăng lãi suất hai lần, ngày 16/9 và 9/12, khiến tài sản không sinh lãi kém hấp dẫn hơn."
+    sources: [year, bnews]
+  - head: "An ninh là chuyện của cả năm"
+    text: "Ngày 29/10, Binance mất khoảng 6,3 tỷ USD, vụ trộm lớn nhất trong lịch sử ngành. Tháng 12, cơ quan an ninh Mỹ thúc giục chuyển sang mật mã chống máy tính lượng tử, dù cho biết chưa có đe dọa tức thời; bitcoin mất khoảng 30% trong ba ngày sau đó."
+    sources: [year, bnews]
+events:                                  # mức phản ứng của Bitcoin do máy tính từ giá đóng cửa theo giờ UTC; có "when" thì không tính
+  - {date: 2026-01-14, title: "Bitcoin lập mức cao nhất năm, trên 97.000 USD", text: "Căng thẳng giữa Nhà Trắng và Fed đẩy nhu cầu với tài sản khan hiếm.", source: year}
+  - {date: 2026-03-09, title: "Đồng bitcoin thứ 20 triệu được khai thác", text: "Còn chưa đến 1 triệu đồng trong tổng nguồn cung 21 triệu.", source: year}
+  - {date: 2026-07-01, title: "Châu Âu kết thúc giai đoạn chuyển tiếp MiCA", text: "Đơn vị chưa có giấy phép phải rời thị trường EU.", source: bnews}
+  - {date: 2026-09-15, title: "Đạo luật CLARITY không qua Thượng viện Mỹ", text: "Tỷ lệ 49–50 ở bước bỏ phiếu thủ tục.", source: year}
+  - {date: 2026-10-29, title: "Binance bị đánh cắp khoảng 6,3 tỷ USD", text: "Vụ trộm lớn nhất của ngành, kéo theo khoảng 1,5 tỷ USD vị thế bị thanh lý.", source: year}
+  - {date: 2026-11-30, when: "Tháng 11/2026", title: "ETF bitcoin bị rút kỷ lục 6,2 tỷ USD", text: "Khoảng 85% đến từ quỹ IBIT của BlackRock.", source: year}
+  - {date: 2026-12-05, title: "Bitcoin chạm 40.782 USD, thấp nhất năm", text: "Khoảng 4,3 tỷ USD vị thế dùng đòn bẩy bị thanh lý.", source: year}
+  - {date: 2026-12-09, title: "Fed tăng lãi suất lần thứ hai trong năm", text: "Lãi suất điều hành lên 4–4,25%.", source: bnews}
+  - {date: 2027-01-03, title: "Hạn chót của Đạo luật CLARITY", text: "Không thông qua trước ngày này, dự luật phải làm lại từ đầu ở Quốc hội khóa mới.", source: bnews}
+  - {date: 2027-01-18, title: "Quy định thi hành Đạo luật GENIUS có hiệu lực", text: "Áp dụng với đơn vị phát hành stablecoin ở Mỹ.", source: bnews}
+legal:
+  checked: "25/12/2026"
+  short: "Việt Nam chưa cấp phép sàn giao dịch nào."      # câu cuối phần tóm tắt; đổi khi có giấy phép đầu tiên
+  lead: "Việt Nam đang thí điểm thị trường tài sản mã hóa trong 5 năm, từ tháng 9/2025. Đến nay chưa có sàn trong nước nào được cấp phép hoạt động."
+  sources: [vne, ttx]
+  rows:                                  # câu hỏi thường gặp nhất, trả lời ngắn
+    - {q: "Sàn nào đã được cấp phép?", a: "Chưa có. Năm đơn vị đang hoàn tất điều kiện: CAEX, TCEX, SCEX, VIXEX và Moonbase. Vốn điều lệ tối thiểu là 10.000 tỷ đồng.", sources: [vne]}
+    - {q: "Giao dịch qua sàn nước ngoài có bị phạt không?", a: "Nghị quyết 05 đặt mốc 6 tháng kể từ khi tổ chức đầu tiên được cấp phép; sau mốc đó, giao dịch ngoài tổ chức được cấp phép có thể bị xử lý. Vì chưa có giấy phép nào, thời hạn này chưa bắt đầu tính.", sources: [ttx]}
+    - {q: "Mức phạt là bao nhiêu?", a: "Nghị định 284/2026 nêu khung 30–50 triệu đồng cho nhà đầu tư trong nước giao dịch không qua tổ chức được cấp phép. Mức phạt trong nghị định quy định cho tổ chức, cá nhân chịu một nửa.", sources: [tatc, lvn]}
+    - {q: "Thuế thế nào?", a: "Cá nhân chuyển nhượng qua tổ chức cung cấp dịch vụ chịu thuế thu nhập cá nhân 0,1% trên giá chuyển nhượng từng lần, theo Thông tư 32/2026.", sources: [tax]}
+  timeline:
+    - {when: "9/2025", title: "Nghị quyết 05/2025/NQ-CP", text: "Mở thí điểm 5 năm. Chào bán, giao dịch và thanh toán bằng đồng Việt Nam.", source: ttx}
+    - {when: "27/3/2026", title: "Thông tư 32/2026/TT-BTC về thuế", text: "Áp thuế 0,1% trên giá chuyển nhượng với cá nhân.", source: tax}
+    - {when: "5/2026", title: "Năm hồ sơ qua vòng đầu", text: "Bộ Tài chính xác nhận đáp ứng hồ sơ giai đoạn 1.", source: vneco5}
+    - {when: "1/9/2026", title: "Nghị định 284/2026/NĐ-CP có hiệu lực", text: "Quy định xử phạt; cung cấp hoặc quảng cáo dịch vụ sàn khi chưa có phép bị phạt 180–200 triệu đồng.", source: tatc}
+    - {when: "18/12/2026", title: "Thông tư 165/2026/TT-BTC có hiệu lực", text: "Sàn phải báo cáo giao dịch hằng ngày, công bố trước ít nhất 7 ngày khi niêm yết hoặc hủy niêm yết.", source: ttx}
+    - {when: "Chưa định ngày", title: "Giấy phép đầu tiên", text: "Khởi động thời hạn 6 tháng để nhà đầu tư trong nước chuyển sang tổ chức được cấp phép.", source: ttx, next: true}
+risks:
+  - head: "Tài khoản ngân hàng có thể bị phong tỏa"
+    text: "Mua bán trực tiếp với người lạ có thể dính dòng tiền phạm pháp mà bạn không biết. Trong một vụ ở Hải Phòng, 2.003 tài khoản tại 36 ngân hàng bị phong tỏa."
+    sources: [vne]
+  - head: "Khó đòi lại khi có tranh chấp"
+    text: "Sàn nước ngoài không có đầu mối trong nước để giải quyết. Chuyển nhầm địa chỉ hoặc lộ khóa riêng thường là mất hẳn."
+    sources: [vne]
+  - head: "Sàn lớn cũng có thể bị tấn công"
+    text: "Vụ Binance tháng 10/2026 cho thấy quy mô không loại trừ được rủi ro lưu ký."
+    sources: [bnews]

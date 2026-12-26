@@ -5,7 +5,7 @@
   var app = document.getElementById("app");
   DT.build = document.documentElement.getAttribute("data-build") || "";
   var NAV_OF = { home: "tong-quan", channels: "kenh-dau-tu", funds: "quy-mo", fund: "quy-mo", stocks: "co-phieu", stock: "co-phieu",
-    tools: "cong-cu", portfolio: "danh-muc", knowledge: "kien-thuc", article: "kien-thuc", watch: "theo-doi", pricing: "bang-gia", weekly: "danh-gia-thi-truong", weeklyItem: "danh-gia-thi-truong", realty: "bat-dong-san" };
+    tools: "cong-cu", portfolio: "danh-muc", knowledge: "kien-thuc", article: "kien-thuc", watch: "theo-doi", pricing: "bang-gia", weekly: "danh-gia-thi-truong", weeklyItem: "danh-gia-thi-truong", realty: "bat-dong-san", crypto: "crypto", groups: "kenh" };
 
   function parse() {
     var h = "";
@@ -20,6 +20,8 @@
     if (h === "danh-gia-thi-truong") return ["weekly", null];
     if (h === "tong-ket-tuan") return ["weekly", "tuan"];                          // đường dẫn cũ
     if (h === "bat-dong-san") return ["realty", null];
+    if (["kenh", "tiet-kiem", "chung-khoan", "bao-hiem-huu-tri", "kinh-doanh", "ngoai-hoi"].indexOf(h) >= 0) return ["groups", h];
+    if (h === "crypto") return ["crypto", null];
     if (h === "su-kien") return ["weekly", "su-kien"];
     if (h.indexOf("danh-gia-thi-truong-") === 0) return ["weekly", h.slice(20)];
     if (h.indexOf("tuan-") === 0 || h.indexOf("danh-gia-") === 0) return ["weeklyItem", h];
@@ -38,8 +40,8 @@
     return ["page", h];
   }
 
-  var VIEW_DATA = { channels: "channels", funds: "funds", fund: "funds", stocks: "stocks", stock: "stocks", weekly: "weekly", realty: "realty" };
-  DT.isHidden = function (key) { if (key === "realty") return !(DT.meta && DT.meta.realty); if (key === "weekly") return !(DT.meta && DT.meta.weekly && DT.meta.weekly.length); return !!(DT.meta && DT.meta.hidden && DT.meta.hidden.indexOf(key) >= 0); };
+  var VIEW_DATA = { channels: "channels", funds: "funds", fund: "funds", stocks: "stocks", stock: "stocks", weekly: "weekly", realty: "realty", crypto: "crypto", groups: "groups" };
+  DT.isHidden = function (key) { if (key === "realty" || key === "crypto" || key === "groups") return !(DT.meta && DT.meta[key]); if (key === "weekly") return !(DT.meta && DT.meta.weekly && DT.meta.weekly.length); return !!(DT.meta && DT.meta.hidden && DT.meta.hidden.indexOf(key) >= 0); };
   function waitingView() {
     return el("section", { class: "view" }, [el("header", {}, [el("h1", { text: "Mục này mở khi có dữ liệu thật" }),
       el("p", { class: "lede", text: "Trang chỉ hiển thị số liệu đã kiểm chứng. Mục này sẽ xuất hiện sau lượt lấy dữ liệu tự động đầu tiên." })]),
@@ -50,7 +52,7 @@
   function render() {
     var r = parse(), my = ++token, navKey = NAV_OF[r[0]];
     if (VIEW_DATA[r[0]] && DT.isHidden(VIEW_DATA[r[0]])) r = ["waiting", null];
-    DT.themeListeners.length = 0; DT.liveListeners.length = 0;
+    DT.themeListeners.length = 0; DT.liveListeners.length = 0; DT.cryptoListeners.length = 0;
     if (DT.acct) DT.acct.viewListeners.length = 0;
     document.querySelectorAll(".nav a").forEach(function (a) {
       if (a.getAttribute("data-nav") === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -75,7 +77,9 @@
     return el("div", { class: "cell" }, [el("span", { class: "k", text: label }), el("span", { class: "v " + (cls || ""), text: value }),
       change ? el("span", { class: "c " + (cls || ""), text: change }) : null]);
   }
+  var boardMarket = null;
   function drawBoard(market) {
+    boardMarket = market;
     var wrap = document.querySelector("#board .wrap"), cells = [];
     if (market.board) market = market.board;          // số liệu thật nhập tay, khi trang còn chạy dữ liệu mẫu
     if (market.live) cells.push(el("div", { class: "cell live" + (market.live.open ? " on" : ""), id: "live-cell" }, [el("span", { class: "k", text: market.live.open ? "Trong phiên" : "Chốt phiên" }), el("span", { class: "v", text: market.live.open ? market.live.time : fmt.date(market.live.date).slice(0, 5) })]));
@@ -94,6 +98,8 @@
       cells.push(boardCell("Vàng thế giới", fmt.num(s.gold_world.usd_oz, 0) + " USD/oz", w ? (w > 0 ? "▲ " : "▼ ") + fmt.num(Math.abs(w), 0) : "", wc));
     }
     if (s.usd) cells.push(boardCell("USD · bán ra", fmt.num(s.usd.sell, 0) + " ₫", "", "b-ref"));
+    var btc = DT.cryptoNow("BTC");
+    if (btc) cells.push(boardCell("Bitcoin" + (btc.live ? " · 24 giờ" : ""), fmt.num(btc.price, 0) + " USD", (btc.chg > 0 ? "▲ " : btc.chg < 0 ? "▼ " : "") + fmt.pct(btc.chg, 1), btc.chg > 0 ? "b-up" : btc.chg < 0 ? "b-down" : "b-ref"));
     if (s.deposit) cells.push(boardCell("Tiền gửi 12 tháng", fmt.num(s.deposit.rate_12m, 1) + "%/năm", "", "b-ref"));
     if (!cells.length) cells.push(boardCell("Thị trường", "Chưa có dữ liệu", "", "b-ref"));
     wrap.replaceChildren.apply(wrap, cells);
@@ -108,7 +114,7 @@
     var news = document.getElementById("ftr-news");
     if (news) news.replaceChildren(DT.signupForm("newsletter", { idSuffix: "ftr" }));
     if (DT.ambient && DT.ambient.setClimate) DT.ambient.setClimate(meta.climate);
-    var NAV_DATA = { "kenh-dau-tu": "channels", "quy-mo": "funds", "co-phieu": "stocks", "danh-gia-thi-truong": "weekly", "bat-dong-san": "realty" };
+    var NAV_DATA = { "kenh-dau-tu": "channels", "quy-mo": "funds", "co-phieu": "stocks", "danh-gia-thi-truong": "weekly", "bat-dong-san": "realty", "crypto": "crypto", "kenh": "groups" };
     document.querySelectorAll(".nav a").forEach(function (a) { var k = NAV_DATA[a.getAttribute("data-nav")]; if (k && DT.isHidden(k)) a.hidden = true; });
     if (meta.hidden && meta.hidden.length) {
       var hf = document.getElementById("demo-flag");
@@ -133,6 +139,7 @@
     if (asof) asof.textContent = fmt.date(meta.asof);
     drawBoard(r[1]);
     DT.startLive(r[1], function (m) { DT.market = m; DT.acct.setMarket(m); drawBoard(m); });
+    DT.startCrypto(function () { drawBoard(boardMarket); });
   }).catch(function () { DT.siteName = document.title; }).then(function () {
     window.addEventListener("hashchange", render);
     render();

@@ -1,0 +1,244 @@
+# Sáu nhóm kênh đầu tư: trang tổng hợp (#kenh) và các trang nhóm chưa có mục riêng.
+# Số liệu nhập tay từ nguồn đã mở đọc, mỗi khối ghi nguồn; thiếu thì bỏ. Chỉ mô tả, so sánh: không khuyến nghị, không giới thiệu
+# sản phẩm hay nhận tiền giới thiệu. Lãi suất ngân hàng (rates) soát mỗi thứ Bảy, các số khác soát khi có kỳ mới.
+updated: "2026-12-26"
+sources:
+  cafef: {name: "CafeF, 26/12/2026", url: "https://cafef.vn/lai-suat-ngan-hang-26-12-tai-mb-vpbanktechcombank-sacombank-hdbank-agribank-vietcombank-bidv-vietinbank-188261226184356887.chn"}
+  div: {name: "Báo Đầu tư", url: "https://baodautu.vn/nang-han-muc-tra-bao-hiem-tien-gui-toi-da-len-350-trieu-dong-tu-ngay-1372026-d645595.html"}
+  divlaw: {name: "VnBusiness", url: "https://vnbusiness.vn/vi-sao-han-muc-bao-hiem-tien-gui-duoc-an-dinh-o-350-trieu-dong.html"}
+  nab: {name: "Người Quan Sát", url: "https://nguoiquansat.vn/nam-a-bank-phat-hanh-5-000-ty-dong-chung-chi-tien-gui-lai-suat-cao-nhat-8-9-335222.html"}
+  vnn: {name: "VietnamNet, 22/12/2026", url: "https://baomoi.com/lai-suat-ngan-hang-hom-nay-22-12-2026-100-trieu-sinh-loi-4-4-trieu-sau-6-thang-c56816838.epi"}
+  vcb: {name: "Vietcombank", url: "https://www.vietcombank.com.vn/vi-VN/KHCN/Truy-cap-nhanh/Tin-noi-bat/Articles/2026/03/31/CHung-chi-tien-gui"}
+  bh9: {name: "Báo Pháp luật", url: "https://doanhnhan.baophapluat.vn/bao-hiem-nhan-tho-hon-11-2-trieu-hop-dong-con-hieu-luc-doanh-thu-khai-thac-moi-giam-10-6.html"}
+  ilp: {name: "Thương Gia", url: "https://thuonggiaonline.vn/bao-hiem-lien-ket-dau-tu-kenh-tich-luy-tai-san-an-toan-post572277.html"}
+  b21: {name: "GV Lawyers", url: "https://gvlawyers.com.vn/luat-kinh-doanh-bao-hiem-sua-doi/"}
+  huy: {name: "Investify, vụ việc hủy sớm", url: "https://investify.vn/blog/2026-09-27-dong-150-trieu-phi-bao-hiem-huy-som-nhan-20-9-trieu"}
+  huutri: {name: "Investify, quỹ hưu trí", url: "https://investify.vn/blog/2026-09-17-quy-huu-tri-bo-sung-tang-26-lan"}
+  tru3: {name: "Tạp chí Kinh tế Tài chính", url: "https://tapchikinhtetaichinh.vn/quy-huu-tri-bo-sung-linh-vuc-cac-to-chuc-tai-chinh-can-quan-tam-169333.html"}
+  dn11: {name: "Cục Thống kê, qua Thị trường Tài chính Tiền tệ", url: "https://thitruongtaichinhtiente.vn/11-thang-nam-2026-hon-261-5-nghin-doanh-nghiep-thanh-lap-moi-va-quay-tro-lai-hoat-dong-87514.html"}
+  dnvon: {name: "Nhịp sống Kinh doanh", url: "https://nhipsongkinhdoanh.vn/doanh-nghiep-thanh-lap-moi-11-thang-giam-ve-so-luong--tang-manh-ve-quy-mo-von-35698.htm"}
+  dnnhan: {name: "Nhân Dân", url: "https://nhandan.vn/special/inforgraphics-tinh-hinh-dang-ky-doanh-nghiep-11-thang-n-m-2026/index.html"}
+  hkd: {name: "Báo Chính phủ", url: "https://baochinhphu.vn/ba-van-de-ve-thue-ho-kinh-doanh-can-luu-y-khi-buoc-sang-nam-2027-102261215101516502.htm"}
+  hkdtl: {name: "MISA", url: "https://helpeshop.misa.vn/kb/cach-tinh-thue-ho-kinh-doanh-2026-moi-nhat-theo-luat-thue-tncn-thue-gtgt-sua-doi"}
+  fx: {name: "Luật sư X", url: "https://luatsux.vn/choi-forex-o-viet-nam-co-bi-phat-tu-theo-quy-dinh-phap-luat-khong/"}
+  fxgov: {name: "Báo Chính phủ, qua Báo Mới", url: "https://baomoi.com/cac-muc-phat-vi-pham-hanh-chinh-trong-hoat-dong-ngoai-hoi-co-hieu-luc-tu-thang-2-2026-c54151057.epi"}
+  sgt: {name: "Thời báo Kinh tế Sài Gòn", url: "https://thesaigontimes.vn/saigontimes/nha-dau-tu-nop-thue-01-tinh-tren-gia-chuyen-nhuong-tai-san-ma-hoa/"}
+hub:
+  title: "Sáu nhóm kênh đầu tư"
+  summary: "Mỗi kênh trả lời một nhu cầu khác nhau: giữ tiền, tạo dòng tiền, hay chấp nhận dao động để tăng trưởng. Trang đặt sáu nhóm lên cùng một khung để bạn so trước khi chọn."
+  note: "Mức dao động và tốc độ rút tiền là đánh giá chung của người soạn cho từng nhóm, không phải cho một sản phẩm cụ thể."
+  groups:                                # links: [đường dẫn trong website, nhãn, khóa dữ liệu cần có hoặc rỗng]
+    - {key: tiet-kiem, name: "Gửi tiết kiệm và chứng chỉ tiền gửi", text: "Biết trước lãi, bảo toàn vốn", start: "Từ vài triệu đồng", exit: "Nhanh; rút trước hạn mất phần lớn lãi", swing: "Rất thấp", earn: "Lãi cố định theo kỳ hạn", tax: "Lãi tiền gửi của cá nhân được miễn thuế", guard: "Bảo hiểm tiền gửi tối đa 350 triệu đồng mỗi người mỗi ngân hàng", links: [[tiet-kiem, "Lãi suất 34 ngân hàng", ""]]}
+    - {key: chung-khoan, name: "Chứng khoán và chứng chỉ quỹ", text: "Tăng trưởng dài hạn, giá đổi từng ngày", start: "Từ vài trăm nghìn đồng", exit: "Vài ngày làm việc", swing: "Cao", earn: "Giá tăng và cổ tức", tax: "0,1% trên giá trị mỗi lần bán", guard: "Thị trường được cấp phép và giám sát; không bảo đảm vốn", links: [[chung-khoan, "Cổ phiếu, quỹ mở, ETF", ""], [co-phieu, "Bộ lọc cổ phiếu", "stocks"]]}
+    - {key: bat-dong-san, name: "Bất động sản", text: "Nhà phố, căn hộ, đất, cho thuê", start: "Từ hàng tỷ đồng, thường phải vay", exit: "Vài tháng hoặc lâu hơn", swing: "Trung bình, giá đổi chậm", earn: "Tiền thuê và giá tăng", tax: "2% giá bán khi chuyển nhượng, có trường hợp miễn", guard: "Quyền sở hữu có giấy chứng nhận; rủi ro nằm ở pháp lý dự án", links: [[bat-dong-san, "Báo cáo theo quý", "realty"]]}
+    - {key: bao-hiem-huu-tri, name: "Bảo hiểm liên kết đầu tư và quỹ hưu trí", text: "Bảo vệ và tích lũy đường dài", start: "Phí đóng hằng năm, kéo dài nhiều năm", exit: "Rất chậm; hủy sớm thường lỗ nặng", swing: "Thấp đến cao, tùy quỹ", earn: "Kết quả quỹ sau khi trừ các loại phí", tax: "Được trừ tới 3 triệu đồng mỗi tháng khi tính thuế thu nhập", guard: "Có 21 ngày cân nhắc sau khi nhận hợp đồng", links: [[bao-hiem-huu-tri, "Phí, quyền lợi, thuế", ""]]}
+    - {key: kinh-doanh, name: "Kinh doanh và khởi nghiệp", text: "Lợi nhuận từ công sức và vốn của mình", start: "Tùy mô hình", exit: "Khó; tài sản thanh lý thấp hơn giá mua", swing: "Rất cao, có thể mất hết vốn", earn: "Lợi nhuận hoạt động", tax: "Hộ kinh doanh doanh thu đến 1 tỷ đồng mỗi năm không phải nộp", guard: "Chủ hộ chịu trách nhiệm bằng toàn bộ tài sản; công ty chịu trong phần vốn góp", links: [[kinh-doanh, "Thuế, số liệu, điểm hòa vốn", ""]]}
+    - {key: ngoai-hoi, name: "Ngoại hối và tài sản số", text: "Dao động mạnh, pháp lý chưa hoàn chỉnh", start: "Từ vài trăm nghìn đồng", exit: "Nhanh, nhưng đường tiền ra vào có rủi ro", swing: "Rất cao, đòn bẩy có thể xóa sạch vốn", earn: "Chênh lệch giá", tax: "Crypto: 0,1% khi chuyển nhượng qua tổ chức được phép", guard: "Chưa có sàn forex hay sàn crypto nào được cấp phép trong nước", links: [[ngoai-hoi, "Ngoại hối", ""], [crypto, "Thị trường crypto", "crypto"]]}
+  questions:
+    - ["Khi nào cần lại số tiền này?", "Dưới 1 năm thì bất động sản, bảo hiểm và kinh doanh đều khó kịp quay về tiền mặt."]
+    - ["Mất bao nhiêu thì cuộc sống bị ảnh hưởng?", "Lấy nhịp giảm sâu nhất từng xảy ra của kênh đó nhân với số tiền định bỏ vào, rồi tự hỏi có chịu được không."]
+    - ["Tiền sinh lời đến từ đâu?", "Lãi, tiền thuê, lợi nhuận doanh nghiệp là nguồn thật. Nếu câu trả lời chỉ là người sau trả giá cao hơn, rủi ro nằm ở người cuối cùng."]
+    - ["Ai giữ tiền và ai chịu trách nhiệm?", "Kiểm tra giấy phép của tổ chức, tên trên hợp đồng và đường tiền chuyển."]
+    - ["Tổng phí và thuế là bao nhiêu?", "Tính trên cả vòng đời khoản đầu tư, gồm phí mua, phí giữ, phí thoát và thuế."]
+rates:                                   # lãi suất trực tuyến niêm yết, %/năm: 3, 6, 9, 12, 18 tháng; null = nguồn không có
+  date: "2026-12-26"
+  source: cafef
+  rows:
+    MBV: [4.75, 6.5, 6.5, 7, 7]
+    Sacombank: [4.75, 6.7, 6.7, 7, 7]
+    VCBNeo: [4.75, 7, 7, 7, 7]
+    BVBank: [4.75, 6.7, 6.7, 6.9, 6.7]
+    BIDV: [4.75, 6.6, 6.6, 6.8, 6.6]
+    Vietcombank: [4.75, 6.6, 6.6, 6.8, 6.8]
+    VietinBank: [4.75, 6.6, 6.6, 6.8, 6.8]
+    LPBank: [4.55, 6.5, 6.3, 6.7, 6.55]
+    Saigonbank: [4.75, 6.4, 6.1, 6.7, 6.5]
+    Bắc Á Bank: [4.75, 6.55, 6.55, 6.6, 6.45]
+    VPBank: [4.65, 6.5, 6.5, 6.6, 7.1]
+    OCB: [4.75, 6.2, 6.2, 6.5, 6.2]
+    PGBank: [4.75, 6.4, 6.4, 6.5, 6.3]
+    VIB: [4.45, 5.2, 5.3, 6.5, 5.4]
+    MSB: [4.75, 5.8, 5.8, 6.3, 6.1]
+    Techcombank: [4.55, 6.05, 6.05, 6.25, 5.35]
+    Nam A Bank: [4.7, 5.9, 6.1, 6.1, 6.3]
+    Vikki Bank: [4.7, 6, 6, 6.1, 6.1]
+    BaoVietBank: [4.75, 5.9, 5.9, 6, 6]
+    SHB: [4.65, 5.7, 5.9, 6, 6.1]
+    MB: [4.7, 5.3, 5.3, 5.85, 5.85]
+    NCB: [4.75, 5.6, 5.6, 5.8, 6.1]
+    ABBank: [4, 5.75, 5.75, 5.75, 5.3]
+    TPBank: [4.65, 5.45, 5.45, 5.65, 5.65]
+    VietABank: [4.75, 5.5, 5.5, 5.6, 5.7]
+    VietBank: [4.6, 5.4, 5.5, 5.6, 5.9]
+    Agribank: [2.9, 3.5, 3.5, 5.4, 5.4]
+    ACB: [4.5, 4.5, 4.7, 5.3, null]
+    PVcomBank: [4.5, 4.8, 4.8, 5.1, 5.8]
+    GPBank: [3.7, 4.75, 4.85, 5.05, 5.05]
+    KienlongBank: [4.2, 5, 4.7, 5, 4.65]
+    Eximbank: [4.7, 4.9, 4.9, 4.8, 4.8]
+    HDBank: [4.3, 4.5, 4.3, 4.8, 5.1]
+    SeABank: [3.95, 4.15, 4.35, 4.5, 4.75]
+pages:                                   # khối: points | table | qa | policy | slot (công cụ ở trình duyệt)
+  - slug: tiet-kiem
+    title: "Gửi tiết kiệm và chứng chỉ tiền gửi"
+    summary: "Lãi suất trực tuyến 34 ngân hàng, chứng chỉ tiền gửi khác sổ tiết kiệm ở đâu và phần tiền nào được bảo hiểm."
+    updated: "2026-12-26"
+    tiles: rates                          # ba ô đầu tính từ bảng rates
+    extra_tiles:
+      - {label: "Bảo hiểm tiền gửi tối đa", value: "350", unit: "triệu đồng", text: "mỗi người tại một ngân hàng"}
+    blocks:
+      - {slot: rates, title: "Lãi suất gửi trực tuyến", id: lai-suat}
+      - {slot: deposit, title: "Tính tiền lãi", id: tinh-lai}
+      - title: "Chứng chỉ tiền gửi"
+        id: chung-chi
+        text: "Chứng chỉ tiền gửi thường trả lãi cao hơn sổ tiết kiệm cùng kỳ hạn, đổi lại khó lấy tiền ra sớm: nhiều loại không cho thanh toán trước hạn, muốn có tiền phải chuyển nhượng hoặc cầm cố. Mức cao nhất thường kèm điều kiện về số tiền."
+        table: {head: ["Ngân hàng", "Lãi suất cao nhất", "Điều kiện đã công bố"], rows: [["VPBank", "9,1%/năm", "kỳ hạn 184–389 ngày"], ["Nam A Bank", "8,9%/năm", "kỳ hạn 6–8 tháng, từ 100 triệu đồng"], ["Techcombank Bảo Lộc", "8,8%/năm", "giữ 6 tháng, ưu đãi 21–31/12/2026"]]}
+        sources: [vnn, nab, vcb]
+      - title: "Tiền gửi được bảo vệ tới đâu"
+        id: bao-ve
+        points:
+          - {head: "Hạn mức mới 350 triệu đồng", text: "Áp dụng từ ngày 13/7/2026, trước đó là 125 triệu đồng. Hạn mức tính cho một người tại một ngân hàng, gồm cả gốc và lãi. Người có khoản lớn hơn thường chia ra nhiều ngân hàng.", sources: [div]}
+          - {head: "Thời gian chi trả rút còn 45 ngày", text: "Theo Luật Bảo hiểm tiền gửi 2025, có hiệu lực từ 1/5/2026, thay cho mức 60 ngày trước đây.", sources: [divlaw]}
+      - title: "Dễ nhầm"
+        id: de-nham
+        qa:
+          - ["Lãi suất niêm yết có phải mức mình nhận?", "Chưa chắc. Mức niêm yết đổi theo số tiền, kênh gửi tại quầy hay trực tuyến và chương trình cộng thêm. Cùng ngày, cùng ngân hàng, hai kênh có thể chênh hơn 1 điểm phần trăm."]
+          - ["Rút trước hạn mất gì?", "Phần rút thường chỉ hưởng lãi không kỳ hạn, gần bằng 0. Chia thành nhiều sổ kỳ hạn khác nhau giúp chỉ phải phá một sổ khi cần tiền."]
+          - ["Trái phiếu do ngân hàng giới thiệu có phải tiền gửi?", "Không. Trái phiếu doanh nghiệp, bảo hiểm hay chứng chỉ quỹ bán tại quầy ngân hàng không được bảo hiểm tiền gửi."]
+  - slug: chung-khoan
+    title: "Chứng khoán và chứng chỉ quỹ"
+    summary: "Tự chọn cổ phiếu, mua quỹ mở hay ETF: khác nhau ở công sức, chi phí và mức phân tán rủi ro."
+    updated: "2026-12-26"
+    tiles: market
+    blocks:
+      - {slot: securities, title: "Thị trường hiện tại", id: hien-tai}
+      - title: "Ba cách tham gia"
+        id: ba-cach
+        table:
+          head: ["", "Cổ phiếu tự chọn", "Quỹ mở", "ETF"]
+          rows:
+            - ["Ai quyết định", "Bạn", "Công ty quản lý quỹ", "Bám theo một chỉ số"]
+            - ["Số mã nắm giữ", "Tùy bạn, thường ít", "Vài chục mã", "Theo rổ chỉ số"]
+            - ["Mua ở đâu", "Tài khoản chứng khoán", "Công ty quản lý quỹ hoặc đại lý", "Tài khoản chứng khoán"]
+            - ["Giá áp dụng", "Giá khớp lệnh trong phiên", "Giá trị tài sản ròng ngày giao dịch của quỹ", "Giá khớp lệnh trong phiên"]
+            - ["Chi phí chính", "Phí giao dịch, thuế khi bán", "Phí quản lý hằng năm, phí bán ra nếu giữ ngắn", "Phí quản lý thấp hơn, phí giao dịch"]
+            - ["Rủi ro riêng", "Một doanh nghiệp gặp sự cố", "Quỹ kém hơn chỉ số nhiều năm", "Giá lệch so với tài sản ròng"]
+      - title: "Thuế và chi phí"
+        id: thue-phi
+        points:
+          - {head: "Bán là nộp thuế, kể cả khi lỗ", text: "Thuế thu nhập cá nhân 0,1% tính trên giá trị bán, công ty chứng khoán khấu trừ sẵn. Giao dịch càng nhiều lần, phần thuế và phí càng ăn vào kết quả.", sources: [sgt]}
+      - title: "Trước khi bắt đầu"
+        id: bat-dau
+        qa:
+          - ["Có cần vay ký quỹ không?", "Không. Ký quỹ làm lãi và lỗ cùng nhân lên, và công ty chứng khoán có quyền bán khi tài khoản xuống dưới ngưỡng, thường đúng lúc giá thấp."]
+          - ["Quỹ mở có mất vốn không?", "Có. Quỹ cổ phiếu giảm theo thị trường; quỹ trái phiếu cũng có thể giảm khi tổ chức phát hành chậm trả."]
+          - ["Xem số liệu ở đâu?", "Bộ lọc cổ phiếu và các bài đánh giá thị trường trên website dùng số liệu cuối ngày có đối chiếu. Phần quỹ mở mở khi có nguồn dữ liệu tự động."]
+  - slug: bao-hiem-huu-tri
+    title: "Bảo hiểm liên kết đầu tư và quỹ hưu trí"
+    summary: "Tiền đóng đi vào đâu, vì sao hủy sớm lỗ nặng và quyền trừ thuế 3 triệu đồng mỗi tháng từ năm 2026."
+    updated: "2026-12-26"
+    tiles:
+      - {label: "Phí khai thác mới, 9 tháng 2026", value: "15.894", unit: "tỷ đồng", text: "−10,6% so với cùng kỳ", dir: -1}
+      - {label: "Hợp đồng liên kết đầu tư mới", value: "41,5%", unit: "", text: "số hợp đồng mới; lượng giảm 23%", dir: -1}
+      - {label: "Tài sản quỹ hưu trí bổ sung", value: "2.210", unit: "tỷ đồng", text: "hơn 28.500 người, cuối năm 2025"}
+      - {label: "Được trừ khi tính thuế", value: "3", unit: "triệu đồng/tháng", text: "gộp hưu trí và bảo hiểm nhân thọ"}
+    tile_sources: [bh9, huutri, tru3]
+    blocks:
+      - title: "Ba sản phẩm hay bị gộp làm một"
+        id: ba-san-pham
+        table:
+          head: ["", "Liên kết chung", "Liên kết đơn vị", "Hưu trí bổ sung"]
+          rows:
+            - ["Mục đích chính", "Bảo vệ, kèm tích lũy", "Bảo vệ, kèm đầu tư", "Tích lũy cho tuổi già"]
+            - ["Ai chịu rủi ro đầu tư", "Có mức lãi cam kết tối thiểu theo hợp đồng", "Người mua chịu toàn bộ", "Người tham gia chịu, không được bảo đảm"]
+            - ["Chọn quỹ", "Không", "Có: tiền gửi, trái phiếu, cổ phiếu", "Tùy chương trình của công ty"]
+            - ["Tham gia thế nào", "Ký hợp đồng cá nhân", "Ký hợp đồng cá nhân", "Chỉ qua người sử dụng lao động"]
+            - ["Lấy tiền sớm", "Nhận giá trị hoàn lại", "Nhận giá trị hoàn lại", "Rút sớm có thể mất phí tới 5%"]
+        sources: [ilp, huutri]
+      - {slot: ilp, title: "Phí ăn vào tài khoản thế nào", id: phi-ilp}
+      - title: "Điều cần biết trước khi ký"
+        id: truoc-khi-ky
+        points:
+          - {head: "Không phải toàn bộ phí đóng được đem đầu tư", text: "Phí đóng chia cho chi phí bảo hiểm, các khoản phí của hợp đồng và phần đầu tư. Những năm đầu, phần đầu tư thường nhỏ, nên lợi suất của quỹ không phải là lợi suất trên số tiền bạn đóng.", sources: [ilp]}
+          - {head: "Hủy sớm có thể mất gần hết", text: "Trong một vụ đã xét xử, khách đóng 150 triệu đồng và nhận lại 20,9 triệu đồng khi chấm dứt trước hạn. Tòa căn cứ điều khoản hợp đồng về giá trị hoàn lại.", sources: [huy]}
+          - {head: "Có 21 ngày để đổi ý", text: "Với hợp đồng trên một năm, bên mua được từ chối tham gia trong 21 ngày từ khi nhận hợp đồng và nhận lại phí, trừ chi phí hợp lý nếu có.", sources: [b21, huy]}
+      - title: "Quỹ hưu trí bổ sung"
+        id: quy-huu-tri
+        points:
+          - {head: "Chưa mở cho cá nhân tự đăng ký", text: "Nghị định 85/2026/NĐ-CP, hiệu lực 10/5/2026, quy định người lao động tham gia qua doanh nghiệp. Công ty chưa lập chương trình thì chưa có cách tự tham gia.", sources: [huutri]}
+          - {head: "Ưu đãi thuế tăng gấp ba", text: "Từ kỳ tính thuế 2026, phần đóng hưu trí bổ sung, hưu trí tự nguyện và bảo hiểm nhân thọ được trừ khỏi thu nhập tính thuế, tổng cộng tối đa 3 triệu đồng mỗi tháng, gồm cả phần công ty đóng. Mức cũ là 1 triệu đồng.", sources: [tru3, huutri]}
+      - title: "Câu hỏi để hỏi người tư vấn"
+        id: hoi-tu-van
+        qa:
+          - ["Trong 10 năm đầu, tổng phí tôi trả là bao nhiêu?", "Yêu cầu bảng minh họa ghi riêng phí ban đầu, phí quản lý hợp đồng, phí quản lý quỹ, phí bảo hiểm rủi ro và phí chấm dứt."]
+          - ["Năm nào giá trị hoàn lại bằng số tiền đã đóng?", "Hỏi theo cả hai kịch bản: lãi suất cam kết và lãi suất minh họa."]
+          - ["Mất thu nhập, không đóng tiếp thì sao?", "Hỏi về quyền tạm ngưng đóng phí và thời điểm hợp đồng mất hiệu lực."]
+  - slug: kinh-doanh
+    title: "Kinh doanh và khởi nghiệp"
+    summary: "Số doanh nghiệp vào và ra, thuế hộ kinh doanh sau khi bỏ thuế khoán và cách tính điểm hòa vốn."
+    updated: "2026-12-26"
+    tiles:
+      - {label: "Doanh nghiệp lập mới, 11 tháng", value: "172.700", unit: "", text: "−3% so với cùng kỳ", dir: -1}
+      - {label: "Rút lui khỏi thị trường", value: "194.900", unit: "", text: "−5,1% so với cùng kỳ", dir: 0}
+      - {label: "Hoàn tất giải thể", value: "62.500", unit: "", text: "+102,7% so với cùng kỳ", dir: -1}
+      - {label: "Vốn đăng ký bình quân", value: "13,6", unit: "tỷ đồng", text: "+37,8% so với cùng kỳ", dir: 1}
+    tile_sources: [dn11, dnnhan, dnvon]
+    blocks:
+      - title: "Bức tranh năm 2026"
+        id: buc-tranh
+        points:
+          - {head: "Ít doanh nghiệp mới hơn, vốn lớn hơn", text: "Trong 11 tháng có hơn 261.500 doanh nghiệp lập mới hoặc quay lại hoạt động, còn 194.900 rút lui, bình quân 17.700 mỗi tháng. Vốn đăng ký bình quân tăng mạnh, tức quy mô khởi đầu đang lớn dần.", sources: [dn11, dnvon]}
+          - {head: "Giải thể tăng gấp đôi", text: "Số hoàn tất giải thể tăng 102,7%, trong khi nhóm chờ giải thể giảm 39,2%. Một phần là hồ sơ tồn được xử lý dứt điểm, không hẳn toàn bộ là đóng cửa mới.", sources: [dn11]}
+      - {slot: breakeven, title: "Tính điểm hòa vốn", id: hoa-von}
+      - title: "Thuế hộ kinh doanh"
+        id: thue-ho
+        text: "Thuế khoán đã bỏ. Hộ kinh doanh tự khai theo doanh thu thật, và vẫn phải thông báo doanh thu dù thuộc diện không phải nộp."
+        table:
+          head: ["Doanh thu một năm", "Thuế giá trị gia tăng", "Thuế thu nhập cá nhân"]
+          rows:
+            - ["Đến 1 tỷ đồng", "Không phải nộp", "Không phải nộp"]
+            - ["Trên 1 đến 3 tỷ đồng", "Theo % doanh thu", "Chọn: theo % doanh thu, hoặc 15% lợi nhuận"]
+            - ["Trên 3 đến 50 tỷ đồng", "Theo % doanh thu", "17% lợi nhuận"]
+            - ["Trên 50 tỷ đồng", "Theo % doanh thu", "20% lợi nhuận"]
+        sources: [hkdtl, hkd]
+      - title: "Mốc cần nhớ"
+        id: moc-kinh-doanh
+        policy:
+          - {when: "31/1/2027", title: "Hạn thông báo doanh thu năm 2026", text: "Áp dụng cả với hộ có doanh thu từ 1 tỷ đồng trở xuống.", source: hkd, next: true}
+          - {when: "Từ năm 2027", title: "Mở rộng quyền chọn cách tính thuế", text: "Hộ có doanh thu từ 1 đến 10 tỷ đồng được chọn tính thuế theo doanh thu hoặc theo thu nhập; trước đây mức trên là 3 tỷ đồng.", source: hkd, next: true}
+      - title: "Trước khi bỏ vốn"
+        id: truoc-khi-bo-von
+        qa:
+          - ["Có bao nhiêu tháng tiền mặt nếu doanh thu chỉ bằng một nửa kế hoạch?", "Doanh nghiệp thường đóng cửa vì hết tiền mặt trước khi hết ý tưởng. Tách riêng quỹ sinh hoạt gia đình khỏi vốn kinh doanh."]
+          - ["Khoản nào không lấy lại được?", "Sửa mặt bằng, tiền cọc, phí nhượng quyền và máy móc chuyên dụng thường mất phần lớn giá trị ngay khi dừng."]
+          - ["Đứng tên hộ kinh doanh hay công ty?", "Chủ hộ chịu trách nhiệm bằng toàn bộ tài sản của mình. Công ty trách nhiệm hữu hạn giới hạn ở phần vốn góp, đổi lại sổ sách nhiều hơn."]
+          - ["Góp vốn với người quen cần gì?", "Thỏa thuận bằng văn bản: tỷ lệ góp, ai quyết định, chia lãi khi nào và cách rút vốn."]
+  - slug: ngoai-hoi
+    title: "Ngoại hối"
+    summary: "Chưa có sàn forex nào được cấp phép tại Việt Nam. Trang nói rõ điều gì được làm, điều gì bị phạt và đòn bẩy xóa vốn nhanh thế nào."
+    updated: "2026-12-26"
+    tiles:
+      - {label: "Sàn forex được cấp phép", value: "0", unit: "", text: "Ngân hàng Nhà nước chưa cấp phép sàn nào"}
+      - {label: "Phạt cao nhất với cá nhân mua bán chui", value: "100", unit: "triệu đồng", text: "giao dịch từ 100.000 USD"}
+    tile_sources: [fx, fxgov]
+    blocks:
+      - title: "Được làm và không được làm"
+        id: duoc-lam
+        qa:
+          - ["Mua, bán ngoại tệ ở đâu là hợp pháp?", "Tại ngân hàng hoặc điểm thu đổi được Ngân hàng Nhà nước cho phép."]
+          - ["Chơi forex trên sàn nước ngoài có hợp pháp không?", "Pháp luật chưa có điều khoản ghi thẳng cấm cá nhân, nhưng chưa sàn nào được cấp phép và việc chuyển tiền ra nước ngoài cho các sàn này không được phép. Khi có tranh chấp, người chơi không có cơ quan trong nước bảo vệ."]
+          - ["Giữ đô la có phải một kênh đầu tư?", "Tiền gửi USD của cá nhân có lãi suất 0%. Người giữ USD chỉ có lợi khi tỷ giá tăng nhiều hơn phần chênh lệch mua bán và lãi tiền gửi VND bị bỏ lỡ."]
+        sources: [fx]
+      - title: "Mức phạt mua bán ngoại tệ trái phép"
+        id: muc-phat
+        table: {head: ["Giá trị giao dịch giữa cá nhân", "Mức phạt với cá nhân"], rows: [["Dưới 1.000 USD", "Cảnh cáo"], ["Từ 1.000 đến dưới 10.000 USD", "10–20 triệu đồng"], ["Từ 100.000 USD", "80–100 triệu đồng"]]}
+        text: "Theo Nghị định 340/2025/NĐ-CP, hiệu lực từ 9/2/2026. Tổ chức chịu mức gấp đôi. Bảng chỉ ghi các mức đã đối chiếu được."
+        sources: [fxgov, fx]
+      - {slot: leverage, title: "Đòn bẩy xóa vốn nhanh thế nào", id: don-bay}
+      - title: "Dấu hiệu lừa đảo thường gặp"
+        id: lua-dao
+        qa:
+          - ["Có người dẫn lệnh, khoe lãi đều mỗi ngày", "Không ai lãi đều với một thị trường dao động. Hình chụp lợi nhuận rất dễ làm giả."]
+          - ["Nạp tiền vào tài khoản cá nhân", "Tổ chức có giấy phép nhận tiền bằng tài khoản mang tên tổ chức đó."]
+          - ["Rút tiền phải đóng thêm phí hoặc thuế trước", "Đây là bước cuối quen thuộc của kịch bản chiếm đoạt tiền."]
+      - {slot: crypto, title: "Tài sản số", id: tai-san-so}

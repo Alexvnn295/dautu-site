@@ -34,6 +34,8 @@ if [ "${LIVE_FETCH:-1}" = "1" ] && [ "${BUILD_MODE}" != "real" ]; then
   python -m dautu.cli snapshot-fetch --budget 120 --base-url "${SITE_URL%/}/data/snapshot.json" || echo "!! Không cập nhật được, dùng số liệu trong repo"
   echo "== Lấy danh mục cổ phiếu theo dõi (config/watchlist.yaml)"
   python -m dautu.cli stocks-fetch --budget 300 --base-url "${SITE_URL}" --out build/stocks_pack.json || echo "!! Danh mục cổ phiếu: không có lượt mới"
+  echo "== Giá crypto (config/crypto.yaml): Binance, Coinbase, CoinGecko"
+  python -m dautu.cli crypto-fetch --budget 90 --base-url "${SITE_URL}" --out build/crypto_pack.json || echo "!! Crypto: không có lượt mới"
   echo "== Bài đánh giá thị trường và lịch sử phiên"
   # Không đọc được các tuần đã đăng → lệnh trả lỗi, dừng bản dựng để không làm mất bài cũ (website giữ bản đang chạy).
   python -m dautu.cli weekly --stocks build/stocks_pack.json --base-url "${SITE_URL}" --out build/weekly.json
@@ -43,7 +45,7 @@ echo "== Dựng (${BUILD_MODE}) cho ${SITE_URL}"
 if [ "${BUILD_MODE}" = "real" ]; then
   python -m dautu.cli build --mode real --out "${OUT}" --site-url "${SITE_URL}" --budget 900
 else
-  python -m dautu.cli build --mode demo --snapshot --hide-demo --stocks build/stocks_pack.json --weekly build/weekly.json --out "${OUT}" --site-url "${SITE_URL}"
+  python -m dautu.cli build --mode demo --snapshot --hide-demo --stocks build/stocks_pack.json --weekly build/weekly.json --crypto build/crypto_pack.json --out "${OUT}" --site-url "${SITE_URL}"
 fi
 python -m dautu.cli check --dir "${OUT}"
 

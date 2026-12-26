@@ -558,7 +558,7 @@ def test_knowledge_list_and_article(session, data):
 
 def test_navigation_links_and_history(session):
     page = session.open("tong-quan")
-    for label, title in [("Kênh đầu tư", "So sánh các kênh đầu tư"), ("Quỹ mở", "Quỹ mở tại Việt Nam"), ("Cổ phiếu", "Bộ lọc cổ phiếu"),
+    for label, title in [("Kênh đầu tư", "Sáu nhóm kênh đầu tư"), ("So sánh kênh", "So sánh các kênh đầu tư"), ("Quỹ mở", "Quỹ mở tại Việt Nam"), ("Cổ phiếu", "Bộ lọc cổ phiếu"),
                          ("Công cụ", "Công cụ tính"), ("Danh mục", "Danh mục của tôi"), ("Kiến thức", "Kiến thức đầu tư")]:
         page.locator(".nav a", has_text=label).click(); session.settle()
         assert session.text("#app h1") == title
@@ -617,7 +617,7 @@ def test_javascript_disabled_still_shows_content(make_session):
     s = make_session(java_script_enabled=False)
     s.page.goto(f"{s.base}/index.html")
     text = s.page.locator("main").inner_text()
-    assert "Trang cần bật JavaScript" in text and "Lãi kép là gì" in text and s.page.locator("main .alist a").count() == 18
+    assert "Trang cần bật JavaScript" in text and "Lãi kép là gì" in text and s.page.locator("main .alist a").count() == 24
 
 
 # ---------------------------------------------------------------- sự cố và an toàn
@@ -858,7 +858,7 @@ def test_preview_build_shows_only_real_numbers(browser, tmp_path):
             assert vn_num(round((snap["gold"]["sell"] - world) / 1e6, 1), 1) in gold
             assert any(c.startswith("Vàng thế giới") for c in s.texts("#board .cell"))
             visible = [a.inner_text() for a in page.locator(".nav a").all() if a.is_visible()]
-            assert visible == ["Tổng quan", "Theo dõi", "Bất động sản", "Công cụ", "Danh mục", "Kiến thức", "Bảng giá"]
+            assert visible == ["Tổng quan", "Kênh đầu tư", "Theo dõi", "Bất động sản", "Công cụ", "Danh mục", "Kiến thức", "Bảng giá"]
             for name in ("quy-mo", "co-phieu", "kenh-dau-tu", "co-phieu-M01"):
                 s.go(name)
                 assert s.text("#app h1") == "Mục này mở khi có dữ liệu thật"

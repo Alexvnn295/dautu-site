@@ -21,6 +21,16 @@
     <noscript><p class="empty">Trang cần bật JavaScript để hiện bảng số liệu và biểu đồ.</p></noscript>
     {% else %}
     <noscript><p class="empty">Trang cần bật JavaScript để hiện bảng số liệu và biểu đồ. Các bài kiến thức bên dưới đọc được không cần JavaScript.</p></noscript>
+    {% if groups %}
+    <section class="sec">
+      <h2>Kênh đầu tư</h2>
+      <div class="alist">
+        {% for g in groups %}
+        <a href="{{ g.slug }}.html"><b>{{ g.title }}</b><span>{{ g.summary }}</span></a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
     {% if weekly %}
     <section class="sec">
       <h2>Đánh giá thị trường</h2>
@@ -29,6 +39,12 @@
         <a href="{{ w.path }}"><b>{{ w.title }}</b><span>{{ w.summary }}</span></a>
         {% endfor %}
       </div>
+    </section>
+    {% endif %}
+    {% if has_crypto %}
+    <section class="sec">
+      <h2>Crypto</h2>
+      <div class="alist"><a href="crypto.html"><b>Thị trường crypto</b><span>Giá, vốn hóa, sự kiện chi phối, pháp lý và thuế tại Việt Nam, rủi ro.</span></a></div>
     </section>
     {% endif %}
     {% if has_realty %}

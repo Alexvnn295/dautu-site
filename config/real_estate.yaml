@@ -19,6 +19,7 @@ sources:
   promo: {name: "Index.vn, 26/12/2026", url: "https://index.vn/tin-tuc/lai-suat-ngay-hom-nay-26-12-2026-tien-gui-phan-hoa-vay-mua-nha-tu-3-99-nam"}
   promo2: {name: "Thanh Niên", url: "https://thanhnien.vn/lai-suat-cho-vay-mua-nha-van-neo-cao-185261217213913272.htm"}
   rent: {name: "Batdongsan.com.vn, qua MarketTimes", url: "https://markettimes.vn/gia-nha-da-giam-gia-thue-lai-tang-chuyen-gia-chi-ra-diem-roi-mua-bat-dong-san-cuoi-nam-2026-nguoi-cho-gia-re-hon-co-the-lo-co-hoi-136058.html"}
+  bds: {name: "Batdongsan.com.vn", url: "https://wiki.batdongsan.com.vn/tin-tuc/thi-truong-bat-dong-san-quy-32026-gia-ha-nhiet-chung-cu-tiep-tuc-dan-dat-nhu-cau-857618"}
   cw: {name: "Cushman & Wakefield, qua Tin nhanh Chứng khoán", url: "https://www.tinnhanhchungkhoan.vn/nguon-cung-bat-dong-san-khu-cong-nghiep-phia-bac-tiep-tuc-mo-rong-post402106.html"}
   shs: {name: "SHS Research", url: "https://nhipsongnhadat.vn/shs-research-dong-von-fdi-tang-manh-nhu-cau-thue-dat-cong-nghiep-tiep-tuc-mo-rong.html"}
 summary: "Quý III/2026, giá căn hộ giảm ở cả Hà Nội và TP.HCM, giao dịch cả nước thấp nhất trong bốn quý, còn lãi vay sau ưu đãi vẫn ở mức hai chữ số."
@@ -58,6 +59,16 @@ prices:                                  # triệu đồng/m²; q, y = % so vớ
     - {name: "Biệt thự, liền kề Hà Nội, thứ cấp", price: 183, q: -6, y: -4}
   compare: "Mỗi đơn vị khảo sát một rổ dự án khác nhau nên con số tuyệt đối không giống nhau. Cùng quý III, Savills ghi nhận giá sơ cấp Hà Nội khoảng 107 triệu đồng/m², Bộ Xây dựng nêu bình quân căn hộ khoảng 123 triệu đồng/m² ở Hà Nội và 108 triệu đồng/m² ở TP.HCM. Trang dùng một nguồn xuyên suốt để so các quý với nhau."
   compare_sources: [savills, bxd_price]
+types:                                   # giá rao bán theo loại hình; q = % so với quý trước; để trống khi nguồn không nêu
+  sources: [bds]
+  rows:
+    - {name: "Nhà mặt phố", hcm: 200, q_hcm: 2, text: "Tỷ suất cho thuê ở trung tâm khoảng 2,3%/năm, cận trung tâm 3,1%/năm"}
+    - {name: "Nhà riêng", hcm: 117, q_hcm: 1, q_hn: 0, text: "Hà Nội nhìn chung đi ngang, riêng Hoàn Kiếm giảm 8%"}
+    - {name: "Căn hộ", hcm: 69, q_hcm: -1, q_hn: -5, text: "Tỷ suất cho thuê ở Hà Nội khoảng 2,4%/năm"}
+    - {name: "Đất nền", hcm: 61, q_hcm: -3, q_hn: -10, text: "Giảm mạnh nhất ở Hà Nội; đất không cho dòng tiền thuê đều đặn"}
+    - {name: "Biệt thự", hcm: 151, q_hcm: -3, q_hn: -3, text: "Một số khu ở Hà Đông giảm 8–16%"}
+  note: "Đây là giá người bán rao, không phải giá giao dịch, nên khác với bảng của CBRE ở trên. Nguồn không nêu giá tuyệt đối cho Hà Nội."
+  rent: "Tỷ suất cho thuê đều thấp hơn lãi tiền gửi 12 tháng, nên người mua để cho thuê đang trông vào giá nhà tăng nhiều hơn là dòng tiền. Khi tính, nhớ trừ tháng trống, sửa chữa, phí quản lý và thuế."
 deals:                                   # số giao dịch thành công cả nước
   - {period: "Quý IV/2025", value: 151382, source: bxd_q4}
   - {period: "Quý I/2026", value: 139855, source: bxd_q1}
