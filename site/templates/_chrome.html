@@ -25,15 +25,26 @@
 {% macro header(root, site, nav, app) %}
 <a class="skip" href="#app">Bỏ qua điều hướng</a>
 <div class="tc-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="tc-c" d="M39.56 13.09A19 19 0 1 0 39.56 34.91" stroke-width="1.4"/><circle class="tc-c" cx="24" cy="24" r="14.5" stroke-width="0.8" opacity=".45"/><path class="tc-c" d="M16 17.5h16M24 17.5v16" stroke-width="1.4"/><circle class="tc-g" cx="43" cy="24" r="4.6" stroke-width="0.9"/><circle class="tc-gf" cx="43" cy="24" r="2"/></svg></div>
-<header class="hdr">
+<header class="hdr{{ '' if app else ' static' }}">
   <div class="wrap hdr-top">
     <a class="brand" href="{{ '' if app else root ~ 'index.html' }}#tong-quan"><span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="tc-c" d="M39.56 13.09A19 19 0 1 0 39.56 34.91" stroke-width="2.6"/><circle class="tc-c" cx="24" cy="24" r="14.5" stroke-width="0.8" opacity=".45"/><path class="tc-c" d="M16 17.5h16M24 17.5v16" stroke-width="2.6"/><circle class="tc-g" cx="43" cy="24" r="4.6" stroke-width="0.9"/><circle class="tc-gf" cx="43" cy="24" r="2"/></svg></span><b>{{ site.name }}</b><span class="tagline">{{ site.tagline }}</span></a>
     <div class="hdr-actions" id="hdr-actions"></div>
   </div>
   <div class="wrap hdr-nav">
     <nav class="nav" aria-label="Điều hướng chính">
-      {% for key, label in nav %}
-      <a href="{{ '' if app else root ~ 'index.html' }}#{{ key }}" data-nav="{{ key }}">{{ label }}</a>
+      {% set pre = '' if app else root ~ 'index.html' %}
+      {% for m in nav %}
+      {% if m[1] is string %}
+      <a class="nav-top" href="{{ pre }}#{{ m[0] }}" data-nav="{{ m[0] }}">{{ m[1] }}</a>
+      {% else %}
+      <details class="nav-group" name="menu"><summary class="nav-top">{{ m[0] }}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="nav-panel">
+          {% for key, label, text in m[1] %}
+          <a href="{{ pre }}#{{ key }}" data-nav="{{ key }}"><b>{{ label }}</b><span>{{ text }}</span></a>
+          {% endfor %}
+        </div>
+      </details>
+      {% endif %}
       {% endfor %}
     </nav>
   </div>
@@ -55,11 +66,11 @@
       <h2 class="ftr-h">Bản tin tuần</h2>
       <div id="ftr-news"><p class="small">Bản tin tuần: bật JavaScript để đăng ký.</p></div>
     </div>
-    <nav aria-label="Sản phẩm"><h2 class="ftr-h">Sản phẩm</h2>
-      <a href="{{ pre }}#tong-quan">Tổng quan thị trường</a><a href="{{ pre }}#theo-doi">Theo dõi và cảnh báo</a>
-      <a href="{{ pre }}#cong-cu">Công cụ tính</a><a href="{{ pre }}#danh-muc">Danh mục của tôi</a><a href="{{ pre }}#bang-gia">Bảng giá</a></nav>
-    <nav aria-label="Tài nguyên"><h2 class="ftr-h">Tài nguyên</h2>
-      <a href="{{ pre }}#kenh">Sáu nhóm kênh đầu tư</a><a href="{{ pre }}#danh-gia-thi-truong">Đánh giá thị trường</a><a href="{{ pre }}#bat-dong-san">Bất động sản</a><a href="{{ pre }}#crypto">Crypto</a><a href="{{ pre }}#kien-thuc">Kiến thức đầu tư</a><a href="{{ pre }}#phuong-phap">Phương pháp và nguồn dữ liệu</a>
+    <nav aria-label="Dữ liệu và công cụ"><h2 class="ftr-h">Dữ liệu và công cụ</h2>
+      <a href="{{ pre }}#danh-gia-thi-truong">Đánh giá thị trường</a><a href="{{ pre }}#kenh">Sáu nhóm kênh đầu tư</a><a href="{{ pre }}#so-sanh-kenh">So sánh nhiều kênh</a>
+      <a href="{{ pre }}#danh-muc">Danh mục của tôi</a><a href="{{ pre }}#theo-doi">Theo dõi và cảnh báo</a><a href="{{ pre }}#cong-cu">Công cụ tính</a><a href="{{ pre }}#bang-gia">Bảng giá</a></nav>
+    <nav aria-label="Tìm hiểu"><h2 class="ftr-h">Tìm hiểu</h2>
+      <a href="{{ pre }}#kien-thuc">Kiến thức đầu tư</a><a href="{{ pre }}#phuong-phap">Phương pháp và nguồn dữ liệu</a>
       <a href="{{ pre }}#du-lieu">Trạng thái dữ liệu</a><a href="{{ pre }}#hoi-dap">Câu hỏi thường gặp</a>
       {% if site.repo %}<a href="{{ site.repo }}" rel="noopener">Mã nguồn</a>{% endif %}</nav>
     <nav aria-label="Về chúng tôi"><h2 class="ftr-h">Về chúng tôi</h2>

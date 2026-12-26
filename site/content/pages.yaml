@@ -23,7 +23,7 @@ pages:
         <li><b>Giá cổ phiếu và chỉ số:</b> bảng giá công khai của công ty chứng khoán Vietcap; dự phòng DNSE Entrade và VNDirect.</li>
         <li><b>Chỉ số cơ bản của doanh nghiệp:</b> Vietcap, một phần qua bộ dữ liệu mở của dự án vnstock-js.</li>
         <li><b>Phân ngành:</b> 24 nhóm ngành theo cách gọi quen thuộc ở Việt Nam, ghép từ mã ICB theo bảng mở của dự án dlck-vn.</li>
-        <li><b>NAV và danh mục quỹ mở:</b> số liệu các công ty quản lý quỹ công bố, tổng hợp qua Fmarket.</li>
+        <li><b>NAV và danh mục quỹ mở:</b> số liệu các công ty quản lý quỹ công bố, tổng hợp qua Fmarket, lấy lại ở mỗi lần cập nhật. Điểm NAV nhảy vọt trên 12% rồi trở về ngay bị coi là lỗi nhập liệu và bỏ. Lợi nhuận tự tính từ NAV được so với con số Fmarket tính sẵn; quỹ lệch (thường vì đã chia lợi nhuận) để trống các chỉ số lợi nhuận và rủi ro. Số của nhóm quỹ là trung vị, cần ít nhất 3 quỹ.</li>
         <li><b>Vàng:</b> giá niêm yết của Bảo Tín Minh Châu hoặc GiaVang.net; chuỗi dài hạn dùng giá vàng thế giới quy đổi theo tỷ giá cho tới khi tích luỹ đủ giá trong nước.</li>
         <li><b>Tỷ giá:</b> Vietcombank (niêm yết trong ngày) và Yahoo Finance (lịch sử).</li>
         <li><b>Lãi suất tiền gửi và lạm phát theo năm:</b> World Bank Open Data, giấy phép CC BY 4.0.</li>

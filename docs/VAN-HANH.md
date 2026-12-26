@@ -49,6 +49,7 @@ Trang **Trạng thái dữ liệu** trên website (`#du-lieu`) cho biết mỗi 
 | Bảng cổ phiếu thiếu P/E, P/B | Điểm cuối chỉ số cơ bản của Vietcap không trả, hoặc ghi chú “phản hồi rỗng” (máy chủ trả thân rỗng kèm mã 200) | Trang vẫn chạy với ROE, ROA từ bộ dữ liệu GitHub; cột P/E để trống. Lặp lại nhiều ngày liền: chạy “Thăm dò”, thử tăng `HOST_INTERVAL` trong `src/dautu/http.py` |
 | Cảnh báo “… phiên biến động quá biên độ” | Giá chưa điều chỉnh sau chia tách, cổ tức | Bình thường nếu ít; nhiều thì đối chiếu nguồn |
 | Cảnh báo “chỉ lấy được NAV của x/y quỹ” | Fmarket giới hạn tần suất | Lượt 09:10 sáng hôm sau thường bù đủ |
+| Nhật ký dựng ghi “quỹ mở KHÔNG ĐẠT” | Fmarket chặn, chậm hoặc trả thiếu quỹ | Website tự dùng gói quỹ của bản đang chạy (NAV không quá 12 ngày); quá hạn thì mục Quỹ mở tự ẩn |
 | Kênh vàng ghi “giá thế giới quy đổi” | Chưa tích luỹ đủ 3 năm giá SJC | Đúng thiết kế. Pipeline tự cộng dồn giá SJC mỗi ngày vào `data/store/gold_sjc.csv` |
 | Workflow báo đỏ với `[tuân thủ]` | Nội dung mới có cụm mang tính khuyến nghị | Sửa câu chữ trong `site/content/*.yaml`; không tắt bộ lọc |
 | Website 404 sau khi đổi tên kho | `site.url` chưa đổi | Sửa `config/site.yaml`, chạy lại workflow xuất bản |

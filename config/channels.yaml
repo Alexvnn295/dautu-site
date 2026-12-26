@@ -74,6 +74,8 @@ channels:                                # điểm 1–5 do người soạn ch�
 references:                              # auto: tính ở mỗi lần dựng. base = giá bán ra cuối từng năm, đầu năm mới phải thêm năm vừa khép (thiếu thì dòng tự ẩn); ret = % cả năm nhập tay
   - {key: vnindex, name: "VN-Index", auto: history, col: vnindex, page: chung-khoan}
   - {key: vn30, name: "VN30", auto: history, col: vn30, page: chung-khoan}
+  - {key: quy-cp, name: "Quỹ mở cổ phiếu", auto: funds, kind: STOCK, page: chung-khoan}
+  - {key: quy-tp, name: "Quỹ mở trái phiếu", auto: funds, kind: BOND, page: chung-khoan}
   - {key: gold, name: "Vàng thế giới (USD)", auto: coin, symbol: PAXG, page: vang, note: "đo qua PAXG, đồng token bảo chứng bằng vàng"}
   - {key: sjc, name: "Vàng miếng SJC, giá bán ra", now: gold, base: {2024: 84200000, 2025: 153000000}, page: vang, sources: [sjc24, sjc25]}
   - {key: usd, name: "USD Vietcombank, giá bán ra", now: usd, base: {2025: 26377}, page: ngoai-hoi, sources: [usd25]}
@@ -184,7 +186,7 @@ pages:                                   # khối: scores | refs (bảng tự d�
         qa:
           - ["Có cần vay ký quỹ không?", "Không. Ký quỹ làm lãi và lỗ cùng nhân lên, và công ty chứng khoán có quyền bán khi tài khoản xuống dưới ngưỡng, thường đúng lúc giá thấp."]
           - ["Quỹ mở có mất vốn không?", "Có. Quỹ cổ phiếu giảm theo thị trường; quỹ trái phiếu cũng có thể giảm khi tổ chức phát hành chậm trả."]
-          - ["Xem số liệu ở đâu?", "Bộ lọc cổ phiếu và các bài đánh giá thị trường trên website dùng số liệu cuối ngày có đối chiếu. Phần quỹ mở mở khi có nguồn dữ liệu tự động."]
+          - ["Xem số liệu ở đâu?", "Bộ lọc cổ phiếu và các bài đánh giá thị trường trên website dùng số liệu cuối ngày có đối chiếu. Trang Quỹ mở tính lợi nhuận, biến động và nhịp giảm từ NAV do công ty quản lý quỹ công bố."]
   - slug: bao-hiem-huu-tri
     title: "Bảo hiểm liên kết đầu tư và quỹ hưu trí"
     summary: "Tiền đóng đi vào đâu, vì sao hủy sớm lỗ nặng và quyền trừ thuế 3 triệu đồng mỗi tháng từ năm 2026."

@@ -33,7 +33,7 @@ def test_hub_hides_links_to_missing_sections():
 
 @pytest.mark.parametrize("change", [lambda d: d["rates"]["rows"]["MBV"].pop(), lambda d: d["rates"]["rows"].update(MBV=[4, 5, 6, 70, 7]), lambda d: d["pages"][3].pop("tile_sources"),
                                     lambda d: d["pages"][1]["blocks"][2].update(sources=["la"]), lambda d: d["pages"][1]["blocks"][0].update(slot="la"), lambda d: d["hub"]["groups"].pop(),
-                                    lambda d: d["channels"][0]["scores"].pop(), lambda d: d["channels"][2]["drop"].update(ref="la"), lambda d: d["references"][3].pop("sources")])
+                                    lambda d: d["channels"][0]["scores"].pop(), lambda d: d["channels"][2]["drop"].update(ref="la"), lambda d: next(r for r in d["references"] if r["key"] == "sjc").pop("sources")])
 def test_bad_content_stops_the_build(tmp_path, change):
     d = yaml.safe_load((ROOT / "config" / channels.FILE).read_text(encoding="utf-8"))
     change(d)

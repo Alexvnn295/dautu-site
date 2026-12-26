@@ -48,15 +48,42 @@
       el("p", {}, [el("a", { href: "#tong-quan", text: "Về trang Tổng quan" }), DT.meta && DT.meta.site.url && DT.meta.site.url.indexOf(location.host) < 0 ? el("span", {}, [" · ", el("a", { href: DT.meta.site.url + location.hash, target: "_blank", rel: "noopener", text: "Mở trên website" })]) : null])]);
   }
 
+  // Menu nhóm: đánh dấu trang đang xem, hàng chuyển nhanh, đóng khi bấm ra ngoài, nhấn Esc hoặc sang trang khác.
+  var groups = [].slice.call(document.querySelectorAll(".nav-group"));
+  function closeMenu(except) { groups.forEach(function (g) { if (g !== except) g.open = false; }); }
+  function markNav(key) {
+    var links = [].slice.call(document.querySelectorAll(".nav a")), hash = location.hash.replace(/^#/, "");
+    if (links.some(function (a) { return a.getAttribute("data-nav") === hash; })) key = hash;       // trang có mục riêng trong menu thì ưu tiên mục đó
+    links.forEach(function (a) { if (a.getAttribute("data-nav") === key) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    var sub = document.getElementById("subnav"), here = null;
+    groups.forEach(function (g) { var on = !!g.querySelector("a[aria-current]"); g.classList.toggle("on", on); if (on) here = g; });
+    closeMenu();
+    if (!sub) return;
+    var peers = here ? [].slice.call(here.querySelectorAll(".nav-panel a")).filter(function (a) { return !a.hidden; }) : [];
+    sub.hidden = peers.length < 2;
+    sub.replaceChildren.apply(sub, peers.map(function (a) { var c = el("a", { href: a.getAttribute("href"), text: a.querySelector("b").textContent }); if (a.hasAttribute("aria-current")) c.setAttribute("aria-current", "page"); return c; }));
+    var cur = sub.querySelector("[aria-current]");
+    if (cur) sub.scrollLeft = cur.offsetLeft - sub.offsetLeft - 24;
+  }
+  groups.forEach(function (g) { g.addEventListener("toggle", function () { if (g.open) closeMenu(g); }); });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#menu-btn")) {                                                     // điện thoại: mở menu là thấy ngay nhóm đang xem
+      if (document.body.classList.contains("nav-open")) groups.forEach(function (g) { g.open = g.classList.contains("on"); });
+    } else if (!e.target.closest(".nav-group")) closeMenu(); else if (e.target.closest(".nav-panel a")) closeMenu();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var open = groups.filter(function (g) { return g.open; })[0];
+    if (open) { var inside = open.contains(document.activeElement); open.open = false; if (inside) open.querySelector("summary").focus(); }
+  });
+
   var token = 0;
   function render() {
     var r = parse(), my = ++token, navKey = NAV_OF[r[0]];
     if (VIEW_DATA[r[0]] && DT.isHidden(VIEW_DATA[r[0]])) r = ["waiting", null];
     DT.themeListeners.length = 0; DT.liveListeners.length = 0; DT.cryptoListeners.length = 0;
     if (DT.acct) DT.acct.viewListeners.length = 0;
-    document.querySelectorAll(".nav a").forEach(function (a) {
-      if (a.getAttribute("data-nav") === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-    });
+    markNav(navKey);
     app.replaceChildren(el("p", { class: "muted", text: "Đang tải dữ liệu…" }));
     Promise.resolve().then(function () { return r[0] === "waiting" ? waitingView() : DT.views[r[0]](r[1]); }).then(function (node) {
       if (my !== token) return;
@@ -114,14 +141,18 @@
     var news = document.getElementById("ftr-news");
     if (news) news.replaceChildren(DT.signupForm("newsletter", { idSuffix: "ftr" }));
     if (DT.ambient && DT.ambient.setClimate) DT.ambient.setClimate(meta.climate);
-    var NAV_DATA = { "kenh-dau-tu": "channels", "quy-mo": "funds", "co-phieu": "stocks", "danh-gia-thi-truong": "weekly", "bat-dong-san": "realty", "crypto": "crypto", "kenh": "groups" };
+    var NAV_DATA = { "kenh-dau-tu": "channels", "quy-mo": "funds", "co-phieu": "stocks", "danh-gia-thi-truong": "weekly", "bat-dong-san": "realty", "crypto": "crypto", "kenh": "groups", "su-kien": "weekly", "co-phieu-ban-do": "stocks",
+      "tiet-kiem": "groups", "chung-khoan": "groups", "bao-hiem-huu-tri": "groups", "kinh-doanh": "groups", "ngoai-hoi": "groups", "so-sanh-kenh": "groups" };
     document.querySelectorAll(".nav a").forEach(function (a) { var k = NAV_DATA[a.getAttribute("data-nav")]; if (k && DT.isHidden(k)) a.hidden = true; });
+    groups.forEach(function (g) { g.hidden = !g.querySelector(".nav-panel a:not([hidden])"); });
     if (meta.hidden && meta.hidden.length) {
       var hf = document.getElementById("demo-flag");
+      var off = [["stocks", "cổ phiếu"], ["funds", "quỹ mở"]].filter(function (x) { return DT.isHidden(x[0]); }).map(function (x) { return x[1]; });
+      var waiting = off.length ? "Mục " + off.join(" và ") + " sẽ mở khi có dữ liệu tự động. " : "";
       hf.hidden = false; hf.classList.add("preview");
       hf.querySelector(".wrap").replaceChildren(
         el("b", { text: "Số liệu thật, đã đối chiếu" + (meta.snapshot ? ", chốt đến phiên " + fmt.date(meta.snapshot.asof) : "") + "." }),
-        document.createTextNode((document.documentElement.getAttribute("data-live") ? " Trong giờ giao dịch, chỉ số và giá cổ phiếu tự cập nhật mỗi phút, có thể trễ vài phút." : "") + " " + (DT.isHidden("stocks") ? "Quỹ mở, cổ phiếu và so sánh kênh" : "Quỹ mở và so sánh kênh") + " sẽ mở khi có dữ liệu tự động. "),
+        document.createTextNode((document.documentElement.getAttribute("data-live") ? " Trong giờ giao dịch, chỉ số và giá cổ phiếu tự cập nhật mỗi phút, có thể trễ vài phút." : "") + " " + waiting),
         meta.snapshot ? el("details", { class: "src" }, [el("summary", { text: "Nguồn số liệu" }),
           el("ul", {}, meta.snapshot.sources.map(function (s) { return el("li", { text: s }); }))]) : null);
     } else if (meta.mode === "demo") {

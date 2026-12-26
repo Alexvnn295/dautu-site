@@ -225,8 +225,8 @@ def test_fund_filters_search_and_sort(session, data):
     page = session.open("quy-mo")
     funds = data["funds"]["rows"]
     assert fund_rows(page).count() == len(funds) == 24
-    top = max((f for f in funds if f["cagr"]["3Y"] is not None), key=lambda f: f["cagr"]["3Y"])
-    assert fund_rows(page).first.locator("a.sym").inner_text() == top["code"]          # mặc định: 3 năm/năm cao nhất
+    top = max((f for f in funds if f["ret"]["YTD"] is not None), key=lambda f: f["ret"]["YTD"])
+    assert fund_rows(page).first.locator("a.sym").inner_text() == top["code"]          # mặc định: từ đầu năm cao nhất
     page.get_by_role("button", name="Trái phiếu (8)").click()
     assert fund_rows(page).count() == 8
     assert all("Trái phiếu" in t for t in fund_rows(page).all_inner_texts())
@@ -250,9 +250,9 @@ def test_fund_row_values(session, data):
     page.fill("#fund-q", "QMTP05")
     f = [x for x in data["funds"]["rows"] if x["code"] == "QMTP05"][0]
     cells = [c.strip() for c in fund_rows(page).first.locator("td").all_inner_texts()]
-    assert cells[2] == "Trái phiếu" and cells[3] == vn_pct(f["ret"]["1Y"]) and cells[4] == vn_pct(f["cagr"]["3Y"])
+    assert cells[10] == "Trái phiếu" and cells[1] == vn_pct(f["ret"]["YTD"]) and cells[3] == vn_pct(f["ret"]["1Y"]) and cells[4] == vn_pct(f["cagr"]["3Y"])
     assert cells[6] == vn_pct(f["vol_1y"], 1, False) and cells[7] == vn_pct(f["mdd"], 1, False)
-    assert cells[8] == vn_num(f["sharpe_3y"], 2) and cells[9] == vn_num(f["mgmt_fee"], 2) + "%" and cells[10] == vn_num(f["age_years"], 1)
+    assert cells[8] == vn_num(f["sharpe_3y"], 2) and cells[9] == vn_num(f["mgmt_fee"], 2) + "%" and cells[11] == vn_num(f["age_years"], 1)
 
 
 def test_fund_compare_up_to_four(session):
@@ -558,10 +558,23 @@ def test_knowledge_list_and_article(session, data):
 
 def test_navigation_links_and_history(session):
     page = session.open("tong-quan")
-    for label, title in [("Kênh đầu tư", "Sáu nhóm kênh đầu tư"), ("So sánh kênh", "So sánh các kênh đầu tư"), ("Quỹ mở", "Quỹ mở tại Việt Nam"), ("Cổ phiếu", "Bộ lọc cổ phiếu"),
-                         ("Công cụ", "Công cụ tính"), ("Danh mục", "Danh mục của tôi"), ("Kiến thức", "Kiến thức đầu tư")]:
-        page.locator(".nav a", has_text=label).click(); session.settle()
-        assert session.text("#app h1") == title
+    group = lambda name: page.locator(".nav-group", has=page.locator("summary", has_text=name))      # noqa: E731
+    for menu, label, title in [("Kênh đầu tư", "Sáu nhóm kênh", "Sáu nhóm kênh đầu tư"), ("Kênh đầu tư", "Lịch sử các kênh", "So sánh các kênh đầu tư"), ("Thị trường", "Quỹ mở", "Quỹ mở tại Việt Nam"),
+                               ("Thị trường", "Lọc theo giá", "Bộ lọc cổ phiếu"), ("Công cụ", "Công cụ tính", "Công cụ tính"), (None, "Kiến thức", "Kiến thức đầu tư"), ("Công cụ", "Danh mục của tôi", "Danh mục của tôi")]:
+        if menu:
+            group(menu).locator("summary").click()
+        page.locator(".nav a:visible", has_text=label).click(); session.settle()
+        assert session.text("#app h1") == title and page.locator(".nav-group[open]").count() == 0       # chọn xong menu tự đóng
+        assert page.locator(".nav-group.on").count() == (1 if menu else 0) and page.locator("#subnav").is_visible() == bool(menu)
+    # Mở nhóm khác thì nhóm cũ đóng; Esc đóng và trả tiêu điểm; bấm ra ngoài cũng đóng; hàng chuyển nhanh đi được
+    group("Thị trường").locator("summary").click(); group("Kênh đầu tư").locator("summary").click()
+    assert page.locator(".nav-group[open]").count() == 1
+    page.keyboard.press("Escape")
+    assert page.locator(".nav-group[open]").count() == 0 and "Kênh đầu tư" in page.evaluate("document.activeElement.textContent")
+    page.keyboard.press("Enter"); assert page.locator(".nav-group[open]").count() == 1
+    page.mouse.click(1200, 700); assert page.locator(".nav-group[open]").count() == 0
+    page.locator("#subnav a", has_text="Công cụ tính").click(); session.settle()
+    assert session.text("#app h1") == "Công cụ tính" and session.text("#subnav [aria-current]") == "Công cụ tính"
     page.go_back(); session.settle()
     assert session.text("#app h1") == "Danh mục của tôi"
     page.locator("footer a", has_text="Trạng thái dữ liệu").click(); session.settle()
@@ -603,7 +616,8 @@ def test_static_pages_work_without_the_app(session, base_url):
     page.goto(f"{base_url}/kien-thuc/lai-kep.html")
     assert page.locator("h1").inner_text() == "Lãi kép là gì" and page.locator("script[src]").count() == 0
     assert page.evaluate("getComputedStyle(document.body).fontFamily").startswith('"Be Vietnam Pro"')
-    page.locator(".nav a", has_text="Công cụ").click()
+    page.locator(".nav-group summary", has_text="Công cụ").click()                              # menu mở được khi không có JavaScript
+    page.locator(".nav a:visible", has_text="Công cụ tính").click()
     session.settle()
     assert page.url.endswith("/index.html#cong-cu") and session.text("#app h1") == "Công cụ tính"
     page.goto(f"{base_url}/mien-tru.html")
@@ -857,8 +871,9 @@ def test_preview_build_shows_only_real_numbers(browser, tmp_path):
             assert vn_num(round(world / 1e6, 1), 1) + " triệu/lượng" in gold
             assert vn_num(round((snap["gold"]["sell"] - world) / 1e6, 1), 1) in gold
             assert any(c.startswith("Vàng thế giới") for c in s.texts("#board .cell"))
-            visible = [a.inner_text() for a in page.locator(".nav a").all() if a.is_visible()]
-            assert visible == ["Tổng quan", "Kênh đầu tư", "Theo dõi", "Bất động sản", "Công cụ", "Danh mục", "Kiến thức", "Bảng giá"]
+            assert [a.inner_text() for a in page.locator(".nav-top").all() if a.is_visible()] == ["Tổng quan", "Kênh đầu tư", "Công cụ", "Kiến thức", "Bảng giá"]   # nhóm Thị trường trống nên ẩn
+            page.locator(".nav-group summary", has_text="Kênh đầu tư").click()
+            assert page.locator(".nav-panel:visible a:visible b").all_inner_texts() == ["Sáu nhóm kênh", "Tiết kiệm, tiền gửi", "Chứng khoán", "Bất động sản", "Bảo hiểm và hưu trí", "Kinh doanh", "Ngoại hối"]
             for name in ("quy-mo", "co-phieu", "kenh-dau-tu", "co-phieu-M01"):
                 s.go(name)
                 assert s.text("#app h1") == "Mục này mở khi có dữ liệu thật"

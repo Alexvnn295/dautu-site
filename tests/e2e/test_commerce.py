@@ -11,8 +11,8 @@ def test_header_has_search_bell_account_and_pro(session):
     for sel in ("#open-search", "#bell", "#acct-btn", ".pro-btn"):
         assert page.locator(sel).is_visible(), sel
     assert page.locator("#bell .badge").is_hidden()                          # chưa có cảnh báo nào
-    nav = [a.inner_text() for a in page.locator(".nav a").all() if a.is_visible()]
-    assert "Theo dõi" in nav and "Bảng giá" in nav
+    nav = [a.inner_text() for a in page.locator(".nav-top").all() if a.is_visible()]
+    assert "Công cụ" in nav and "Bảng giá" in nav
     assert session.problems == []
 
 

@@ -20,8 +20,35 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 JS_ORDER = ["finance.js", "commerce-core.js", "core.js", "ambient.js", "art.js", "charts.js", "account.js", "live.js", "search.js", "view-home.js", "view-channels.js", "view-funds.js",
             "view-stocks.js", "view-tools.js", "view-portfolio.js", "view-info.js", "view-weekly.js", "view-realty.js", "view-crypto.js", "view-groups.js", "view-commerce.js", "main.js"]
-NAV = [("tong-quan", "Tổng quan"), ("kenh", "Kênh đầu tư"), ("theo-doi", "Theo dõi"), ("kenh-dau-tu", "So sánh kênh"), ("quy-mo", "Quỹ mở"),
-       ("co-phieu", "Cổ phiếu"), ("danh-gia-thi-truong", "Đánh giá thị trường"), ("bat-dong-san", "Bất động sản"), ("crypto", "Crypto"), ("cong-cu", "Công cụ"), ("danh-muc", "Danh mục"), ("kien-thuc", "Kiến thức"), ("bang-gia", "Bảng giá")]
+# Menu theo việc người xem cần làm: xem thị trường → tìm hiểu kênh → tính và quản lý tiền của mình → học.
+# Mục đơn: (đường dẫn, nhãn). Nhóm: (nhãn, [(đường dẫn, nhãn, mô tả)]). Đường dẫn chỉ xuất hiện một lần trong cả menu.
+MENU = [
+    ("tong-quan", "Tổng quan"),
+    ("Thị trường", [
+        ("danh-gia-thi-truong", "Đánh giá thị trường", "Bài theo tuần, tháng, quý, năm"),
+        ("su-kien", "Sự kiện quan trọng", "Lịch sắp tới và các mốc đã qua"),
+        ("co-phieu", "Cổ phiếu", "Lọc theo giá, chỉ số cơ bản, thanh khoản"),
+        ("co-phieu-ban-do", "Bản đồ nhiệt", "Mã nào tăng, mã nào giảm trong phiên"),
+        ("quy-mo", "Quỹ mở", "Lợi nhuận, biến động, phí từng quỹ"),
+        ("crypto", "Crypto", "Giá, vốn hóa, pháp lý và thuế")]),
+    ("Kênh đầu tư", [
+        ("kenh", "Sáu nhóm kênh", "Nhìn chung mức dao động, thời hạn, vốn"),
+        ("kenh-dau-tu", "Lịch sử các kênh", "Lợi nhuận từng năm trên cùng mốc"),
+        ("tiet-kiem", "Tiết kiệm, tiền gửi", "Lãi suất ngân hàng theo kỳ hạn"),
+        ("chung-khoan", "Chứng khoán", "Cổ phiếu, chứng chỉ quỹ, ETF"),
+        ("bat-dong-san", "Bất động sản", "Nhà, căn hộ, cho thuê, đất"),
+        ("bao-hiem-huu-tri", "Bảo hiểm và hưu trí", "Liên kết đầu tư, quỹ bổ sung"),
+        ("kinh-doanh", "Kinh doanh", "Vốn, điểm hòa vốn, thuế hộ kinh doanh"),
+        ("ngoai-hoi", "Ngoại hối", "Ngoại tệ, forex và rủi ro đòn bẩy")]),
+    ("Công cụ", [
+        ("so-sanh-kenh", "So sánh nhiều kênh", "Chấm theo ưu tiên và giả định của bạn"),
+        ("danh-muc", "Danh mục của tôi", "Tỷ trọng, lãi lỗ, nợ, độ lệch mục tiêu"),
+        ("theo-doi", "Theo dõi và cảnh báo", "Ghim số liệu, đặt ngưỡng báo"),
+        ("cong-cu", "Công cụ tính", "Lãi kép, phí thuế, mục tiêu, tiền vay")]),
+    ("kien-thuc", "Kiến thức"),
+    ("bang-gia", "Bảng giá"),
+]
+NAV = [x[:2] for m in MENU for x in (m[1] if isinstance(m[1], list) else [m])]
 
 
 def dump_json(obj, path: Path) -> None:
@@ -176,10 +203,11 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
     ch = None
     if channels:
         from .channels import item as channels_item
-        have = {k for k, ok in (("realty", realty), ("crypto", crypto), ("stocks", "stocks" not in (packs["meta.json"].get("hidden") or []))) if ok}
+        have = {k for k, ok in (("realty", realty), ("crypto", crypto), *((x, x not in (packs["meta.json"].get("hidden") or [])) for x in ("stocks", "funds"))) if ok}
         board = packs.get("market.json", {}).get("board") or packs.get("market.json", {})
         ch = channels_item(channels, have, {s: f"{s}.html" for s, ok in (("bat-dong-san", realty), ("crypto", crypto)) if ok},
-                           hist=ref_hist, coins=(crypto or {}).get("pack"), spot=board.get("spot"), articles=content["articles"])
+                           hist=ref_hist, coins=(crypto or {}).get("pack"), spot=board.get("spot"), articles=content["articles"],
+                           funds=packs.get("funds.json"))
         packs["groups.json"], packs["meta.json"]["groups"] = ch["data"], ch["meta"]
     more = lambda page, kind: ch[kind].get(page, "") if ch else ""                    # noqa: E731  phần đánh giá và bài đọc thêm nối vào cuối trang
     if realty:
@@ -226,7 +254,7 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
     env = Environment(loader=FileSystemLoader(site_dir / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     meta = packs["meta.json"]
-    ctx = {"site": cfg["site"], "nav": NAV, "build_id": build_id, "mode": "preview" if meta.get("hidden") else meta["mode"], "asof": meta["asof"],
+    ctx = {"site": cfg["site"], "nav": MENU, "build_id": build_id, "mode": "preview" if meta.get("hidden") else meta["mode"], "asof": meta["asof"],
            "has_vendor": has_vendor, "year": meta["asof"][:4], "features": cfg["features"], "money": money,
            "articles": content["articles"], "pages": content["pages"], "weekly": weekly, "has_realty": bool(realty), "has_crypto": bool(crypto), "groups": ch["static"] if channels else [], "has_events": any(p["slug"] == "su-kien" for p in more_pages or [])}
     # Bản "một ứng dụng" (dùng làm Artifact trong Claude): chỉ index.html + assets + data, không có trang tĩnh phụ.

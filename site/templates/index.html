@@ -11,6 +11,7 @@
 {{ chrome.header(root, site, nav, true) }}
 <section class="board" id="board" aria-label="Chỉ số và giá tham chiếu"><div class="wrap" tabindex="0" role="group" aria-label="Dải số liệu, cuộn ngang được"><div class="cell"><span class="k">Thị trường</span><span class="v">Đang tải…</span></div></div></section>
 <aside class="demo-flag" id="demo-flag" aria-label="Ghi chú về dữ liệu" {{ '' if mode == 'demo' else 'hidden' }}><div class="wrap"><b>Dữ liệu mẫu.</b> Mọi mã, quỹ và con số trên trang này đang là mô phỏng để chạy thử giao diện, không phải số liệu thị trường.</div></aside>
+<nav class="wrap subnav" id="subnav" aria-label="Trong cùng nhóm" hidden></nav>
 <main class="wrap" id="app" tabindex="-1">
   <section class="view">
     <header>

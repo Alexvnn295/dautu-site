@@ -15,6 +15,8 @@ HEADERS = {"Content-Type": "application/json", "Origin": "https://fmarket.vn", "
 TYPE_VI = {"STOCK": "Cổ phiếu", "BOND": "Trái phiếu", "BALANCED": "Cân bằng", "MMF": "Thị trường tiền tệ"}
 
 
+LIST_BODY = {"types": ["NEW_FUND", "TRADING_FUND"], "issuerIds": [], "sortOrder": "DESC", "sortField": "navTo6Months", "page": 1, "pageSize": 500,
+             "isIpo": False, "fundAssetTypes": [], "bondRemainPeriods": [], "searchField": "", "isBuyByReward": False, "thirdAppIds": []}
 VN_TZ = timezone(timedelta(hours=7))
 
 
@@ -72,12 +74,8 @@ def parse_funds(payload) -> pd.DataFrame:
 
 
 def fetch_funds(f: Fetcher) -> pd.DataFrame:
-    body = {"types": ["NEW_FUND", "TRADING_FUND"], "issuerIds": [], "sortOrder": "DESC",
-            "sortField": "navTo6Months", "page": 1, "pageSize": 500, "isIpo": False,
-            "fundAssetTypes": [], "bondRemainPeriods": [], "searchField": "", "isBuyByReward": False,
-            "thirdAppIds": []}
     return parse_funds(f.request("fmarket_funds", BASE + "/products/filter", method="POST",
-                                 json_body=body, headers=HEADERS))
+                                 json_body=LIST_BODY, headers=HEADERS))
 
 
 def parse_nav(payload) -> pd.Series:

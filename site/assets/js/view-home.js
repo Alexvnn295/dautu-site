@@ -247,7 +247,7 @@
     ["#theo-doi", "Theo dõi và cảnh báo", "Ghim chỉ số, vàng, đô la; đặt ngưỡng để chuông báo khi số liệu chạm mức.", "<path d='M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z'/><path d='M10 20.5a2 2 0 0 0 4 0'/>"],
     ["#cong-cu", "Công cụ tính", "Lãi kép, phí và thuế một vòng mua bán, số tiền cần góp để đạt mục tiêu theo sức mua.", "<rect x='5' y='3.5' width='14' height='17' rx='2'/><path d='M8 7.5h8M8.5 12h1M11.5 12h1M14.5 12h1M8.5 15.5h1M11.5 15.5h1M14.5 15.5h1'/>"],
     ["#danh-muc", "Sổ danh mục", "Ghi các khoản đang giữ, xem tỷ trọng, lãi lỗ và độ lệch so với mục tiêu bạn tự đặt.", "<path d='M12 3.5v8.5h8.5A8.5 8.5 0 1 1 12 3.5z'/><path d='M15 3.8A8.5 8.5 0 0 1 20.2 9H15z'/>"],
-    ["#kien-thuc", "Kiến thức có cách tính", "12 bài ngắn về lãi kép, CAGR, biến động, sụt giảm, Sharpe, P/E, quỹ mở, thuế và phí.", "<path d='M4 5.5c3-1 5.5-.6 8 1 2.5-1.6 5-2 8-1v13c-3-1-5.5-.6-8 1-2.5-1.6-5-2-8-1z'/><path d='M12 6.5v13'/>"],
+    ["#kien-thuc", "Kiến thức có cách tính", "Bài ngắn về lãi kép, CAGR, biến động, sụt giảm, Sharpe, P/E, quỹ mở, thuế và phí.", "<path d='M4 5.5c3-1 5.5-.6 8 1 2.5-1.6 5-2 8-1v13c-3-1-5.5-.6-8 1-2.5-1.6-5-2-8-1z'/><path d='M12 6.5v13'/>"],
     ["#phuong-phap", "Số liệu có kiểm chứng", "Mỗi lần cập nhật được kiểm tra chéo tự động; lệch là không xuất bản.", "<path d='M12 3.5l7 3v5.5c0 4.2-3 7.5-7 8.5-4-1-7-4.3-7-8.5V6.5z'/><path d='M8.5 12l2.5 2.5 4.5-5'/>"],
     ["#tim", "Tìm nhanh mọi thứ", "Nhấn Ctrl+K để mở chỉ số, công cụ, bài viết hay câu hỏi chỉ bằng vài chữ.", "<circle cx='11' cy='11' r='6.5'/><path d='M16 16l4.5 4.5'/>"]
   ];

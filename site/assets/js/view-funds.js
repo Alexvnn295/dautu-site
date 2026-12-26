@@ -29,6 +29,29 @@
     });
   }
 
+  // Trung vị từng nhóm quỹ đặt cạnh VN-Index cùng kỳ
+  function groupTable(g) {
+    if (!g || !g.kinds || !g.kinds.length) return null;
+    var pc = function (v) { return v == null ? "—" : DT.delta(v, 1, { arrow: false }); };
+    var rows = g.kinds.map(function (k) {
+      return ["Quỹ " + TYPE[k.type].toLowerCase() + " (" + k.n + ")", pc(k.ytd), pc(k.prev), pc(k.y3), k.beat == null || k.type === "BOND" || k.type === "MMF" ? "—" : k.beat + "/" + k.n, fmt.pct(k.lo, 1) + " đến " + fmt.pct(k.hi, 1)];
+    });
+    if (g.vn) rows.push(["VN-Index", pc(g.vn.ytd), pc(g.vn.prev), "—", "—", "—"]);
+    return el("section", { class: "sec", id: "fund-groups" }, [el("h2", { text: "Nhóm quỹ nào đang ra sao" }),
+      DT.plainTable({ head: ["Nhóm quỹ", "Từ đầu năm", "Năm trước", "3 năm, mỗi năm", "Hơn VN-Index", "Thấp nhất đến cao nhất, từ đầu năm"], rows: rows }),
+      el("p", { class: "note", style: { "margin-top": "8px" }, text: "Mỗi ô là quỹ đứng giữa nhóm (trung vị). Chỉ gồm quỹ còn hoạt động, nên thường đẹp hơn thực tế của cả nhóm trong quá khứ. VN-Index chưa cộng cổ tức." })]);
+  }
+  function sellFees(det) {
+    var f = (det.fees || []).filter(function (x) { return x.type === "SELL" && (x.unit === "MONTH" || x.unit === "DAY"); });
+    if (!f.length) return null;
+    var unit = function (x) { return x.unit === "DAY" ? " ngày" : " tháng"; }, seen = {};
+    var rows = f.filter(function (x) { var k = x.unit + x.from + "-" + x.to; if (seen[k]) return false; seen[k] = 1; return true; }).map(function (x) {
+      return [x.to == null ? "Từ " + fmt.num(x.from || 0) + unit(x) : !x.from ? "Dưới " + fmt.num(x.to) + unit(x) : fmt.num(x.from) + " đến dưới " + fmt.num(x.to) + unit(x), x.fee ? fmt.num(x.fee, 2) + "%" : "Miễn phí"];
+    });
+    return el("section", { class: "sec" }, [el("h2", { text: "Phí khi bán" }), DT.plainTable({ head: ["Thời gian nắm giữ", "Phí bán"], rows: rows }),
+      el("p", { class: "note", style: { "margin-top": "8px" }, text: "Biểu phí theo Fmarket; mua qua nơi khác có thể khác. Phí này tách riêng với thuế 0,1% khi bán." })]);
+  }
+
   DT.views.funds = function () {
     return DT.load("funds").then(function (data) {
       var root = el("section", { class: "view" });
@@ -38,6 +61,7 @@
           ". Lợi nhuận đã trừ phí quản lý, chưa trừ phí mua bán và thuế. Quỹ mới thành lập có ít số liệu nên dễ trông đẹp hoặc xấu bất thường." : "" })
       ]));
       if (!data.rows.length) { root.appendChild(DT.emptyState("Chưa lấy được danh sách quỹ trong lượt cập nhật gần nhất.")); return root; }
+      var gt = groupTable(data.groups); if (gt) root.appendChild(gt);
       var st = { type: "ALL", q: "", age: 0 };
       var types = [["ALL", "Tất cả"]].concat(Object.keys(data.counts).map(function (k) { return [k, (TYPE[k] || k) + " (" + data.counts[k] + ")"]; }));
       var compareBox = el("div", { id: "fund-compare" });
@@ -49,11 +73,13 @@
             (!q || (r.code + " " + r.name + " " + r.manager).toLowerCase().indexOf(q) >= 0);
         });
       }
-      var table = DT.table({ rows: filtered(), sortKey: "c3", cols: [
+      var table = DT.table({ rows: filtered(), sortKey: "ytd", cols: [
         { key: "code", label: "Quỹ", align: "l", val: function (r) { return r.code; }, cell: function (r) {
           return el("span", {}, [el("a", { class: "sym", href: "#quy-mo-" + r.code, text: r.code }), r.stale ? el("span", { class: "tag warn", text: "NAV cũ", style: { "margin-left": "6px" } }) : null,
+            r.off ? el("span", { class: "tag warn", text: "Để trống", title: "NAV chưa cộng lợi nhuận đã chia, nên không tính được lợi nhuận từ NAV", style: { "margin-left": "6px" } }) : null,
             el("span", { class: "sub2", text: r.manager || r.name, title: r.name })]);
         } },
+        { key: "ytd", label: "Từ đầu năm", val: function (r) { return r.ret.YTD; }, cell: function (r) { return DT.delta(r.ret.YTD, 1, { arrow: false }); } },
         { key: "pick", label: "So sánh", cell: function (r) {
           var on = picked.some(function (p) { return p.code === r.code; });
           return el("input", { type: "checkbox", "aria-label": "So sánh " + r.code, checked: on, onchange: function (e) {
@@ -65,7 +91,6 @@
             drawCompare();
           } });
         } },
-        { key: "type", label: "Loại", align: "l", val: function (r) { return TYPE[r.type] || r.type; } },
         { key: "r1", label: "1 năm", val: function (r) { return r.ret["1Y"]; }, cell: function (r) { return DT.delta(r.ret["1Y"], 1, { arrow: false }); } },
         { key: "c3", label: "3 năm/năm", title: "Lợi nhuận kép bình quân mỗi năm trong 3 năm", val: function (r) { return r.cagr["3Y"]; }, cell: function (r) { return DT.delta(r.cagr["3Y"], 1, { arrow: false }); } },
         { key: "c5", label: "5 năm/năm", val: function (r) { return r.cagr["5Y"]; }, cell: function (r) { return DT.delta(r.cagr["5Y"], 1, { arrow: false }); } },
@@ -73,10 +98,12 @@
         { key: "mdd", label: "Sụt giảm sâu nhất", firstDir: "asc", val: function (r) { return r.mdd; }, cell: function (r) { return fmt.pct(r.mdd, 1, false); } },
         { key: "sh", label: "Sharpe 3 năm", title: "Lợi nhuận vượt lãi suất tiền gửi trên mỗi đơn vị biến động", val: function (r) { return r.sharpe_3y; }, cell: function (r) { return fmt.num(r.sharpe_3y, 2); } },
         { key: "fee", label: "Phí quản lý", firstDir: "asc", val: function (r) { return r.mgmt_fee; }, cell: function (r) { return r.mgmt_fee == null ? "—" : fmt.num(r.mgmt_fee, 2) + "%"; } },
+        { key: "type", label: "Loại", align: "l", val: function (r) { return TYPE[r.type] || r.type; } },
         { key: "age", label: "Tuổi (năm)", val: function (r) { return r.age_years; }, cell: function (r) { return fmt.num(r.age_years, 1); } }
       ] });
       var update = function () { table.update(filtered()); };
       var search = el("input", { id: "fund-q", type: "search", placeholder: "Mã quỹ, công ty quản lý", oninput: function () { st.q = search.value; update(); } });
+      if (gt) root.appendChild(el("h2", { text: "Từng quỹ", style: { margin: "30px 0 12px" } }));
       root.appendChild(el("div", { class: "controls" }, [
         DT.chips(types, st.type, function (v) { st.type = v; update(); }, "Loại quỹ"),
         DT.field("Tìm quỹ", search),
@@ -103,22 +130,25 @@
           row.manager ? el("span", { class: "tag", text: row.manager }) : null, row.inception ? el("span", { class: "small muted", text: "Thành lập " + fmt.date(row.inception) }) : null])]));
       root.appendChild(el("div", { class: "tiles" }, [
         DT.tile("NAV/chứng chỉ quỹ · " + fmt.date(row.nav_date), fmt.num(row.nav, 2)),
-        DT.tile("1 năm", fmt.pct(row.ret["1Y"])), DT.tile("3 năm, bình quân/năm", fmt.pct(row.cagr["3Y"])),
+        DT.tile("Từ đầu năm", fmt.pct(row.ret.YTD)), DT.tile("1 năm", fmt.pct(row.ret["1Y"])), DT.tile("3 năm, bình quân/năm", fmt.pct(row.cagr["3Y"])),
         DT.tile("5 năm, bình quân/năm", fmt.pct(row.cagr["5Y"])), DT.tile("Biến động 1 năm", fmt.pct(row.vol_1y, 1, false)),
         DT.tile("Sụt giảm sâu nhất", fmt.pct(row.mdd, 1, false), row.mdd_peak ? el("span", { class: "muted", text: fmt.date(row.mdd_peak) + " – " + fmt.date(row.mdd_trough) }) : null),
         DT.tile("Phí quản lý", row.mgmt_fee == null ? "—" : fmt.num(row.mgmt_fee, 2) + "%/năm")
       ]));
 
+      if (row.off) root.appendChild(el("p", { class: "note", text: "Quỹ này có lợi nhuận tính từ NAV lệch với số Fmarket công bố, thường vì quỹ đã chia lợi nhuận cho nhà đầu tư và NAV giảm tương ứng. Trang để trống các chỉ số lợi nhuận và rủi ro thay vì hiện con số sai." }));
       var st = { range: "ALL", vs: false }, chartBox = el("div");
       function draw() {
         var lastDay = full.t[full.t.length - 1], from = st.range === "ALL" ? full.t[0] : lastDay - Math.round(+st.range * 365.25);
         var s = slice(full, from), series;
         if (st.vs && vn.t.length) {
+          var start = Math.max(s.t[0], vn.t[0]);
+          s = slice(s, start);
           var b = slice(vn, s.t[0]);
           series = [{ name: row.code, color: 1, t: s.t, v: rebased(s).v }, { name: "VN-Index", color: "muted", t: b.t, v: rebased(b).v }];
         } else series = [{ name: row.code, color: 1, t: s.t, v: s.v }];
         chartBox.replaceChildren(DT.lineFigure({
-          title: st.vs ? row.code + " so với VN-Index" : "NAV mỗi chứng chỉ quỹ", sub: st.vs ? "Cả hai quy về 100 tại " + fmt.day(s.t[0]) : "Đồng, số liệu cuối tuần",
+          title: st.vs ? row.code + " so với VN-Index" : "NAV mỗi chứng chỉ quỹ", sub: st.vs ? "Cả hai quy về 100 tại " + fmt.day(s.t[0]) + ", ngày sớm nhất có đủ hai chuỗi" : "Đồng, số liệu cuối tuần",
           series: series, endLabels: st.vs, refLine: st.vs ? 100 : null,
           yFmt: function (v) { return fmt.num(v, 0); }, tipFmt: function (v) { return fmt.num(v, st.vs ? 1 : 2); },
           table: function () { return DT.monthlyTable(series, function (v) { return fmt.num(v, st.vs ? 1 : 2); }); }
@@ -127,11 +157,11 @@
       draw();
       root.appendChild(el("section", { class: "sec" }, [
         el("div", { class: "controls" }, [DT.chips([["1", "1 năm"], ["3", "3 năm"], ["5", "5 năm"], ["ALL", "Toàn bộ"]], st.range, function (v) { st.range = v; draw(); }, "Khoảng thời gian"),
-          el("label", { class: "check" }, [el("input", { type: "checkbox", id: "fund-vs", onchange: function (e) { st.vs = e.target.checked; draw(); } }), "So với VN-Index"])]),
+          !vn.t.length ? null : el("label", { class: "check" }, [el("input", { type: "checkbox", id: "fund-vs", onchange: function (e) { st.vs = e.target.checked; draw(); } }), "So với VN-Index"])]),
         chartBox]));
 
       var yrs = row.years || [];
-      if (yrs.length) {
+      if (yrs.length > 1) {
         root.appendChild(el("section", { class: "sec" }, [el("h2", { text: "Từng năm" }), DT.barFigure({
           title: "Lợi nhuận theo năm dương lịch", sub: yrs.some(function (y) { return y.partial; }) ? "* Năm chưa trọn" : "",
           cats: yrs.map(function (y) { return y.year + (y.partial ? "*" : ""); }), groups: [{ name: row.code, values: yrs.map(function (y) { return y.ret; }) }],
@@ -155,6 +185,7 @@
         if (det.holdings_date) sec.appendChild(el("p", { class: "note", style: { "margin-top": "8px" }, text: "Danh mục theo công bố gần nhất của quỹ, ngày " + fmt.date(det.holdings_date) + "." }));
         root.appendChild(sec);
       }
+      var sf = sellFees(det); if (sf) root.appendChild(sf);
       return root;
     });
   };

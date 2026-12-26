@@ -17,7 +17,7 @@ import sys
 import yaml
 from pathlib import Path
 
-from . import channels, compliance, crypto, demo, pipeline, realty, review, sitegen, stocks_live, validate, snapshot, weekly
+from . import channels, compliance, crypto, demo, funds_live, pipeline, realty, review, sitegen, stocks_live, validate, snapshot, weekly
 from .http import FetchError, Fetcher
 
 
@@ -90,6 +90,13 @@ def cmd_build(args) -> int:
             events, pages = review.events_pack(evs, hist, pk), [review.events_page(evs, hist, pk)]
             extra[review.STORE] = json.dumps(review.pack_rows(hist), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         extra[weekly.STORE] = json.dumps({"reports": store}, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    if args.funds and args.hide_demo and Path(args.funds).exists():
+        fp = json.loads(Path(args.funds).read_text(encoding="utf-8"))
+        bad = funds_live.check(fp)
+        if bad:
+            print("[dautu] BỎ QUA mục quỹ mở:", "; ".join(bad[:8]))
+        else:
+            funds_live.apply(packs, fp, hist)
     coins, ccfg = None, crypto.load(root)
     if ccfg and args.crypto and Path(args.crypto).exists():
         cp = json.loads(Path(args.crypto).read_text(encoding="utf-8"))
@@ -209,6 +216,30 @@ def cmd_stocks_fetch(args) -> int:
     return code
 
 
+def cmd_funds_fetch(args) -> int:
+    """NAV các quỹ mở từ Fmarket; không đạt thì dùng gói đang chạy trên website."""
+    now = pipeline.load_config(Path(args.root))["reference"].get("deposit_now") or {}
+    data, issues = funds_live.collect(Fetcher(budget_seconds=args.budget or None, min_interval=0.5))
+    for i in issues[:20]:
+        print(f"[dautu] lưu ý: {i}")
+    pack, code = funds_live.build(data, float(now.get("rate_12m") or 5.0) / 100.0), 0
+    errs = funds_live.check(pack)
+    if errs:
+        print("[dautu] quỹ mở KHÔNG ĐẠT: " + "; ".join(errs[:8]), file=sys.stderr)
+        pack = funds_live.previous(Fetcher(budget_seconds=60), args.base_url) if args.base_url else None
+        if not pack or funds_live.check(pack):
+            return 3
+        print(f"[dautu] dùng lại quỹ mở của bản đang chạy, NAV ngày {pack['funds']['asof']}")
+        code = 4
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(pack, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    fu = pack["funds"]
+    print(f"[dautu] quỹ mở: {len(fu['rows'])}/{fu['listed']} quỹ, NAV ngày {fu['asof']}, bỏ {fu['dropped']} điểm lỗi, "
+          f"để trống {', '.join(r['code'] for r in fu['rows'] if r['off']) or 'không quỹ nào'} → {out}")
+    return code
+
+
 def cmd_crypto_fetch(args) -> int:
     """Giá đóng cửa ngày của các đồng trong config/crypto.yaml; không đạt thì dùng gói đang chạy trên website."""
     cfg = crypto.load(Path(args.root))
@@ -283,6 +314,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--stocks", help="tệp JSON do stocks-fetch tạo: đưa danh mục cổ phiếu thật vào bản dựng (dùng kèm --hide-demo)")
     b.add_argument("--weekly", help="tệp JSON do lệnh weekly tạo: đưa các bài tổng kết tuần vào bản dựng")
     b.add_argument("--crypto", help="tệp JSON do crypto-fetch tạo: đưa mục Crypto vào bản dựng")
+    b.add_argument("--funds", help="tệp JSON do funds-fetch tạo: mở mục Quỹ mở bằng số liệu thật (dùng kèm --hide-demo)")
     b.add_argument("--standalone", action="store_true",
                    help="chỉ dựng ứng dụng một trang (index.html + assets + data), dùng khi xuất bản làm Artifact")
     b.add_argument("--no-repo-link", action="store_true", help="bỏ liên kết “Mã nguồn” ở chân trang")
@@ -310,6 +342,12 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument("--budget", type=float, default=300, help="số giây tối đa cho việc gọi mạng")
     st.add_argument("--base-url", help="URL website đang chạy: lấy lại danh mục cũ khi lượt mới không đạt")
     st.set_defaults(fn=cmd_stocks_fetch)
+    fn = sub.add_parser("funds-fetch", help="lấy NAV các quỹ mở từ Fmarket, ghi ra tệp JSON cho bước build --funds")
+    fn.add_argument("--root", default=str(pipeline.ROOT))
+    fn.add_argument("--out", default="build/funds_pack.json")
+    fn.add_argument("--budget", type=float, default=240, help="số giây tối đa cho việc gọi mạng")
+    fn.add_argument("--base-url", help="URL website đang chạy: lấy lại gói cũ khi lượt mới không đạt")
+    fn.set_defaults(fn=cmd_funds_fetch)
     cr = sub.add_parser("crypto-fetch", help="lấy giá đóng cửa ngày của các đồng trong config/crypto.yaml, ghi ra tệp JSON cho bước build --crypto")
     cr.add_argument("--root", default=str(pipeline.ROOT))
     cr.add_argument("--out", default="build/crypto_pack.json")

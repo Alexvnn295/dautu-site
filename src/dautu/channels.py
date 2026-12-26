@@ -87,7 +87,7 @@ def measure(points: list[tuple[str, float]]) -> dict:
             "vol": pstdev(rets) * math.sqrt(per) if len(rets) > 100 else None, "drop": worst}
 
 
-def references(d: dict, hist: list[dict] | None, coins: dict | None, spot: dict | None) -> list[dict]:
+def references(d: dict, hist: list[dict] | None, coins: dict | None, spot: dict | None, funds: dict | None = None) -> list[dict]:
     """Bảng số tham chiếu. Thiếu dữ liệu cho dòng nào thì bỏ dòng đó."""
     out = []
     for r in d["references"]:
@@ -101,6 +101,11 @@ def references(d: dict, hist: list[dict] | None, coins: dict | None, spot: dict 
                 end = date.fromisoformat(coins["asof"])
                 lo = f"{end.year - 2}-12-30"
                 row = measure([x for x in (((end - timedelta(days=len(v) - 1 - i)).isoformat(), p) for i, p in enumerate(v)) if x[0] >= lo])
+        elif r.get("auto") == "funds":
+            g = next((x for x in ((funds or {}).get("groups") or {}).get("kinds", []) if x["type"] == r["kind"]), None)
+            if g:
+                row = {"asof": funds["asof"], "prev": g["prev"], "ytd": g["ytd"]}
+                rec["note"] = f"trung vị {g['n']} quỹ đang hoạt động"
         elif r.get("base") and spot and (spot.get(r["now"]) or {}).get("sell") and spot[r["now"]].get("date"):
             s, b = spot[r["now"]], {int(k): v for k, v in r["base"].items()}
             y = int(str(s["date"])[:4])
@@ -248,9 +253,10 @@ def _hub(d: dict, have: set[str]) -> str:
     return "\n".join(out)
 
 
-def item(d: dict, have: set[str], static: dict[str, str], *, hist: list[dict] | None = None, coins: dict | None = None, spot: dict | None = None, articles: list[dict] | None = None) -> dict:
+def item(d: dict, have: set[str], static: dict[str, str], *, hist: list[dict] | None = None, coins: dict | None = None, spot: dict | None = None, articles: list[dict] | None = None,
+         funds: dict | None = None) -> dict:
     """``static``: đường dẫn trong ứng dụng → tệp tĩnh tương ứng, dùng khi kết xuất trang cho công cụ tìm kiếm."""
-    arts, refs = articles or [], references(d, hist, coins, spot)
+    arts, refs = articles or [], references(d, hist, coins, spot, funds)
     pages = [{"slug": x["slug"], "title": x["title"], "summary": x["summary"], "updated": str(x["updated"]), "html": _render(d, x, refs, arts)} for x in d["pages"]]
     hub = {"slug": HUB, "title": d["hub"]["title"], "summary": d["hub"]["summary"], "updated": str(d["updated"]), "html": _hub(d, have)}
     files = {**{p["slug"]: f"{p['slug']}.html" for p in pages}, **static}
