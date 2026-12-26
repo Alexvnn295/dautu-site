@@ -74,7 +74,7 @@ def cmd_build(args) -> int:
                 print("[dautu] BỎ QUA danh mục cổ phiếu:", "; ".join(bad[:8]))
             else:
                 extra = stocks_live.apply(packs, pack)
-    reports, events, pages = [], [], []
+    reports, events, pages, hist = [], [], [], []
     if args.weekly and Path(args.weekly).exists():
         got = json.loads(Path(args.weekly).read_text(encoding="utf-8"))
         store, hist = got["reports"], review.merge(review.unpack_rows(got["history"])) if got.get("history") else []
@@ -99,7 +99,7 @@ def cmd_build(args) -> int:
         else:
             coins = crypto.item(ccfg, cp)
             extra[crypto.STORE] = coins["store"]
-    stats = sitegen.build_site(packs, cfg, root, out, extra, reports, events, pages, realty.load(root), coins, channels.load(root))
+    stats = sitegen.build_site(packs, cfg, root, out, extra, reports, events, pages, realty.load(root), coins, channels.load(root), hist)
     hits = compliance.scan_dir(out)
     links = sitegen.check_links(out)
     for h in hits:

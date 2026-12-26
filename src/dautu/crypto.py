@@ -22,6 +22,7 @@ BINANCE = "https://data-api.binance.vision/api/v3/klines"
 COINBASE = "https://api.exchange.coinbase.com"
 GECKO = "https://api.coingecko.com/api/v3"
 DAYS, EPOCH = 1000, date(1970, 1, 1)
+REFS = ("PAXG",)                    # PAXG: token bảo chứng bằng vàng, dùng đo giá vàng thế giới theo ngày
 GROUPS = ("Thanh toán", "Nền tảng", "Ứng dụng")
 SECTIONS = (("tong-quan-crypto", "Tổng quan"), ("bang-gia-crypto", "Bảng giá"), ("bieu-do-crypto", "Biểu đồ"), ("su-kien-crypto", "Sự kiện"),
             ("phap-ly-crypto", "Pháp lý Việt Nam"), ("rui-ro-crypto", "Rủi ro"), ("cong-cu-crypto", "Công cụ"))
@@ -121,7 +122,18 @@ def collect(cfg: dict, f: Fetcher, now: datetime | None = None) -> tuple[dict, l
         except (KeyError, TypeError, ValueError):
             pass
         series[s] = [float(f"{x:.6g}") for x in px]
-    pack = {"asof": iso(end), "source": " và ".join(sorted(used)), "series": series, "turnover": turn, "caps": {}, "global": None}
+    ref = {}
+    for s in REFS:                                                               # chuỗi tham chiếu cho trang so sánh kênh, không nằm trong bảng crypto
+        try:
+            px = _solid(parse_binance(f.request("crypto_binance", BINANCE, params={"symbol": f"{s}USDT", "interval": "1d", "limit": DAYS}), today)[0], end)
+            st = (spot.get(f"{s}-USD") or {}).get("stats_24hour")
+            if px and (not st or float(st["low"]) * 0.95 <= px[-1] <= float(st["high"]) * 1.05):
+                ref[s] = [float(f"{x:.6g}") for x in px]
+            else:
+                issues.append(f"{s}: chuỗi tham chiếu thiếu hoặc lệch, bỏ")
+        except (FetchError, ValueError, IndexError, TypeError, KeyError) as e:
+            issues.append(f"{s}: không lấy được chuỗi tham chiếu ({e})")
+    pack = {"asof": iso(end), "source": " và ".join(sorted(used)), "series": series, "turnover": turn, "caps": {}, "global": None, "ref": ref}
     try:
         ids = {c["coingecko"]: c["symbol"] for c in cfg["coins"]}
         for r in f.request("crypto_gecko", f"{GECKO}/coins/markets", params={"vs_currency": "usd", "ids": ",".join(ids), "per_page": 100}):
@@ -141,7 +153,7 @@ def check(pack: dict | None, cfg: dict) -> list[str]:
     e, S = [], pack["series"]
     if len(S) < 0.7 * len(cfg["coins"]) or not {"BTC", "ETH"} <= set(S):
         e.append(f"chỉ có {len(S)}/{len(cfg['coins'])} đồng hoặc thiếu BTC/ETH")
-    for s, v in S.items():
+    for s, v in [*S.items(), *(pack.get("ref") or {}).items()]:
         if len(v) < 400 or any(not isinstance(x, (int, float)) or not math.isfinite(x) or x <= 0 for x in v):
             e.append(f"{s}: chuỗi ngắn hoặc có giá không hợp lệ")
         elif any(not 0.2 < b / a < 5 for a, b in zip(v, v[1:])):
@@ -304,4 +316,5 @@ def item(cfg: dict, pack: dict) -> dict:
     btc = next(r for r in rs if r["symbol"] == "BTC")
     return {"page": page, "data": {**page, "asof": pack["asof"], "source": pack["source"], "rows": rs, "months": months(pack), "start": {s: day(date.fromisoformat(pack["asof"])) - len(v) + 1 for s, v in pack["series"].items()}},
             "meta": {"asof": pack["asof"], "summary": page["summary"], "tiles": tiles(pack, rs), "btc": {"price": btc["price"], "chg": btc["ret"]["1D"]}},
+            "pack": pack,
             "store": json.dumps(pack, ensure_ascii=False, separators=(",", ":"), allow_nan=False)}

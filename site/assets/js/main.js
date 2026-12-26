@@ -20,7 +20,7 @@
     if (h === "danh-gia-thi-truong") return ["weekly", null];
     if (h === "tong-ket-tuan") return ["weekly", "tuan"];                          // đường dẫn cũ
     if (h === "bat-dong-san") return ["realty", null];
-    if (["kenh", "tiet-kiem", "chung-khoan", "bao-hiem-huu-tri", "kinh-doanh", "ngoai-hoi"].indexOf(h) >= 0) return ["groups", h];
+    if (["kenh", "so-sanh-kenh", "tiet-kiem", "chung-khoan", "bao-hiem-huu-tri", "kinh-doanh", "ngoai-hoi"].indexOf(h) >= 0) return ["groups", h];
     if (h === "crypto") return ["crypto", null];
     if (h === "su-kien") return ["weekly", "su-kien"];
     if (h.indexOf("danh-gia-thi-truong-") === 0) return ["weekly", h.slice(20)];

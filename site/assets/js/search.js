@@ -8,6 +8,7 @@
     ["danh-gia-thi-truong", "Đánh giá thị trường", "bai danh gia tuan thang quy nam tong ket nhan lai thi truong weekly", "weekly"],
     ["bat-dong-san", "Bất động sản", "nha dat can ho chung cu gia nha vay mua nha lai suat cho thue khu cong nghiep dia oc", "realty"],
     ["kenh", "Sáu nhóm kênh đầu tư", "kenh dau tu so sanh cac kenh danh muc dau tu vao dau", "groups"],
+    ["so-sanh-kenh", "So sánh nhiều kênh đầu tư", "cong cu danh gia so sanh phan bo ty trong uu tien gia dinh rui ro", "groups"],
     ["tiet-kiem", "Tiết kiệm và chứng chỉ tiền gửi", "gui tiet kiem lai suat ngan hang chung chi tien gui bao hiem tien gui", "groups"],
     ["chung-khoan", "Chứng khoán và chứng chỉ quỹ", "co phieu quy mo etf chung chi quy", "groups"],
     ["bao-hiem-huu-tri", "Bảo hiểm liên kết đầu tư và quỹ hưu trí", "bao hiem nhan tho lien ket don vi lien ket chung huu tri huu bo sung", "groups"],

@@ -108,6 +108,7 @@
       var hasHist = r[0].channels && r[0].channels.length;
       root.appendChild(el("header", {}, [el("h1", { text: "Công cụ tính" }),
         el("p", { class: "lede", text: (hasHist ? "Bốn" : "Ba") + " phép tính hay dùng khi lên kế hoạch tiền bạc. Mọi tính toán chạy ngay trên trình duyệt của bạn, không gửi số liệu đi đâu." })]));
+      if (!DT.isHidden("groups")) root.appendChild(el("p", { class: "ch-links prose" }, [["so-sanh-kenh", "So sánh nhiều kênh"], ["bat-dong-san", "Vay mua nhà, cho thuê", "realty"], ["tiet-kiem", "Lãi tiết kiệm"], ["bao-hiem-huu-tri", "Phí bảo hiểm"], ["kinh-doanh", "Điểm hòa vốn"], ["ngoai-hoi", "Đòn bẩy"], ["crypto", "Chịu rủi ro crypto", "crypto"]].filter(function (x) { return !x[2] || !DT.isHidden(x[2]); }).map(function (x) { return el("a", { href: "#" + x[0], text: x[1] }); })));
       [compound(), hasHist ? dcaTool(r[0]) : null, trade(r[1]), goal()].forEach(function (s) { if (s) root.appendChild(s); });
       var aff = DT.affiliateBox("tools"); if (aff) root.appendChild(aff);
       return root;

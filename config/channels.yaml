@@ -23,6 +23,13 @@ sources:
   fx: {name: "Luật sư X", url: "https://luatsux.vn/choi-forex-o-viet-nam-co-bi-phat-tu-theo-quy-dinh-phap-luat-khong/"}
   fxgov: {name: "Báo Chính phủ, qua Báo Mới", url: "https://baomoi.com/cac-muc-phat-vi-pham-hanh-chinh-trong-hoat-dong-ngoai-hoi-co-hieu-luc-tu-thang-2-2026-c54151057.epi"}
   sgt: {name: "Thời báo Kinh tế Sài Gòn", url: "https://thesaigontimes.vn/saigontimes/nha-dau-tu-nop-thue-01-tinh-tren-gia-chuyen-nhuong-tai-san-ma-hoa/"}
+  bds: {name: "Batdongsan.com.vn", url: "https://wiki.batdongsan.com.vn/tin-tuc/thi-truong-bat-dong-san-quy-32026-gia-ha-nhiet-chung-cu-tiep-tuc-dan-dat-nhu-cau-857618"}
+  sjc24: {name: "Báo Lâm Đồng", url: "https://baolamdong.vn/gia-vang-hom-nay-31-12-vang-mieng-vang-nhan-va-vang-the-gioi-luc-9h30-414908.html"}
+  sjc25: {name: "VnEconomy, giá vàng", url: "https://vneconomy.vn/chenh-lech-gia-mua-va-ban-vang-sjc-gan-70-trieu-dongluong-trong-mot-nam.htm"}
+  usd25: {name: "VnEconomy, tỷ giá", url: "https://vneconomy.vn/gia-vang-giu-moc-4300-usdoz-khi-ket-thuc-nam-2025.htm"}
+  dep26: {name: "DNSE", url: "https://www.dnse.com.vn/senses/tin-tuc/lai-suat-ngan-hang-hom-nay-712026-big4-tang-manh-ky-han-ngan-len-toi-5nam-35178397"}
+  cbre4: {name: "CBRE, qua CafeF", url: "https://cafef.vn/gia-chung-cu-moi-ha-noi-dien-bien-la-188260115070114045.chn"}
+  cbre3: {name: "CBRE, qua Tiền Phong", url: "https://tienphong.vn/gia-binh-quan-can-ho-thu-cap-ha-noi-tphcm-giam-ve-60-trieum2-post1898829.tpo"}
 hub:
   title: "Sáu nhóm kênh đầu tư"
   summary: "Mỗi kênh trả lời một nhu cầu khác nhau: giữ tiền, tạo dòng tiền, hay chấp nhận dao động để tăng trưởng. Trang đặt sáu nhóm lên cùng một khung để bạn so trước khi chọn."
@@ -40,6 +47,40 @@ hub:
     - ["Tiền sinh lời đến từ đâu?", "Lãi, tiền thuê, lợi nhuận doanh nghiệp là nguồn thật. Nếu câu trả lời chỉ là người sau trả giá cao hơn, rủi ro nằm ở người cuối cùng."]
     - ["Ai giữ tiền và ai chịu trách nhiệm?", "Kiểm tra giấy phép của tổ chức, tên trên hợp đồng và đường tiền chuyển."]
     - ["Tổng phí và thuế là bao nhiêu?", "Tính trên cả vòng đời khoản đầu tư, gồm phí mua, phí giữ, phí thoát và thuế."]
+# ---- So sánh nhiều kênh (#so-sanh-kenh) và phần đánh giá ở cuối mỗi trang nhóm
+criteria:
+  - {key: safe, name: "Giữ được vốn", hint: "5 = gần như không mất gốc, 1 = có thể mất hết"}
+  - {key: exit, name: "Dễ lấy tiền ra", hint: "5 = trong ngày, 1 = nhiều tháng hoặc lỗ nặng khi rút sớm"}
+  - {key: cash, name: "Có dòng tiền đều", hint: "5 = đều và chắc, 1 = không có"}
+  - {key: grow, name: "Khả năng tăng trưởng", hint: "5 = có thể tăng nhiều lần, 1 = chỉ bằng lãi suất; không nói lên xác suất"}
+  - {key: ease, name: "Ít tốn công", hint: "5 = gần như không phải theo dõi, 1 = làm việc hằng ngày"}
+  - {key: legal, name: "Pháp lý rõ", hint: "5 = khung đầy đủ và có bảo vệ, 1 = chưa được cấp phép"}
+channels:                                # điểm 1–5 do người soạn chấm theo thang ở criteria; years: thời gian tối thiểu thường cần (năm); min: vốn khởi điểm (triệu đồng)
+                                         # model: số ví dụ cho công cụ so theo giả định, %: in = phí khi mua, hold = phí mỗi năm, yield = dòng tiền mỗi năm, out = phí và thuế khi bán
+                                         # past: khóa trong references để lấy mức tăng bình quân hai năm gần nhất
+                                         # drop: mức giảm xấu tham chiếu, % (số) hoặc {ref: khóa trong references} để lấy nhịp giảm sâu nhất đo được
+  - {key: tiet-kiem, page: tiet-kiem, cls: "Tiền gửi", name: "Tiền gửi tiết kiệm", scores: [5, 4, 4, 1, 5, 5], years: 0, min: 1, why: "Biết trước lãi, có bảo hiểm tới 350 triệu đồng; đổi lại chỉ theo kịp lạm phát khi lãi suất cao.", model: {in: 0, hold: 0, yield: 0, out: 0}, drop: 0, drop_note: "không dao động"}
+  - {key: chung-chi, page: tiet-kiem, cls: "Tiền gửi", name: "Chứng chỉ tiền gửi", scores: [5, 2, 4, 1, 5, 5], years: 0.5, min: 10, why: "Lãi nhỉnh hơn sổ tiết kiệm, đa số không cho rút trước hạn.", model: {in: 0, hold: 0, yield: 0, out: 0}, drop: 0, drop_note: "không dao động, nhưng chuyển nhượng sớm có thể mất lãi"}
+  - {key: vang, page: null, cls: "Vàng", name: "Vàng miếng", scores: [3, 5, 1, 3, 4, 4], past: sjc, years: 3, min: 14, why: "Bán được trong ngày, có giai đoạn đi khác hướng cổ phiếu; không sinh lãi và lỗ ngay khoản chênh mua bán.", model: {in: 0, hold: 0, yield: 0, out: 3}, drop: {ref: gold}, drop_note: "vàng thế giới tính bằng USD"}
+  - {key: co-phieu, page: chung-khoan, cls: "Cổ phiếu", name: "Cổ phiếu tự chọn", scores: [2, 4, 2, 4, 1, 4], past: vnindex, years: 3, min: 1, why: "Mua bán nhanh, có thể tăng mạnh; một doanh nghiệp gặp sự cố là mất phần lớn khoản đó.", model: {in: 0.15, hold: 0, yield: 0, out: 0.25}, drop: {ref: vnindex}, drop_note: "nhịp giảm của VN-Index, từng mã thường sâu hơn"}
+  - {key: quy-mo, page: chung-khoan, cls: "Quỹ mở", name: "Quỹ mở, ETF cổ phiếu", scores: [2, 4, 1, 4, 4, 4], past: vnindex, years: 3, min: 0.1, why: "Phân tán sẵn, ít tốn công; vẫn giảm cùng thị trường và trả phí quản lý hằng năm.", model: {in: 0, hold: 1.5, yield: 0, out: 0.1}, drop: {ref: vnindex}, drop_note: "nhịp giảm của VN-Index"}
+  - {key: can-ho, page: bat-dong-san, cls: "Bất động sản", name: "Nhà, căn hộ cho thuê", scores: [3, 1, 3, 3, 2, 4], years: 5, min: 1500, why: "Có tiền thuê và quyền sở hữu rõ; vốn lớn, bán lâu, tiền thuê ròng đang thấp hơn lãi tiền gửi.", model: {in: 1, hold: 0.5, yield: 2.4, out: 3}, drop: 15, drop_note: "giá rao căn hộ thứ cấp Hà Nội giảm từ đầu năm đến tháng 9/2026", drop_source: bds}
+  - {key: dat-nen, page: bat-dong-san, cls: "Bất động sản", name: "Đất nền", scores: [2, 1, 1, 4, 2, 2], years: 5, min: 1000, why: "Giá có thể tăng mạnh theo hạ tầng; không có dòng tiền, khó bán khi thị trường trầm và rủi ro pháp lý cao.", model: {in: 1, hold: 0, yield: 0, out: 3}, drop: 10, drop_note: "giá rao đất nền Hà Nội chỉ trong quý III/2026", drop_source: bds}
+  - {key: bao-hiem, page: bao-hiem-huu-tri, cls: "Bảo hiểm và hưu trí", name: "Bảo hiểm liên kết đầu tư", scores: [2, 1, 1, 2, 4, 4], years: 10, min: 10, why: "Giá trị chính là bảo vệ rủi ro; phần đầu tư chịu nhiều lớp phí và lỗ nặng khi hủy sớm."}
+  - {key: huu-tri, page: bao-hiem-huu-tri, cls: "Bảo hiểm và hưu trí", name: "Quỹ hưu trí bổ sung", scores: [3, 1, 1, 3, 5, 4], years: 10, min: 0.1, why: "Có ưu đãi thuế, tự động tích lũy; tiền khóa dài hạn và chỉ tham gia qua công ty."}
+  - {key: kinh-doanh, page: kinh-doanh, cls: "Kinh doanh", name: "Kinh doanh riêng", scores: [1, 1, 4, 5, 1, 4], years: 3, min: 50, why: "Trần lợi nhuận cao nhất và bạn kiểm soát được; đổi bằng thời gian, có thể mất hết vốn."}
+  - {key: crypto, page: crypto, cls: "Crypto", name: "Crypto", scores: [1, 4, 1, 5, 3, 1], past: btc, years: 3, min: 0.5, why: "Mua bán suốt ngày đêm, tăng giảm nhiều lần; chưa có sàn trong nước được cấp phép.", model: {in: 0.1, hold: 0, yield: 0, out: 0.2}, drop: {ref: btc}, drop_note: "nhịp giảm của Bitcoin, đồng nhỏ thường sâu hơn"}
+  - {key: forex, page: ngoai-hoi, cls: "Ngoại tệ", name: "Forex có đòn bẩy", scores: [1, 2, 1, 2, 1, 1], years: 0, min: 1, why: "Đòn bẩy xóa vốn chỉ với biến động nhỏ; chưa sàn nào được cấp phép, rút tiền không được bảo vệ."}
+references:                              # auto: tính ở mỗi lần dựng. base = giá bán ra cuối từng năm, đầu năm mới phải thêm năm vừa khép (thiếu thì dòng tự ẩn); ret = % cả năm nhập tay
+  - {key: vnindex, name: "VN-Index", auto: history, col: vnindex, page: chung-khoan}
+  - {key: vn30, name: "VN30", auto: history, col: vn30, page: chung-khoan}
+  - {key: gold, name: "Vàng thế giới (USD)", auto: coin, symbol: PAXG, page: vang, note: "đo qua PAXG, đồng token bảo chứng bằng vàng"}
+  - {key: sjc, name: "Vàng miếng SJC, giá bán ra", now: gold, base: {2024: 84200000, 2025: 153000000}, page: vang, sources: [sjc24, sjc25]}
+  - {key: usd, name: "USD Vietcombank, giá bán ra", now: usd, base: {2025: 26377}, page: ngoai-hoi, sources: [usd25]}
+  - {key: btc, name: "Bitcoin (USD)", auto: coin, symbol: BTC, page: crypto}
+  - {key: eth, name: "Ethereum (USD)", auto: coin, symbol: ETH, page: crypto}
+  - {key: deposit, name: "Gửi 12 tháng tại Vietcombank từ đầu năm", ret: {2026: 5.2}, page: tiet-kiem, sources: [dep26], note: "lãi nhận khi đáo hạn, không phải thay đổi giá"}
+  - {key: hanoi, name: "Căn hộ thứ cấp Hà Nội, CBRE", ret: {2026: -3.2}, page: bat-dong-san, sources: [cbre4, cbre3], note: "62 xuống 60 triệu đồng/m², từ quý IV/2025 đến quý III/2026"}
 rates:                                   # lãi suất trực tuyến niêm yết, %/năm: 3, 6, 9, 12, 18 tháng; null = nguồn không có
   date: "2026-12-26"
   source: cafef
@@ -78,7 +119,18 @@ rates:                                   # lãi suất trực tuyến niêm yế
     Eximbank: [4.7, 4.9, 4.9, 4.8, 4.8]
     HDBank: [4.3, 4.5, 4.3, 4.8, 5.1]
     SeABank: [3.95, 4.15, 4.35, 4.5, 4.75]
-pages:                                   # khối: points | table | qa | policy | slot (công cụ ở trình duyệt)
+pages:                                   # khối: scores | refs (bảng tự dựng)
+  - slug: so-sanh-kenh
+    title: "So sánh nhiều kênh đầu tư"
+    summary: "Đặt 12 kênh cạnh nhau, chỉnh theo ưu tiên và giả định của bạn, rồi lưu thành tỷ trọng mục tiêu trong danh mục."
+    updated: "2026-12-27"
+    tiles: none
+    blocks:
+      - {slot: fit, title: "Theo ưu tiên của bạn", id: uu-tien}
+      - {slot: mix, title: "Theo giả định của bạn", id: gia-dinh}
+      - {refs: true, title: "Số liệu tham chiếu", id: tham-chieu, text: "Số đo được trong quá khứ, để kiểm tra xem giả định bạn nhập có xa thực tế không. Hai năm là quãng ngắn, một năm rất tốt hoặc rất xấu không nói trước năm sau."}
+      - {scores: true, title: "Bảng chấm điểm", id: bang-diem, text: "Điểm do người soạn chấm cho từng nhóm theo thang công khai dưới bảng, không chấm sản phẩm cụ thể. Điểm cao ở một cột không có nghĩa là kênh tốt hơn, mà là hợp hơn với ưu tiên đó."}
+  # khối: points | table | qa | policy | slot (công cụ ở trình duyệt)
   - slug: tiet-kiem
     title: "Gửi tiết kiệm và chứng chỉ tiền gửi"
     summary: "Lãi suất trực tuyến 34 ngân hàng, chứng chỉ tiền gửi khác sổ tiết kiệm ở đâu và phần tiền nào được bảo hiểm."

@@ -546,7 +546,7 @@ def test_portfolio_works_when_storage_is_blocked(make_session):
 def test_knowledge_list_and_article(session, data):
     page = session.open("kien-thuc")
     links = page.locator("#app .alist a")
-    assert links.count() == len(data["knowledge"]["articles"]) == 12
+    assert links.count() == len(data["knowledge"]["articles"]) == 29
     links.nth(1).click(); session.settle()
     art = data["knowledge"]["articles"][1]
     assert session.text("#app h1") == art["title"] and page.url.endswith("#bai-" + art["slug"])
@@ -617,7 +617,7 @@ def test_javascript_disabled_still_shows_content(make_session):
     s = make_session(java_script_enabled=False)
     s.page.goto(f"{s.base}/index.html")
     text = s.page.locator("main").inner_text()
-    assert "Trang cần bật JavaScript" in text and "Lãi kép là gì" in text and s.page.locator("main .alist a").count() == 24
+    assert "Trang cần bật JavaScript" in text and "Lãi kép là gì" in text and s.page.locator("main .alist a").count() == 42
 
 
 # ---------------------------------------------------------------- sự cố và an toàn
@@ -864,6 +864,24 @@ def test_preview_build_shows_only_real_numbers(browser, tmp_path):
                 assert s.text("#app h1") == "Mục này mở khi có dữ liệu thật"
             s.go("cong-cu")
             assert "Ba phép tính" in s.text("#app .lede")
+            # So sánh nhiều kênh: đổi ưu tiên đổi thứ tự, lưu tỷ trọng sang danh mục, danh mục nhận nhóm mới
+            s.go("so-sanh-kenh")
+            order = lambda: [x.split("\n")[0] for x in page.locator("#fit-out li").all_inner_texts()]
+            before = order()
+            assert len(before) == 12
+            for k in ("safe", "exit", "cash", "ease", "legal"):
+                page.fill(f"#ft-{k}", "0")
+            page.fill("#ft-years", "10"); page.fill("#ft-money", "5000")
+            assert order()[0] in ("Kinh doanh riêng", "Crypto") and order() != before
+            assert "Ngang nhau" in s.text("#mx-tiles") and page.locator("#mx-table tbody tr").count() == 4
+            page.fill('[data-k="tiet-kiem-share"]', "50")
+            assert page.locator("#mx-save").is_disabled()
+            page.fill('[data-k="can-ho-share"]', "15"); page.click("#mx-save"); page.click("#gia-dinh a[href='#danh-muc']"); s.settle()
+            assert page.locator("#pf-t-3").input_value() == "50" and page.locator("#pf-t-5").input_value() == "15"
+            page.locator("#pf-quick button", has_text="Bất động sản").click()
+            r = page.locator("#app .boxed tbody tr").last
+            r.locator('[data-k="price"]').fill("3000000000"); r.locator('[data-k="debt"]').fill("1000000000")
+            assert "2,00 tỷ" in s.text("#pf-tiles") and "450 triệu" in s.text("#pf-health")
             s.go("danh-muc")
             assert page.locator("#app h1").is_visible()
             assert s.problems == []

@@ -26,7 +26,7 @@ test("Binance từ chối thì dùng Coinbase, bỏ đồng trùng mã lệch gi
   assert.equal((await W.build(0, close, async () => { throw new Error("x"); })).out, null);
 });
 function load(...names) {
-  const DT = { views: {}, fmt: {}, el: () => ({}), F: {}, meta: null };
+  const DT = { views: {}, fmt: {}, el: () => ({}), F: {}, meta: null, store: { get: () => null, set: () => true } };
   const ctx = vm.createContext({ window: { DT }, document: {}, Intl, Math, Object, Array });
   for (const n of names) vm.runInContext(fs.readFileSync(path.join(root, "site/assets/js", n), "utf8"), ctx);
   return DT;
@@ -49,4 +49,15 @@ test("công cụ ở trang nhóm: phí bảo hiểm, hòa vốn, đòn bẩy", (
   assert.equal(DT.breakEven({ sales: 50, margin: 0.4, fixed: 45, capital: 300, cash: 150 }).payback, null);
   const l = DT.leverageLoss({ capital: 50, lev: 100, move: 0.005 });
   near(l.loss, 25); near(l.wipe, 0.01); near(DT.leverageLoss({ capital: 50, lev: 100, move: 0.05 }).loss, 50);
+});
+test("so sánh nhiều kênh: mức khớp, mức tăng cần có, sức chịu của danh mục", () => {
+  const DT = load("view-groups.js", "view-portfolio.js"), it = [{ key: "a", scores: [5, 1], years: 0, min: 1, cls: "A", drop: 0 }, { key: "b", scores: [1, 5], years: 5, min: 1, cls: "B", drop: 50 }];
+  DT.fmt.num = String; DT.fmt.money = String;
+  assert.deepEqual([...DT.fitChannels(it, [0, 1], { years: 10, money: 100 })].map((x) => x.c.key), ["b", "a"]);
+  assert.deepEqual([...DT.fitChannels(it, [0, 1], { years: 1, money: 100 })].map((x) => x.c.key), ["a", "b"]);          // không đủ thời gian: xếp cuối dù khớp hơn
+  assert.equal(DT.fitChannels(it, [0, 0], { years: 1, money: 1 }), null);
+  const m = { gain: 0.05, yield: 0.02, hold: 0.01, in: 0.01, out: 0.03 }, p = DT.channelPath(m, 3, 0.06);
+  near(p.end, 0.99 * 1.06 ** 3 * 0.97); near(DT.channelPath({ ...m, gain: p.need }, 3, 0.06).end, 1.06 ** 3); near(p.cagr, p.end ** (1 / 3) - 1);
+  const h = DT.portfolioHealth({ A: { value: 60, weight: 0.6 }, B: { value: 30, weight: 0.3 }, "Khác": { value: 10, weight: 0.1 } }, 100, it);
+  near(h.loss, 15); near(h.quick, 0.3); assert.equal(h.top.cls, "A"); assert.deepEqual([...h.unknown], ["Khác"]);
 });

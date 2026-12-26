@@ -1,0 +1,323 @@
+# Bài kiến thức theo từng kênh. group: tiet-kiem | chung-khoan | bat-dong-san | bao-hiem-huu-tri | kinh-doanh | ngoai-hoi | vang | phan-bo
+articles:
+  - slug: quy-du-phong
+    group: phan-bo
+    title: Quỹ dự phòng trước, đầu tư sau
+    summary: Tiền cho chi tiêu gấp quyết định bạn có phải bán tài sản đúng lúc giá thấp hay không.
+    updated: "2026-12-27"
+    html: |
+      <p>Quỹ dự phòng là số tiền rút được trong một, hai ngày để lo mất việc, ốm đau, sửa nhà. Mức hay dùng là 3–6 tháng chi tiêu; người thu nhập thất thường hoặc có con nhỏ thường để 6–12 tháng.</p>
+      <h2>Vì sao phải có trước</h2>
+      <p>Gia đình chi 20 triệu mỗi tháng, không có dự phòng, và toàn bộ 300 triệu nằm trong cổ phiếu. Nếu mất việc đúng lúc thị trường giảm 30%, họ phải bán để sống. Khoản lỗ trên giấy thành lỗ thật. Có sẵn 120 triệu tiền gửi thì họ có 6 tháng để chờ.</p>
+      <h2>Để ở đâu</h2>
+      <ul>
+        <li>Một phần không kỳ hạn hoặc kỳ hạn 1 tháng, phần còn lại chia vài sổ kỳ hạn ngắn.</li>
+        <li>Không để trong cổ phiếu, vàng miếng, đất hay crypto: giá có thể thấp đúng lúc cần tiền.</li>
+        <li>Mục tiêu của khoản này là có mặt khi cần, không phải sinh lời cao.</li>
+      </ul>
+
+  - slug: phan-bo-giua-cac-kenh
+    group: phan-bo
+    title: Chia tiền giữa các kênh
+    summary: Tỷ trọng quyết định bạn mất bao nhiêu khi một kênh đi xuống. Chọn mã nào, căn nào chỉ là bước sau.
+    updated: "2026-12-27"
+    html: |
+      <p>Hai người cùng giữ một quỹ cổ phiếu giảm 40%. Người để 30% tài sản vào đó mất 12% tổng tài sản; người để 90% mất 36%. Cùng một quyết định chọn quỹ, kết quả khác nhau ba lần vì tỷ trọng.</p>
+      <h2>Ba bước chia</h2>
+      <ol>
+        <li><b>Chia theo thời gian cần tiền.</b> Dưới 1 năm: tiền gửi. Từ 1 đến 3 năm: phần lớn là tiền gửi, chứng chỉ tiền gửi. Trên 5 năm mới tính tới tài sản dao động mạnh hoặc khó bán.</li>
+        <li><b>Đặt mức mất tối đa.</b> Lấy nhịp giảm sâu của từng kênh nhân với tỷ trọng rồi cộng lại. Con số đó vượt mức bạn chịu được thì hạ tỷ trọng kênh dao động nhất.</li>
+        <li><b>Đặt giới hạn cho kênh rủi ro cao.</b> Với crypto, kinh doanh hay một mảnh đất, hãy giả định mất hết phần đó và xem cuộc sống có bị ảnh hưởng không.</li>
+      </ol>
+      <h2>Cân lại định kỳ</h2>
+      <p>Sau một năm, kênh tăng mạnh sẽ chiếm tỷ trọng lớn hơn dự định và kéo rủi ro lên theo. Nhiều người rà lại mỗi năm một lần, hoặc khi một nhóm lệch quá 5–10 điểm phần trăm. Trang <a href="#danh-muc">Danh mục của tôi</a> tính phần lệch này, còn trang <a href="#so-sanh-kenh">So sánh nhiều kênh</a> cho phép thử các tỷ trọng khác nhau.</p>
+      <p>Căn nhà đang ở không phải khoản đầu tư sinh dòng tiền. Khi tính tỷ trọng, nên xem cả hai cách: có và không có căn nhà đó.</p>
+
+  - slug: tiet-kiem-bac-thang
+    group: tiet-kiem
+    title: Gửi tiết kiệm bậc thang
+    summary: Chia tiền thành nhiều sổ đáo hạn lệch nhau để vừa có lãi kỳ hạn dài, vừa có tiền ra đều.
+    updated: "2026-12-27"
+    html: |
+      <p>Một sổ 12 tháng cho lãi cao hơn sổ 3 tháng, nhưng rút trước hạn thì hầu như mất lãi. Gửi 100 triệu, lãi 6%/năm, rút ở tháng thứ 11: phần lãi khoảng 5,5 triệu gần như không còn.</p>
+      <h2>Cách làm</h2>
+      <ol>
+        <li>Chia số tiền thành 4 phần bằng nhau, gửi kỳ hạn 3, 6, 9 và 12 tháng.</li>
+        <li>Sổ nào đáo hạn thì gửi lại kỳ hạn 12 tháng.</li>
+        <li>Sau một năm, cả bốn sổ đều hưởng lãi 12 tháng và cứ 3 tháng có một sổ đến hạn.</li>
+      </ol>
+      <p>Cần tiền gấp, bạn chỉ phá một sổ. Ba sổ còn lại vẫn giữ nguyên lãi.</p>
+      <h2>Chú ý</h2>
+      <ul>
+        <li>Lãi suất đang giảm thì sổ đáo hạn sẽ được gửi lại ở mức thấp hơn; đang tăng thì ngược lại. Bậc thang giúp bình quân hai tình huống, không giúp đoán đúng.</li>
+        <li>Từ ngày 13/7/2026, bảo hiểm tiền gửi trả tối đa <a href="https://baodautu.vn/nang-han-muc-tra-bao-hiem-tien-gui-toi-da-len-350-trieu-dong-tu-ngay-1372026-d645595.html" rel="noopener nofollow">350 triệu đồng</a> cho một người tại một ngân hàng, gồm cả lãi. Tổng các sổ cùng ngân hàng được cộng lại khi tính.</li>
+      </ul>
+
+  - slug: chung-chi-tien-gui
+    group: tiet-kiem
+    title: Chứng chỉ tiền gửi khác sổ tiết kiệm ở đâu
+    summary: Lãi cao hơn một chút, đổi lại khó lấy tiền ra trước hạn.
+    updated: "2026-12-27"
+    html: |
+      <p>Cả hai đều là tiền bạn cho ngân hàng vay có kỳ hạn. Khác biệt nằm ở quyền rút sớm.</p>
+      <table>
+        <tr><th></th><th>Sổ tiết kiệm</th><th>Chứng chỉ tiền gửi</th></tr>
+        <tr><td>Rút trước hạn</td><td>Được, mất phần lớn lãi</td><td>Thường không; phải chuyển nhượng hoặc cầm cố</td></tr>
+        <tr><td>Số tiền tối thiểu</td><td>Thấp</td><td>Thường cao hơn, có đợt từ 100 triệu đồng</td></tr>
+        <tr><td>Phát hành</td><td>Lúc nào cũng có</td><td>Theo từng đợt</td></tr>
+      </table>
+      <h2>Phần lãi thêm đáng bao nhiêu</h2>
+      <p>Với 200 triệu trong 6 tháng, chênh 8,9% và 6,1%/năm tương đương 2,8 triệu đồng. Đó là khoản ngân hàng trả để bạn cam kết không rút. Nếu có khả năng cần tiền trong 6 tháng đó, khoản này không bù được phiền phức.</p>
+      <h2>Đọc kỹ trước khi mua</h2>
+      <ul>
+        <li>Lãi cố định cả kỳ hay chỉ vài tháng đầu rồi thả nổi?</li>
+        <li>Mức “lên tới” áp dụng cho số tiền và kỳ hạn nào?</li>
+        <li>Người phát hành là ngân hàng hay công ty tài chính? Hỏi rõ sản phẩm có thuộc diện bảo hiểm tiền gửi không.</li>
+      </ul>
+
+  - slug: vang-mieng-chenh-lech
+    group: vang
+    title: Vàng miếng và khoản lỗ ngay khi mua
+    summary: Chênh lệch mua bán và mức chênh với giá thế giới là hai chi phí hay bị bỏ quên.
+    updated: "2026-12-27"
+    html: |
+      <p>Ngày 24/12/2026, vàng miếng SJC <a href="https://cafef.vn/gia-vang-mieng-vang-nhan-tron-ngay-25-12-tai-sjc-pnj-doji-bao-tin-manh-hai-va-bao-tin-minh-chau-188261225001812576.chn" rel="noopener nofollow">niêm yết</a> 131,5 triệu đồng chiều mua vào và 135,5 triệu đồng chiều bán ra. Mua xong bán lại ngay là mất 4 triệu mỗi lượng, gần 3%.</p>
+      <h2>Hai lớp chi phí</h2>
+      <ul>
+        <li><b>Chênh lệch mua bán.</b> Giá phải tăng hết khoản này bạn mới hòa vốn.</li>
+        <li><b>Chênh với giá thế giới.</b> Vàng trong nước thường đắt hơn giá thế giới quy đổi. Khoản chênh thu hẹp thì giá trong nước có thể giảm dù thế giới đứng yên.</li>
+      </ul>
+      <h2>Vai trò trong danh mục</h2>
+      <p>Vàng không trả lãi, không chia cổ tức. Lý do phổ biến để giữ là phân tán: vàng có giai đoạn đi khác hướng với cổ phiếu. Vàng cũng giảm mạnh được, nên không thay thế quỹ dự phòng.</p>
+      <p>Giữ vàng miếng còn cần chỗ cất an toàn và hóa đơn. Nơi mua lại thường trừ giá nếu vỉ bị rách hoặc không có giấy tờ.</p>
+
+  - slug: ky-quy-margin
+    group: chung-khoan
+    title: Vay ký quỹ nhân cả lãi lẫn lỗ
+    summary: Với tỷ lệ vay 1:1, thị trường giảm 20% là bạn mất 40% vốn, chưa kể lãi vay.
+    updated: "2026-12-27"
+    html: |
+      <p>Vay ký quỹ là dùng tiền của công ty chứng khoán để mua thêm cổ phiếu, thế chấp bằng chính cổ phiếu trong tài khoản.</p>
+      <h2>Ví dụ</h2>
+      <p>Vốn 100 triệu, vay thêm 100 triệu, mua 200 triệu cổ phiếu. Giá giảm 20%, danh mục còn 160 triệu. Trả nợ 100 triệu, bạn còn 60 triệu: mất 40%. Nếu lãi vay 12%/năm, mỗi năm trả thêm 12 triệu dù giá đi hướng nào.</p>
+      <h2>Lệnh gọi ký quỹ</h2>
+      <p>Khi tỷ lệ vốn của bạn xuống dưới ngưỡng, công ty yêu cầu nộp thêm tiền. Không nộp kịp, họ có quyền bán cổ phiếu. Việc này thường xảy ra trong phiên giảm mạnh, khi giá xấu nhất và khó khớp lệnh.</p>
+      <ul>
+        <li>Đợt nhiều tài khoản cùng bị bán làm giá giảm thêm và kéo theo tài khoản khác.</li>
+        <li>Không vay thì giá giảm sâu bạn vẫn có thể chờ. Có vay thì thời gian chờ do người khác quyết định.</li>
+      </ul>
+
+  - slug: chon-co-phieu-quy-hay-etf
+    group: chung-khoan
+    title: Tự chọn cổ phiếu, quỹ mở hay ETF
+    summary: Câu hỏi đầu tiên là bạn có bao nhiêu giờ mỗi tuần, không phải mã nào sẽ tăng.
+    updated: "2026-12-27"
+    html: |
+      <p>Ba cách đều đưa tiền vào doanh nghiệp. Khác nhau ở người ra quyết định và chi phí.</p>
+      <h2>Tự chọn cổ phiếu</h2>
+      <p>Cần đọc báo cáo tài chính mỗi quý và chấp nhận một mã có thể mất phần lớn giá trị. Giữ 3 mã thì một sự cố ở một doanh nghiệp ảnh hưởng tới một phần ba danh mục.</p>
+      <h2>Quỹ mở</h2>
+      <p>Người quản lý chọn mã thay bạn. Đổi lại là phí quản lý trừ hằng năm vào giá trị quỹ, dù quỹ lãi hay lỗ. Hãy so quỹ với chỉ số cùng kỳ nhiều năm, không so một năm đẹp nhất. Xem thêm <a href="#bai-nav-quy-mo">Quỹ mở và NAV</a>.</p>
+      <h2>ETF</h2>
+      <p>Bám một chỉ số, không cố thắng thị trường. Phí thường thấp hơn quỹ chủ động. Kết quả sẽ gần bằng chỉ số trừ phí, kể cả khi chỉ số giảm.</p>
+      <h2>Tự kiểm tra</h2>
+      <ul>
+        <li>Dưới 2 giờ mỗi tuần: khó theo sát từng doanh nghiệp.</li>
+        <li>Khoản tiền cần dùng trong 3 năm tới: cả ba cách đều có thể lỗ vào đúng lúc cần.</li>
+        <li>Mua quỹ rồi vẫn mua thêm các mã quỹ đang giữ: mức phân tán thực tế thấp hơn bạn tưởng.</li>
+      </ul>
+
+  - slug: mua-nha-de-cho-thue
+    group: bat-dong-san
+    title: Mua nhà để cho thuê, tính sao cho đúng
+    summary: Lấy tiền thuê 12 tháng chia giá nhà là chưa đủ. Phải trừ tháng trống, chi phí và so với tiền gửi.
+    updated: "2026-12-27"
+    html: |
+      <p>Căn hộ 4 tỷ cho thuê 12 triệu mỗi tháng. Tỷ suất gộp là 144 triệu chia 4 tỷ, tức 3,6%/năm. Giờ trừ một tháng trống khách và 10% chi phí sửa chữa, quản lý: còn 118,8 triệu, tức gần 3%/năm.</p>
+      <div class="formula">Tỷ suất ròng = Tiền thuê tháng × (12 − số tháng trống) × (1 − tỷ lệ chi phí) ÷ Giá mua</div>
+      <h2>So với tiền gửi</h2>
+      <p>Nếu tiền gửi 12 tháng khoảng 6%/năm, căn hộ này thiếu khoảng 3 điểm phần trăm. Người mua đang kỳ vọng giá nhà tăng ít nhất chừng đó mỗi năm, chưa kể thuế và phí khi mua bán. Kỳ vọng đó có thể đúng hoặc sai; điều quan trọng là biết mình đang đặt vào nó.</p>
+      <h2>Khi có vay</h2>
+      <p>Lãi vay cao hơn tỷ suất cho thuê thì tiền thuê không trả nổi lãi. Mỗi tháng bạn bù thêm tiền túi, và khoản bù này phải cộng vào giá vốn.</p>
+      <ul>
+        <li>Hỏi giá thuê thật từ người đang thuê trong cùng tòa nhà, không lấy giá rao.</li>
+        <li>Cộng nội thất, phí môi giới tìm khách, phí quản lý tòa nhà, thuế cho thuê nếu có.</li>
+      </ul>
+      <p>Công cụ “Tỷ suất cho thuê” ở trang <a href="#bat-dong-san">Bất động sản</a> làm phép tính này theo số của bạn.</p>
+
+  - slug: kiem-tra-phap-ly-nha-dat
+    group: bat-dong-san
+    title: Kiểm tra pháp lý trước khi đặt cọc
+    summary: Phần lớn vụ mất tiền nhà đất bắt đầu từ một tờ giấy chưa được kiểm tra trước khi cọc.
+    updated: "2026-12-27"
+    html: |
+      <h2>Nhà, đất đã có giấy chứng nhận</h2>
+      <ul>
+        <li>Xem bản gốc. Tên trên giấy phải trùng với người bán; tài sản chung vợ chồng hoặc thừa kế cần đủ chữ ký.</li>
+        <li>Tra thông tin tại văn phòng đăng ký đất đai: có đang thế chấp, kê biên hay tranh chấp không.</li>
+        <li>Xem quy hoạch, lộ giới, mục đích sử dụng và thời hạn sử dụng đất. Đất nông nghiệp giá rẻ chưa chắc chuyển được thành đất ở.</li>
+        <li>Đo thực địa và so với sơ đồ trên giấy.</li>
+      </ul>
+      <h2>Nhà hình thành trong tương lai</h2>
+      <ul>
+        <li>Hỏi văn bản xác nhận dự án đủ điều kiện mở bán và bảo lãnh của ngân hàng.</li>
+        <li>“Giữ chỗ”, “đăng ký nguyện vọng” khi dự án chưa đủ điều kiện là dấu hiệu cần dừng lại. Các luật thông qua ngày 21/11/2026 <a href="https://vietstock.vn/2026/12/10-su-kien-bat-dong-san-noi-bat-nam-2026-4266-1527413.htm" rel="noopener nofollow">giới hạn tiền cọc ở 5%</a> và cấm thu tiền giữ chỗ khi chưa đủ điều kiện, áp dụng từ 1/7/2027.</li>
+      </ul>
+      <h2>Hợp đồng cọc</h2>
+      <p>Ghi rõ giá, thời hạn công chứng, ai chịu thuế phí, điều gì xảy ra khi ngân hàng không cho vay hoặc giấy tờ có vấn đề. Chuyển khoản với nội dung rõ ràng thay vì đưa tiền mặt. Giao dịch lớn nên có luật sư hoặc công chứng viên xem trước.</p>
+
+  - slug: vay-mua-nha-an-toan
+    group: bat-dong-san
+    title: Vay mua nhà, nhìn vào lãi sau ưu đãi
+    summary: Lãi ưu đãi chỉ kéo dài một, hai năm. Khoản trả hằng tháng sau đó mới là con số cần chịu được.
+    updated: "2026-12-27"
+    html: |
+      <p>Vay 2,4 tỷ trong 25 năm, trả gốc đều. Mỗi tháng gốc 8 triệu. Với lãi ưu đãi 8%, tháng đầu trả 16 triệu tiền lãi, tổng 24 triệu. Khi chuyển sang thả nổi 13%, trên cùng dư nợ đó tiền lãi là 26 triệu, tổng 34 triệu.</p>
+      <h2>Ba phép thử</h2>
+      <ol>
+        <li><b>Tháng cao nhất.</b> Lấy khoản trả ở mức lãi thả nổi chia cho thu nhập gia đình. Nhiều người giữ dưới 40%.</li>
+        <li><b>Lãi tăng thêm 2 điểm phần trăm.</b> Với dư nợ 2,4 tỷ, mỗi điểm phần trăm là 2 triệu mỗi tháng. Thêm 2 điểm là 4 triệu.</li>
+        <li><b>Một người mất thu nhập.</b> Tiền dự phòng trả được bao nhiêu tháng?</li>
+      </ol>
+      <h2>Hỏi ngân hàng</h2>
+      <ul>
+        <li>Công thức lãi thả nổi: lãi tham chiếu nào, cộng biên độ bao nhiêu, điều chỉnh mấy tháng một lần.</li>
+        <li>Phí trả nợ trước hạn từng năm.</li>
+        <li>Có bắt buộc mua bảo hiểm để được lãi ưu đãi không, chi phí bao nhiêu.</li>
+      </ul>
+      <p>Công cụ “Khoản vay mua nhà” ở trang <a href="#bat-dong-san">Bất động sản</a> tính riêng hai giai đoạn này.</p>
+
+  - slug: doc-bang-minh-hoa-bao-hiem
+    group: bao-hiem-huu-tri
+    title: Đọc bảng minh họa bảo hiểm liên kết đầu tư
+    summary: Bỏ qua cột đẹp nhất. Tìm năm giá trị hoàn lại bằng số tiền đã đóng.
+    updated: "2026-12-27"
+    html: |
+      <p>Bảng minh họa là tờ giấy cho biết mỗi năm bạn đóng bao nhiêu, trừ phí gì và tài khoản còn bao nhiêu. Người tư vấn phải đưa bảng này trước khi ký.</p>
+      <h2>Đọc theo thứ tự</h2>
+      <ol>
+        <li><b>Cột phí ban đầu.</b> Năm đầu thường chiếm phần lớn khoản đóng, rồi giảm dần.</li>
+        <li><b>Cột phí bảo hiểm rủi ro.</b> Tăng theo tuổi. Về sau khoản này có thể ăn vào tài khoản nếu quỹ sinh lời thấp.</li>
+        <li><b>Cột giá trị hoàn lại ở lãi suất cam kết.</b> Đây là mức nhận được nếu hủy, trong kịch bản thấp nhất.</li>
+        <li><b>Năm hòa vốn.</b> Năm đầu tiên giá trị hoàn lại bằng tổng phí đã đóng.</li>
+      </ol>
+      <h2>Ví dụ với số giả định</h2>
+      <p>Đóng 20 triệu mỗi năm, phí ban đầu 60%, 40% rồi 15% cho năm 3–5, phí khác 3 triệu mỗi năm, quỹ sinh lời 5%/năm. Sau 3 năm đã đóng 60 triệu, tài khoản còn khoảng 30 triệu. Tới năm thứ 13 tài khoản mới bằng số đã đóng. Hãy thay bằng số trong hợp đồng của bạn ở trang <a href="#bao-hiem-huu-tri">Bảo hiểm và hưu trí</a>.</p>
+      <h2>Một cách so khác</h2>
+      <p>Hỏi giá một hợp đồng chỉ bảo vệ rủi ro với cùng số tiền bảo hiểm. Phần chênh giữa hai mức phí là số tiền bạn thực sự giao cho sản phẩm để đầu tư. Ai cần được bảo vệ và trong bao lâu là câu hỏi đi trước chuyện sinh lời.</p>
+      <p>Bạn có <a href="https://gvlawyers.com.vn/luat-kinh-doanh-bao-hiem-sua-doi/" rel="noopener nofollow">21 ngày</a> từ khi nhận hợp đồng để từ chối tham gia, với hợp đồng trên một năm.</p>
+
+  - slug: quy-huu-tri-bo-sung
+    group: bao-hiem-huu-tri
+    title: Quỹ hưu trí bổ sung và khoản trừ thuế
+    summary: Được trừ tới 3 triệu đồng mỗi tháng khi tính thuế, nhưng chỉ tham gia được qua công ty.
+    updated: "2026-12-27"
+    html: |
+      <p>Quỹ hưu trí bổ sung là tài khoản tích lũy riêng cho tuổi già, nằm ngoài bảo hiểm xã hội bắt buộc. Công ty và người lao động cùng đóng, công ty quản lý quỹ đem đầu tư.</p>
+      <h2>Lợi ích thuế</h2>
+      <p>Từ kỳ tính thuế 2026, khoản đóng hưu trí bổ sung, hưu trí tự nguyện và bảo hiểm nhân thọ <a href="https://tapchikinhtetaichinh.vn/quy-huu-tri-bo-sung-linh-vuc-cac-to-chuc-tai-chinh-can-quan-tam-169333.html" rel="noopener nofollow">được trừ tối đa 3 triệu đồng mỗi tháng</a> trước khi tính thuế. Người đang chịu thuế ở bậc 20% đóng đủ 3 triệu sẽ giảm 600.000 đồng thuế mỗi tháng, 7,2 triệu mỗi năm.</p>
+      <h2>Đổi lại</h2>
+      <ul>
+        <li>Tiền bị khóa dài hạn. <a href="https://investify.vn/blog/2026-09-17-quy-huu-tri-bo-sung-tang-26-lan" rel="noopener nofollow">Rút sớm</a> ngoài trường hợp bất khả kháng có thể mất phí tới 5%.</li>
+        <li>Không ai bảo đảm vốn. Quỹ có cổ phiếu, trái phiếu thì có năm giảm.</li>
+        <li>Công ty chưa lập chương trình thì bạn chưa tự tham gia được.</li>
+      </ul>
+      <h2>Hỏi phòng nhân sự</h2>
+      <p>Công ty góp bao nhiêu phần trăm, làm bao lâu thì phần công ty góp thuộc về bạn, nghỉ việc thì chuyển tài khoản thế nào, có mấy lựa chọn quỹ và phí bao nhiêu.</p>
+
+  - slug: hoa-von-va-dong-tien
+    group: kinh-doanh
+    title: Hòa vốn và hết tiền là hai chuyện khác nhau
+    summary: Cửa hàng có lãi trên sổ vẫn có thể đóng cửa vì tiền chưa về kịp.
+    updated: "2026-12-27"
+    html: |
+      <div class="formula">Doanh thu hòa vốn = Chi phí cố định ÷ Tỷ lệ lãi gộp</div>
+      <p>Tiền thuê, lương và chi phí cố định 45 triệu mỗi tháng, lãi gộp 40%. Cần 112,5 triệu doanh thu mỗi tháng để không lỗ. Bán được 150 triệu thì lãi 15 triệu; bán được 75 triệu thì lỗ 15 triệu.</p>
+      <h2>Tiền mặt đi đường khác</h2>
+      <ul>
+        <li>Nhập hàng trả tiền ngay, khách trả sau 30–60 ngày: càng bán nhiều càng thiếu tiền.</li>
+        <li>Hàng tồn kho là tiền nằm trên kệ.</li>
+        <li>Tiền cọc mặt bằng và sửa chữa không nằm trong chi phí hằng tháng nhưng đã ra khỏi túi.</li>
+      </ul>
+      <h2>Ba con số theo dõi mỗi tuần</h2>
+      <ol>
+        <li>Tiền mặt hiện có chia cho mức lỗ tháng ở kịch bản xấu, ra số tháng còn trụ được.</li>
+        <li>Tiền khách nợ quá hạn.</li>
+        <li>Lãi gộp từng nhóm hàng, để biết đang bán nhiều mà không có lãi ở đâu.</li>
+      </ol>
+      <p>Đặt trước điểm dừng: lỗ tới mức nào, vào ngày nào thì đóng cửa. Quyết định này dễ đưa ra trước khi mở hơn là khi đang lỗ. Thử số của bạn ở trang <a href="#kinh-doanh">Kinh doanh và khởi nghiệp</a>.</p>
+
+  - slug: ho-kinh-doanh-hay-cong-ty
+    group: kinh-doanh
+    title: Hộ kinh doanh hay công ty
+    summary: Hộ kinh doanh gọn sổ sách, công ty giới hạn trách nhiệm. Chọn theo quy mô nợ và khách hàng.
+    updated: "2026-12-27"
+    html: |
+      <table>
+        <tr><th></th><th>Hộ kinh doanh</th><th>Công ty TNHH</th></tr>
+        <tr><td>Trách nhiệm với nợ</td><td>Bằng toàn bộ tài sản của chủ hộ</td><td>Trong phần vốn góp</td></tr>
+        <tr><td>Sổ sách</td><td>Đơn giản hơn</td><td>Kế toán, báo cáo tài chính hằng năm</td></tr>
+        <tr><td>Gọi vốn, thêm người góp</td><td>Khó</td><td>Thuận hơn</td></tr>
+        <tr><td>Dừng hoạt động</td><td>Nhanh hơn</td><td>Thủ tục giải thể dài hơn</td></tr>
+      </table>
+      <h2>Thuế hộ kinh doanh từ 2026</h2>
+      <ul>
+        <li>Thuế khoán đã bỏ; hộ tự khai theo doanh thu thật.</li>
+        <li>Doanh thu đến 1 tỷ đồng một năm <a href="https://baochinhphu.vn/ba-van-de-ve-thue-ho-kinh-doanh-can-luu-y-khi-buoc-sang-nam-2027-102261215101516502.htm" rel="noopener nofollow">không phải nộp</a> thuế giá trị gia tăng và thu nhập cá nhân, nhưng vẫn phải thông báo doanh thu.</li>
+        <li>Hạn thông báo doanh thu năm 2026 là 31/1/2027.</li>
+      </ul>
+      <h2>Khi nào nên cân nhắc công ty</h2>
+      <p>Khi khách hàng là doanh nghiệp cần hợp đồng, hóa đơn; khi vay nợ hoặc ký hợp đồng lớn khiến rủi ro vượt số tiền bạn sẵn sàng mất; khi có từ hai người góp vốn trở lên. Trường hợp cụ thể hãy hỏi kế toán hoặc luật sư.</p>
+
+  - slug: don-bay-forex
+    group: ngoai-hoi
+    title: Vì sao tài khoản forex cháy nhanh
+    summary: Đòn bẩy 1:100 nghĩa là tỷ giá đi ngược 1% thì hết vốn.
+    updated: "2026-12-27"
+    html: |
+      <p>Tỷ giá các đồng tiền lớn thường chỉ đổi dưới 1% mỗi ngày. Để có lãi đáng kể, sàn cho dùng đòn bẩy. Với 50 triệu và đòn bẩy 1:100, bạn đang giữ vị thế 5 tỷ. Tỷ giá đi ngược 0,5% là mất 25 triệu, nửa số vốn.</p>
+      <h2>Chi phí chạy mỗi ngày</h2>
+      <ul>
+        <li>Chênh lệch mua bán tính trên toàn vị thế, không phải trên vốn của bạn.</li>
+        <li>Phí giữ qua đêm.</li>
+        <li>Giao dịch nhiều lần mỗi ngày làm hai khoản này cộng dồn.</li>
+      </ul>
+      <h2>Rủi ro ngoài giá</h2>
+      <p>Ngân hàng Nhà nước <a href="https://luatsux.vn/choi-forex-o-viet-nam-co-bi-phat-tu-theo-quy-dinh-phap-luat-khong/" rel="noopener nofollow">chưa cấp phép cho sàn forex nào</a>. Sàn từ chối cho rút tiền thì không có cơ quan trong nước để khiếu nại. Các hội nhóm “dẫn lệnh” thường hưởng hoa hồng theo số lệnh bạn đặt, nên bạn lỗ họ vẫn có tiền.</p>
+      <p>Thử các mức đòn bẩy ở trang <a href="#ngoai-hoi">Ngoại hối</a>.</p>
+
+  - slug: bitcoin-altcoin-stablecoin
+    group: ngoai-hoi
+    title: Bitcoin, altcoin và stablecoin
+    summary: Ba nhóm có rủi ro rất khác nhau dù cùng nằm trong một ví.
+    updated: "2026-12-27"
+    html: |
+      <table>
+        <tr><th>Nhóm</th><th>Là gì</th><th>Rủi ro chính</th></tr>
+        <tr><td>Bitcoin</td><td>Đồng đầu tiên, tối đa 21 triệu đồng</td><td>Giá dao động rất mạnh; không tạo dòng tiền</td></tr>
+        <tr><td>Altcoin</td><td>Các đồng còn lại, gắn với một mạng hay ứng dụng</td><td>Dự án thất bại, nguồn cung mới, thanh khoản cạn</td></tr>
+        <tr><td>Stablecoin</td><td>Neo theo đô la, như USDT, USDC</td><td>Đơn vị phát hành không đủ tài sản bảo chứng, mất neo</td></tr>
+      </table>
+      <h2>Giảm sâu là chuyện bình thường ở nhóm này</h2>
+      <p>Mất 60% thì phải tăng 150% mới về vốn; mất 90% thì phải tăng 900%. Nhiều altcoin không bao giờ quay lại đỉnh cũ. Trang <a href="#crypto">Crypto</a> ghi mức giảm từ đỉnh của từng đồng đang theo dõi.</p>
+      <h2>Vốn hóa nói lên điều gì</h2>
+      <p>Giá một đồng 0,05 USD không có nghĩa là rẻ. Hãy nhìn vốn hóa, tức giá nhân số đồng đang lưu hành, và số đồng sẽ phát hành thêm.</p>
+
+  - slug: giu-tai-san-so
+    group: ngoai-hoi
+    title: Giữ tài sản số, ai cầm chìa khóa
+    summary: Để trên sàn thì rủi ro nằm ở sàn; tự giữ ví thì rủi ro nằm ở chính bạn.
+    updated: "2026-12-27"
+    html: |
+      <p>Quyền sở hữu tài sản số nằm ở khóa riêng. Ai có khóa, người đó chuyển được tiền, và giao dịch đã xác nhận thì không hủy được.</p>
+      <h2>Để trên sàn</h2>
+      <p>Tiện mua bán, quên mật khẩu còn khôi phục được. Nhưng sàn bị tấn công hoặc ngừng rút tiền thì bạn là chủ nợ của sàn. Tháng 10/2026, <a href="https://bnews.vn/nam-nhieu-song-gio-cua-thi-truong-tien-ma-hoa/467509.html" rel="noopener nofollow">Binance bị đánh cắp khoảng 6,34 tỷ USD</a>, cho thấy quy mô lớn không loại trừ được rủi ro này.</p>
+      <h2>Tự giữ ví</h2>
+      <ul>
+        <li>Cụm từ khôi phục viết ra giấy, cất hai nơi, không chụp ảnh, không lưu trên mạng.</li>
+        <li>Không ai hỗ trợ kỹ thuật cần cụm từ này. Người hỏi là kẻ lừa đảo.</li>
+        <li>Chuyển thử một số nhỏ trước, kiểm tra đúng địa chỉ và đúng mạng.</li>
+        <li>Người thân cần biết tài sản tồn tại và cách tiếp cận khi bạn gặp chuyện.</li>
+      </ul>
+      <h2>Tại Việt Nam</h2>
+      <p>Đến ngày 25/12/2026 <a href="https://vnexpress.net/mot-nam-mon-moi-cho-san-crypto-trong-nuoc-5159731.html" rel="noopener nofollow">chưa có sàn trong nước nào được cấp phép</a>. Mua bán trực tiếp với người lạ có thể khiến tài khoản ngân hàng bị phong tỏa nếu dòng tiền liên quan vụ việc khác.</p>

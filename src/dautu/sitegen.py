@@ -149,7 +149,8 @@ def rss(site: dict, weekly: list[dict]) -> str:
 
 def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_files: dict[str, str] | None = None,
                weekly: list[dict] | None = None, events: list[dict] | None = None, more_pages: list[dict] | None = None, realty: dict | None = None,
-               crypto: dict | None = None, channels: dict | None = None) -> dict:
+               crypto: dict | None = None, channels: dict | None = None,
+               ref_hist: list[dict] | None = None) -> dict:
     """Dựng toàn bộ website vào ``out``. Trả về thống kê (số tệp, dung lượng, mã bản dựng)."""
     site_dir = root / "site"
     if out.exists():
@@ -172,23 +173,29 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
     if weekly:
         packs["meta.json"]["weekly"] = [{k: w[k] for k in head} for kd in ("week", "month", "quarter", "year") for w in [next((x for x in weekly if x["kind"] == kd), None)] if w]
         packs["meta.json"]["events"] = [{k: e[k] for k in ("date", "when", "title") if e.get(k)} for e in reversed(events or []) if "react" not in e and e["date"] > str(packs["meta.json"]["asof"])][:3]
-    if realty:
-        from .realty import item as realty_item
-        re_item = realty_item(realty)
-        packs["realty.json"] = re_item
-        packs["meta.json"]["realty"] = {"period": realty["period"], "summary": realty["summary"], "tiles": realty["tiles"]}
-        more_pages = [*(more_pages or []), {**re_item, "event": False}]
-    if crypto:
-        packs["crypto.json"], packs["meta.json"]["crypto"] = crypto["data"], crypto["meta"]
-        more_pages = [*(more_pages or []), crypto["page"]]
+    ch = None
     if channels:
         from .channels import item as channels_item
         have = {k for k, ok in (("realty", realty), ("crypto", crypto), ("stocks", "stocks" not in (packs["meta.json"].get("hidden") or []))) if ok}
-        ch = channels_item(channels, have, {s: f"{s}.html" for s, ok in (("bat-dong-san", realty), ("crypto", crypto)) if ok})
+        board = packs.get("market.json", {}).get("board") or packs.get("market.json", {})
+        ch = channels_item(channels, have, {s: f"{s}.html" for s, ok in (("bat-dong-san", realty), ("crypto", crypto)) if ok},
+                           hist=ref_hist, coins=(crypto or {}).get("pack"), spot=board.get("spot"), articles=content["articles"])
         packs["groups.json"], packs["meta.json"]["groups"] = ch["data"], ch["meta"]
+    more = lambda page, kind: ch[kind].get(page, "") if ch else ""                    # noqa: E731  phần đánh giá và bài đọc thêm nối vào cuối trang
+    if realty:
+        from .realty import item as realty_item
+        re_item = realty_item(realty)
+        packs["realty.json"] = {**re_item, "html": re_item["html"] + more("bat-dong-san", "more")}
+        packs["meta.json"]["realty"] = {"period": realty["period"], "summary": realty["summary"], "tiles": realty["tiles"]}
+        more_pages = [*(more_pages or []), {**re_item, "html": re_item["html"] + more("bat-dong-san", "more_static"), "event": False}]
+    if crypto:
+        page = crypto["page"]
+        packs["crypto.json"], packs["meta.json"]["crypto"] = {**crypto["data"], "html": page["html"] + more("crypto", "more")}, crypto["meta"]
+        more_pages = [*(more_pages or []), {**page, "html": page["html"] + more("crypto", "more_static")}]
+    if ch:
         more_pages = [*(more_pages or []), *ch["static"]]
     packs["knowledge.json"] = {
-        "articles": [{k: a[k] for k in ("slug", "title", "summary", "html", "updated") if k in a} for a in content["articles"]],
+        "articles": [{k: a[k] for k in ("slug", "group", "title", "summary", "html", "updated") if k in a} for a in content["articles"]],
         "pages": [{k: p[k] for k in ("slug", "title", "html", "updated") if k in p} for p in content["pages"]],
     }
     for name, obj in packs.items():
@@ -240,7 +247,7 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
         (out / "kien-thuc").mkdir()
         for a in content["articles"]:
             (out / "kien-thuc" / f"{a['slug']}.html").write_text(
-                page_tpl.render(root="../", item=a, kind="article", **ctx), encoding="utf-8")
+                page_tpl.render(root="../", item={**a, "html": re.sub(r'href="#([a-z0-9-]+)"', r'href="../index.html#\1"', re.sub(r'href="#bai-([a-z0-9-]+)"', r'href="\1.html"', a["html"]))}, kind="article", **ctx), encoding="utf-8")
             urls.append(f"kien-thuc/{a['slug']}.html")
         for p in more_pages or []:
             (out / f"{p['slug']}.html").write_text(page_tpl.render(root="", item=p, kind={"bat-dong-san": "realty", "crypto": "crypto"}.get(p["slug"], "events" if p["slug"] == "su-kien" else "group"), **ctx), encoding="utf-8")

@@ -7,10 +7,14 @@
     return DT.load("knowledge").then(function (k) {
       var root = el("section", { class: "view" });
       root.appendChild(el("header", {}, [el("h1", { text: "Kiến thức đầu tư" }),
-        el("p", { class: "lede", text: "Giải thích ngắn các khái niệm xuất hiện trên trang này, kèm cách tính và chỗ dễ hiểu sai." })]));
-      root.appendChild(el("div", { class: "alist" }, k.articles.map(function (a) {
-        return el("a", { href: "#bai-" + a.slug }, [el("b", { text: a.title }), el("span", { text: a.summary })]);
-      })));
+        el("p", { class: "lede", text: "Giải thích ngắn các khái niệm xuất hiện trên trang này, kèm cách tính và chỗ dễ hiểu sai, xếp theo từng kênh đầu tư." })]));
+      var GROUPS = [["", "Nền tảng"], ["phan-bo", "Phân bổ và dự phòng"], ["tiet-kiem", "Tiết kiệm và chứng chỉ tiền gửi"], ["chung-khoan", "Chứng khoán và quỹ"], ["vang", "Vàng"], ["bat-dong-san", "Bất động sản"], ["bao-hiem-huu-tri", "Bảo hiểm và hưu trí"], ["kinh-doanh", "Kinh doanh và khởi nghiệp"], ["ngoai-hoi", "Ngoại hối và tài sản số"]];
+      GROUPS.forEach(function (g) {
+        var list = k.articles.filter(function (a) { return (a.group || "") === g[0]; });
+        if (list.length) root.appendChild(el("section", { class: "sec" }, [el("h2", { text: g[1] }), el("div", { class: "alist" }, list.map(function (a) {
+          return el("a", { href: "#bai-" + a.slug }, [el("b", { text: a.title }), el("span", { text: a.summary })]);
+        }))]));
+      });
       return root;
     });
   };

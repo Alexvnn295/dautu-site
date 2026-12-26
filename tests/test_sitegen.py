@@ -8,7 +8,7 @@ import pytest
 from helpers import ROOT
 from dautu import compliance, sitegen
 
-ARTICLES = 12
+ARTICLES = 29
 import yaml  # noqa: E402
 SITE_CFG = yaml.safe_load((ROOT / "config" / "site.yaml").read_text(encoding="utf-8"))["site"]
 BASE = SITE_CFG["url"].rstrip("/") + "/"
@@ -134,7 +134,7 @@ def test_content_slugs_are_safe_hash_names():
 
 def test_article_internal_references_point_to_existing_views():
     content = sitegen.load_content(ROOT / "site", {"site": {"contact": ""}, "money": {"analytics": None, "affiliates": []}})
-    known = {k for k, _ in sitegen.NAV} | {p["slug"] for p in content["pages"]} | {"du-lieu"} | {"bai-" + a["slug"] for a in content["articles"]}
+    known = {k for k, _ in sitegen.NAV} | {p["slug"] for p in content["pages"]} | {"du-lieu", "so-sanh-kenh", "tiet-kiem", "bao-hiem-huu-tri", "kinh-doanh", "ngoai-hoi"} | {"bai-" + a["slug"] for a in content["articles"]}
     for item in (*content["articles"], *content["pages"]):
         for target in re.findall(r'href="#([^"]+)"', item["html"]):
             assert target in known, f'{item["slug"]} trỏ tới #{target} không tồn tại'
