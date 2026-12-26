@@ -601,3 +601,39 @@ a.feature:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .wk-fig .rv-num { fill: var(--plane); font-size: 10px; font-weight: 600; }
 .rv-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
 .rv-next { list-style: none; margin: 8px 0 0; padding: 0; font-size: 15px; display: grid; gap: 4px; }
+
+/* Bất động sản */
+.prose.realty { max-width: 860px; }
+.realty section { scroll-margin-top: 90px; margin-bottom: 34px; }
+.re-toc { display: flex; gap: 8px 18px; flex-wrap: wrap; margin: 0 0 22px; font-size: 15px; }
+.re-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 28px; margin: 0 0 26px; }
+.re-tiles > div { border-top: 2px solid var(--ink); padding: 12px 0 14px; }
+.re-tiles dt { font-size: 14px; color: var(--ink-2); font-weight: 400; }
+.re-tiles dd { margin: 2px 0 0; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.re-tiles dd b { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+@media (max-width: 420px) { .re-tiles { grid-template-columns: 1fr 1fr; gap: 0 18px; } .re-tiles dd b { font-size: 24px; } }
+.realty .note { font-size: 14px; margin: 4px 0 14px; }
+.prose .re-bars { list-style: none; padding: 0; margin: 6px 0 8px; }
+.re-bars li { display: grid; grid-template-columns: 104px minmax(0, 1fr) 76px; gap: 12px; align-items: center; margin: 0; padding: 7px 0; font-size: 15px; }
+.re-bars.wide li { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 104px; border-bottom: 1px solid var(--line); }
+.re-bars small { display: block; color: var(--ink-2); font-size: 13.5px; }
+.re-bars i { position: relative; display: block; height: 16px; background: var(--line); border-radius: 0 4px 4px 0; }
+.re-bars.wide i { height: 10px; border-radius: 4px; }
+.re-bars i b { position: absolute; top: 0; bottom: 0; left: 0; background: var(--s1); border-radius: inherit; }
+.re-bars em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (max-width: 560px) { .re-bars.wide li { grid-template-columns: minmax(0, 1fr) auto; } .re-bars.wide i { grid-column: 1 / -1; order: 3; } }
+.weekly .tbl.re-text td { white-space: normal; min-width: 110px; }
+.prose .re-policy { list-style: none; padding: 0; margin: 0; }
+.re-policy li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.re-policy span { font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 15px; }
+.re-policy .next span { color: var(--accent); font-weight: 600; }
+.re-policy p { margin: 2px 0 0; font-size: 15px; }
+.re-tool { margin: 0 0 30px; }
+.realty h3 { margin: 22px 0 4px; }
+.realty .weekly h3:first-child, .realty h2 + h3 { margin-top: 6px; }
+.realty .tablewrap .tbl tbody th { white-space: normal; }
+.realty .chips { margin: 0 0 14px; }
+.realty .tiles { margin: 0 0 14px; }
+.realty .controls { margin: 10px 0 16px; }
+.realty .boxed .tbl th, .realty .boxed .tbl td { padding-left: 10px; }
+#realty-card .re-tiles { margin-top: 14px; }

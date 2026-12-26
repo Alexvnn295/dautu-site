@@ -17,7 +17,7 @@ import sys
 import yaml
 from pathlib import Path
 
-from . import compliance, demo, pipeline, review, sitegen, stocks_live, validate, snapshot, weekly
+from . import compliance, demo, pipeline, realty, review, sitegen, stocks_live, validate, snapshot, weekly
 from .http import FetchError, Fetcher
 
 
@@ -90,7 +90,7 @@ def cmd_build(args) -> int:
             events, pages = review.events_pack(evs, hist, pk), [review.events_page(evs, hist, pk)]
             extra[review.STORE] = json.dumps(review.pack_rows(hist), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         extra[weekly.STORE] = json.dumps({"reports": store}, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    stats = sitegen.build_site(packs, cfg, root, out, extra, reports, events, pages)
+    stats = sitegen.build_site(packs, cfg, root, out, extra, reports, events, pages, realty.load(root))
     hits = compliance.scan_dir(out)
     links = sitegen.check_links(out)
     for h in hits:

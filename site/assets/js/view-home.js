@@ -290,6 +290,7 @@
         root.appendChild(ms);
         DT.liveListeners.push(function () { var x = marketSection(DT.market || market); ms.replaceWith(x); ms = x; });
         var wk = DT.weeklyCard(); if (wk) root.appendChild(wk);
+        var rc = DT.realtyCard(); if (rc) root.appendChild(rc);
         if (market.board) [sessionsSection(market.board), goldSection(market.board)].forEach(function (x) { if (x) root.appendChild(x); });
         root.appendChild(featureSection());
         var tail = el("div");

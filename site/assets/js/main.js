@@ -5,7 +5,7 @@
   var app = document.getElementById("app");
   DT.build = document.documentElement.getAttribute("data-build") || "";
   var NAV_OF = { home: "tong-quan", channels: "kenh-dau-tu", funds: "quy-mo", fund: "quy-mo", stocks: "co-phieu", stock: "co-phieu",
-    tools: "cong-cu", portfolio: "danh-muc", knowledge: "kien-thuc", article: "kien-thuc", watch: "theo-doi", pricing: "bang-gia", weekly: "danh-gia-thi-truong", weeklyItem: "danh-gia-thi-truong" };
+    tools: "cong-cu", portfolio: "danh-muc", knowledge: "kien-thuc", article: "kien-thuc", watch: "theo-doi", pricing: "bang-gia", weekly: "danh-gia-thi-truong", weeklyItem: "danh-gia-thi-truong", realty: "bat-dong-san" };
 
   function parse() {
     var h = "";
@@ -19,6 +19,7 @@
     if (h.indexOf("co-phieu-") === 0) return ["stock", h.slice(9)];
     if (h === "danh-gia-thi-truong") return ["weekly", null];
     if (h === "tong-ket-tuan") return ["weekly", "tuan"];                          // đường dẫn cũ
+    if (h === "bat-dong-san") return ["realty", null];
     if (h === "su-kien") return ["weekly", "su-kien"];
     if (h.indexOf("danh-gia-thi-truong-") === 0) return ["weekly", h.slice(20)];
     if (h.indexOf("tuan-") === 0 || h.indexOf("danh-gia-") === 0) return ["weeklyItem", h];
@@ -37,8 +38,8 @@
     return ["page", h];
   }
 
-  var VIEW_DATA = { channels: "channels", funds: "funds", fund: "funds", stocks: "stocks", stock: "stocks", weekly: "weekly" };
-  DT.isHidden = function (key) { if (key === "weekly") return !(DT.meta && DT.meta.weekly && DT.meta.weekly.length); return !!(DT.meta && DT.meta.hidden && DT.meta.hidden.indexOf(key) >= 0); };
+  var VIEW_DATA = { channels: "channels", funds: "funds", fund: "funds", stocks: "stocks", stock: "stocks", weekly: "weekly", realty: "realty" };
+  DT.isHidden = function (key) { if (key === "realty") return !(DT.meta && DT.meta.realty); if (key === "weekly") return !(DT.meta && DT.meta.weekly && DT.meta.weekly.length); return !!(DT.meta && DT.meta.hidden && DT.meta.hidden.indexOf(key) >= 0); };
   function waitingView() {
     return el("section", { class: "view" }, [el("header", {}, [el("h1", { text: "Mục này mở khi có dữ liệu thật" }),
       el("p", { class: "lede", text: "Trang chỉ hiển thị số liệu đã kiểm chứng. Mục này sẽ xuất hiện sau lượt lấy dữ liệu tự động đầu tiên." })]),
@@ -107,7 +108,7 @@
     var news = document.getElementById("ftr-news");
     if (news) news.replaceChildren(DT.signupForm("newsletter", { idSuffix: "ftr" }));
     if (DT.ambient && DT.ambient.setClimate) DT.ambient.setClimate(meta.climate);
-    var NAV_DATA = { "kenh-dau-tu": "channels", "quy-mo": "funds", "co-phieu": "stocks", "danh-gia-thi-truong": "weekly" };
+    var NAV_DATA = { "kenh-dau-tu": "channels", "quy-mo": "funds", "co-phieu": "stocks", "danh-gia-thi-truong": "weekly", "bat-dong-san": "realty" };
     document.querySelectorAll(".nav a").forEach(function (a) { var k = NAV_DATA[a.getAttribute("data-nav")]; if (k && DT.isHidden(k)) a.hidden = true; });
     if (meta.hidden && meta.hidden.length) {
       var hf = document.getElementById("demo-flag");

@@ -19,9 +19,9 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 JS_ORDER = ["finance.js", "commerce-core.js", "core.js", "ambient.js", "art.js", "charts.js", "account.js", "live.js", "search.js", "view-home.js", "view-channels.js", "view-funds.js",
-            "view-stocks.js", "view-tools.js", "view-portfolio.js", "view-info.js", "view-weekly.js", "view-commerce.js", "main.js"]
+            "view-stocks.js", "view-tools.js", "view-portfolio.js", "view-info.js", "view-weekly.js", "view-realty.js", "view-commerce.js", "main.js"]
 NAV = [("tong-quan", "Tổng quan"), ("theo-doi", "Theo dõi"), ("kenh-dau-tu", "Kênh đầu tư"), ("quy-mo", "Quỹ mở"),
-       ("co-phieu", "Cổ phiếu"), ("danh-gia-thi-truong", "Đánh giá thị trường"), ("cong-cu", "Công cụ"), ("danh-muc", "Danh mục"), ("kien-thuc", "Kiến thức"), ("bang-gia", "Bảng giá")]
+       ("co-phieu", "Cổ phiếu"), ("danh-gia-thi-truong", "Đánh giá thị trường"), ("bat-dong-san", "Bất động sản"), ("cong-cu", "Công cụ"), ("danh-muc", "Danh mục"), ("kien-thuc", "Kiến thức"), ("bang-gia", "Bảng giá")]
 
 
 def dump_json(obj, path: Path) -> None:
@@ -148,7 +148,7 @@ def rss(site: dict, weekly: list[dict]) -> str:
 
 
 def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_files: dict[str, str] | None = None,
-               weekly: list[dict] | None = None, events: list[dict] | None = None, more_pages: list[dict] | None = None) -> dict:
+               weekly: list[dict] | None = None, events: list[dict] | None = None, more_pages: list[dict] | None = None, realty: dict | None = None) -> dict:
     """Dựng toàn bộ website vào ``out``. Trả về thống kê (số tệp, dung lượng, mã bản dựng)."""
     site_dir = root / "site"
     if out.exists():
@@ -171,6 +171,12 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
     if weekly:
         packs["meta.json"]["weekly"] = [{k: w[k] for k in head} for kd in ("week", "month", "quarter", "year") for w in [next((x for x in weekly if x["kind"] == kd), None)] if w]
         packs["meta.json"]["events"] = [{k: e[k] for k in ("date", "when", "title") if e.get(k)} for e in reversed(events or []) if "react" not in e and e["date"] > str(packs["meta.json"]["asof"])][:3]
+    if realty:
+        from .realty import item as realty_item
+        re_item = realty_item(realty)
+        packs["realty.json"] = re_item
+        packs["meta.json"]["realty"] = {"period": realty["period"], "summary": realty["summary"], "tiles": realty["tiles"]}
+        more_pages = [*(more_pages or []), {**re_item, "event": False}]
     packs["knowledge.json"] = {
         "articles": [{k: a[k] for k in ("slug", "title", "summary", "html", "updated") if k in a} for a in content["articles"]],
         "pages": [{k: p[k] for k in ("slug", "title", "html", "updated") if k in p} for p in content["pages"]],
@@ -205,7 +211,7 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
     meta = packs["meta.json"]
     ctx = {"site": cfg["site"], "nav": NAV, "build_id": build_id, "mode": "preview" if meta.get("hidden") else meta["mode"], "asof": meta["asof"],
            "has_vendor": has_vendor, "year": meta["asof"][:4], "features": cfg["features"], "money": money,
-           "articles": content["articles"], "pages": content["pages"], "weekly": weekly, "has_events": any(p["slug"] == "su-kien" for p in more_pages or [])}
+           "articles": content["articles"], "pages": content["pages"], "weekly": weekly, "has_realty": bool(realty), "has_events": any(p["slug"] == "su-kien" for p in more_pages or [])}
     # Bản "một ứng dụng" (dùng làm Artifact trong Claude): chỉ index.html + assets + data, không có trang tĩnh phụ.
     ctx["standalone"] = standalone
     ctx["cdn_echarts"] = cdn_echarts
@@ -226,14 +232,14 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
             (out / "kien-thuc" / f"{a['slug']}.html").write_text(
                 page_tpl.render(root="../", item=a, kind="article", **ctx), encoding="utf-8")
             urls.append(f"kien-thuc/{a['slug']}.html")
+        for p in more_pages or []:
+            (out / f"{p['slug']}.html").write_text(page_tpl.render(root="", item=p, kind="realty" if p["slug"] == "bat-dong-san" else "events", **ctx), encoding="utf-8")
+            urls.append(f"{p['slug']}.html")
         if weekly:
             for w in weekly:
                 (out / w["path"]).parent.mkdir(exist_ok=True)
                 (out / w["path"]).write_text(page_tpl.render(root="../", item=w, kind="weekly", **ctx), encoding="utf-8")
                 urls.append(w["path"])
-            for p in more_pages or []:
-                (out / f"{p['slug']}.html").write_text(page_tpl.render(root="", item=p, kind="events", **ctx), encoding="utf-8")
-                urls.append(f"{p['slug']}.html")
             (out / "feed.xml").write_text(rss(cfg["site"], weekly), encoding="utf-8")
         (out / "404.html").write_text(page_tpl.render(root="", kind="page", item={
             "slug": "404", "title": "Không tìm thấy trang",

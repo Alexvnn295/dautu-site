@@ -617,7 +617,7 @@ def test_javascript_disabled_still_shows_content(make_session):
     s = make_session(java_script_enabled=False)
     s.page.goto(f"{s.base}/index.html")
     text = s.page.locator("main").inner_text()
-    assert "Trang cần bật JavaScript" in text and "Lãi kép là gì" in text and s.page.locator("main .alist a").count() == 17
+    assert "Trang cần bật JavaScript" in text and "Lãi kép là gì" in text and s.page.locator("main .alist a").count() == 18
 
 
 # ---------------------------------------------------------------- sự cố và an toàn
@@ -858,7 +858,7 @@ def test_preview_build_shows_only_real_numbers(browser, tmp_path):
             assert vn_num(round((snap["gold"]["sell"] - world) / 1e6, 1), 1) in gold
             assert any(c.startswith("Vàng thế giới") for c in s.texts("#board .cell"))
             visible = [a.inner_text() for a in page.locator(".nav a").all() if a.is_visible()]
-            assert visible == ["Tổng quan", "Theo dõi", "Công cụ", "Danh mục", "Kiến thức", "Bảng giá"]
+            assert visible == ["Tổng quan", "Theo dõi", "Bất động sản", "Công cụ", "Danh mục", "Kiến thức", "Bảng giá"]
             for name in ("quy-mo", "co-phieu", "kenh-dau-tu", "co-phieu-M01"):
                 s.go(name)
                 assert s.text("#app h1") == "Mục này mở khi có dữ liệu thật"

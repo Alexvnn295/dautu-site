@@ -17,6 +17,7 @@
   <article class="view">
     {% if kind == 'article' %}<p class="small"><a href="{{ root }}index.html#kien-thuc">‹ Kiến thức đầu tư</a></p>{% endif %}
 
+    {% if kind == 'realty' %}<p class="small"><a href="index.html#bat-dong-san">Mở bản tương tác có bảng cổ phiếu và công cụ tính</a></p>{% endif %}
     {% if kind in ('weekly', 'events') %}<p class="small"><a href="{{ root }}index.html#danh-gia-thi-truong">‹ Đánh giá thị trường</a></p>{% endif %}
 
     <header>
@@ -24,7 +25,7 @@
       {% if item.summary is defined and item.summary %}<p class="lede">{{ item.summary }}</p>{% endif %}
 
     </header>
-    <div class="prose{{ ' weekly' if kind in ('weekly', 'events') else '' }}">
+    <div class="prose{{ ' weekly' if kind in ('weekly', 'events') else ' weekly realty' if kind == 'realty' else '' }}">
 {{ item.html | safe }}
     </div>
     {% if item.updated is defined %}<p class="note" style="margin-top:18px">Cập nhật {{ item.updated[8:10] }}/{{ item.updated[5:7] }}/{{ item.updated[0:4] }}.</p>{% endif %}

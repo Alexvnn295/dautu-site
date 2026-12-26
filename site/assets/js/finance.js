@@ -157,7 +157,37 @@
     return out.sort(function (a, b) { return b.diffValue - a.diffValue; });
   }
 
+  // Khoản vay hai giai đoạn (ưu đãi rồi thả nổi). method: "declining" gốc đều, "annuity" trả đều (tính lại khi đổi lãi suất).
+  function loanPlan(o) {
+    var P = +o.principal, n = Math.round(o.months), promo = Math.min(Math.max(0, Math.round(o.promoMonths) || 0), n);
+    if (!(P > 0) || !(n > 0) || !(o.promoRate >= 0) || !(o.floatRate >= 0)) return null;
+    var bal = P, pay = 0, out = { first: 0, max: 0, maxMonth: 1, interest: 0, byYear: [] }, y = null;
+    for (var i = 1; i <= n; i++) {
+      var r = (i <= promo ? o.promoRate : o.floatRate) / 12, left = n - i + 1, it = bal * r, pr;
+      if (o.method === "annuity") {
+        if (i === 1 || i === promo + 1) pay = r > 0 ? bal * r / (1 - Math.pow(1 + r, -left)) : bal / left;
+        pr = Math.min(bal, pay - it);
+      } else pr = P / n;
+      if (i === n) pr = bal;
+      bal = Math.max(0, bal - pr);
+      if (i === 1) out.first = pr + it;
+      if (pr + it > out.max + 1e-9) { out.max = pr + it; out.maxMonth = i; }
+      out.interest += it;
+      if ((i - 1) % 12 === 0) { y = { year: (i - 1) / 12 + 1, principal: 0, interest: 0, balance: 0 }; out.byYear.push(y); }
+      y.principal += pr; y.interest += it; y.balance = bal;
+    }
+    return out;
+  }
+
+  // Tỷ suất cho thuê: gộp, sau chi phí, và tiền thuê cần có để bằng một mức sinh lời cho trước.
+  function rentalYield(o) {
+    var k = Math.max(0, 12 - (+o.emptyMonths || 0)) * (1 - (+o.costRate || 0));
+    if (!(o.price > 0) || !(o.rent > 0) || !(k > 0)) return null;
+    return { gross: o.rent * 12 / o.price, net: o.rent * k / o.price, rentFor: function (rate) { return o.price * rate / k; } };
+  }
+
   return {
+    loanPlan: loanPlan, rentalYield: rentalYield,
     monthlyRate: monthlyRate, futureValue: futureValue, monthlyNeeded: monthlyNeeded, realRate: realRate, cagr: cagr,
     xnpv: xnpv, xirr: xirr, dca: dca, tradeResult: tradeResult, maxDrawdown: maxDrawdown, asOf: asOf,
     portfolioSummary: portfolioSummary, rebalance: rebalance, monthKey: monthKey

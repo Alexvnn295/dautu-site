@@ -1,0 +1,96 @@
+# Mục Bất động sản. Số liệu theo quý, nhập tay từ báo cáo đã công bố; mỗi khối ghi nguồn. Không nội suy, thiếu thì bỏ dòng.
+# Khi có báo cáo quý mới: cập nhật period, updated, tiles, state, prices, supply; thêm một dòng vào deals; giữ các quý cũ trong deals.
+period: "Quý III/2026"
+updated: "2026-12-26"
+sources:
+  cbre: {name: "CBRE Việt Nam, qua Doanh nghiệp và Tiếp thị", url: "https://doanhnghieptiepthi.vn/suc-mua-suy-yeu-gia-can-ho-thu-cap-tai-hai-do-thi-lon-ve-quanh-muc-60-trieu-dong-m2-161261201075206162.htm"}
+  cbre_all: {name: "CBRE Việt Nam, qua Vietnam.vn", url: "https://www.vietnam.vn/gia-binh-quan-can-ho-thu-cap-ha-noi-tp-hcm-giam-ve-60-trieu-m2"}
+  cbre_hcm: {name: "CBRE Việt Nam, qua VietnamBiz", url: "https://vietnambiz.vn/thi-truong-can-ho-tp-hcm-chung-lai-gia-thu-cap-giam-tren-10-tai-mot-so-du-an-2026101514220560.htm"}
+  vtv: {name: "VTV", url: "https://vtv.vn/bat-dong-san-cuoi-nam-2026-roi-xa-tam-ly-dau-co-tai-can-bang-ve-gia-tri-thuc-100261015155904045.htm"}
+  bxd_q3: {name: "Bộ Xây dựng, qua Diễn đàn Doanh nghiệp", url: "https://diendandoanhnghiep.vn/bat-dong-san-cuoi-nam-truoc-ap-luc-thanh-khoan-10187496.html"}
+  bxd_q2: {name: "Bộ Xây dựng, qua Thời báo Tài chính", url: "https://thoibaotaichinhvietnam.vn/bo-xay-dung-gia-ban-can-ho-chung-cu-co-xu-huong-giam-202686.html"}
+  bxd_q1: {name: "Bộ Xây dựng, qua Thời báo Tài chính", url: "https://thoibaotaichinhvietnam.vn/ha-noi-chung-cu-co-gia-trung-binh-128-trieu-dongm2-196364.html"}
+  bxd_q4: {name: "Bộ Xây dựng, qua Báo Pháp luật", url: "https://baomoi.com/bo-xay-dung-tang-nguon-cung-siet-chat-quan-ly-bat-dong-san-trong-nam-2026-c54285804.epi"}
+  bxd_price: {name: "Bộ Xây dựng, qua Đời sống Pháp luật", url: "https://doisongphapluat.com.vn/bo-xay-dung-gia-can-ho-chung-cu-dat-nen-co-xu-huong-giam-vao-cuoi-nam-a738071.html"}
+  savills: {name: "Savills, qua Kinh tế và Đô thị", url: "https://kinhtedothi.vn/thi-truong-chung-cu-cuoc-dua-gia-tri-thuc.990690.html"}
+  vietstock10: {name: "Vietstock", url: "https://vietstock.vn/2026/12/10-su-kien-bat-dong-san-noi-bat-nam-2026-4266-1527413.htm"}
+  policy: {name: "Vietstock, chính sách 2026", url: "https://vietstock.vn/2026/12/cac-chinh-sach-dinh-hinh-lai-thi-truong-bat-dong-san-nam-2026-4220-1524468.htm"}
+  horea: {name: "Dân trí, HoREA", url: "https://dantri.com.vn/bat-dong-san/canh-bao-lai-suat-tha-noi-mua-nha-16-18nam-horea-kien-nghi-giam-lai-20261209080247625.htm"}
+  promo: {name: "Index.vn, 26/12/2026", url: "https://index.vn/tin-tuc/lai-suat-ngay-hom-nay-26-12-2026-tien-gui-phan-hoa-vay-mua-nha-tu-3-99-nam"}
+  promo2: {name: "Thanh Niên", url: "https://thanhnien.vn/lai-suat-cho-vay-mua-nha-van-neo-cao-185261217213913272.htm"}
+  rent: {name: "Batdongsan.com.vn, qua MarketTimes", url: "https://markettimes.vn/gia-nha-da-giam-gia-thue-lai-tang-chuyen-gia-chi-ra-diem-roi-mua-bat-dong-san-cuoi-nam-2026-nguoi-cho-gia-re-hon-co-the-lo-co-hoi-136058.html"}
+  cw: {name: "Cushman & Wakefield, qua Tin nhanh Chứng khoán", url: "https://www.tinnhanhchungkhoan.vn/nguon-cung-bat-dong-san-khu-cong-nghiep-phia-bac-tiep-tuc-mo-rong-post402106.html"}
+  shs: {name: "SHS Research", url: "https://nhipsongnhadat.vn/shs-research-dong-von-fdi-tang-manh-nhu-cau-thue-dat-cong-nghiep-tiep-tuc-mo-rong.html"}
+summary: "Quý III/2026, giá căn hộ giảm ở cả Hà Nội và TP.HCM, giao dịch cả nước thấp nhất trong bốn quý, còn lãi vay sau ưu đãi vẫn ở mức hai chữ số."
+tiles:
+  - {label: "Căn hộ sơ cấp Hà Nội", value: "86", unit: "triệu/m²", change: "−9% so với quý trước", dir: -1}
+  - {label: "Căn hộ sơ cấp TP.HCM", value: "75", unit: "triệu/m²", change: "−2,3% so với quý trước", dir: -1}
+  - {label: "Giao dịch cả nước", value: "92.004", unit: "", change: "−32,7% so với cùng kỳ", dir: -1}
+  - {label: "Tồn kho (27/34 địa phương)", value: "51.950", unit: "căn, nền", change: "có xu hướng tăng", dir: 0}
+state:                                   # mark: 1 thuận lợi, 0 trung tính, −1 bất lợi cho thanh khoản và giá
+  - {name: "Giá bán", word: "Giảm", mark: -1, text: "Giá thứ cấp giảm 5% theo quý ở Hà Nội và 4% ở TP.HCM"}
+  - {name: "Giao dịch", word: "Giảm", mark: -1, text: "Quý III bằng khoảng 92% quý II và 67% cùng kỳ năm trước"}
+  - {name: "Nguồn cung mới", word: "Giảm", mark: 0, text: "Chủ đầu tư hoãn mở bán: ít hàng mới hơn, cạnh tranh cũng bớt căng"}
+  - {name: "Chi phí vay", word: "Cao", mark: -1, text: "Lãi thả nổi phổ biến 10,5–16%/năm, tùy nhóm ngân hàng"}
+  - {name: "Khung pháp lý", word: "Rõ hơn", mark: 1, text: "Ba luật mới đã thông qua, hơn 2.200 dự án được gỡ vướng"}
+points:
+  - head: "Người mua chờ, người bán bắt đầu nhượng bộ"
+    text: "Ở Hà Nội, số căn bán được trong quý III chỉ hơn 3.900, giảm 66% so với cùng kỳ và thấp nhất từ đầu năm 2024. Giá thứ cấp giảm theo năm lần đầu tiên sau thời gian dài tăng mạnh. Đây là dấu hiệu bên bán cần tiền đang chấp nhận giá thấp hơn, chứ chưa phải mọi phân khúc cùng giảm."
+    sources: [vtv, cbre]
+  - head: "Giá trung bình giảm một phần vì vị trí thay đổi"
+    text: "Giá sơ cấp Hà Nội giảm 9% có phần do nhiều căn mở bán ở vùng ven kéo bình quân xuống. Khi so hai quý, cần xem cùng một dự án hoặc cùng khu vực thay vì chỉ nhìn con số bình quân."
+    sources: [cbre_all]
+  - head: "Lãi vay là nút thắt lớn nhất"
+    text: "Khoản vay hết ưu đãi chuyển sang lãi thả nổi, nhóm ngân hàng nhà nước quanh 10,5–12,5%/năm, một số ngân hàng tư nhân 13–16%/năm. Với khoản vay dài, mỗi điểm phần trăm lãi suất làm tiền trả hằng tháng thay đổi rõ rệt; công cụ bên dưới giúp tính theo số của bạn."
+    sources: [horea]
+  - head: "Cho thuê đi ngược giá bán"
+    text: "Tại TP.HCM, giá rao bán chung cư giảm khoảng 3% trong quý III, còn giá thuê tăng khoảng 7%, lên bình quân 16 triệu đồng mỗi căn mỗi tháng. Tỷ suất cho thuê vì vậy nhích lên từ mức rất thấp, nhưng vẫn cần so với lãi tiền gửi trước khi kết luận."
+    sources: [rent]
+prices:                                  # triệu đồng/m²; q, y = % so với quý trước, cùng kỳ
+  note: "Căn hộ tính theo diện tích thông thủy, chưa gồm thuế và phí bảo trì; nhà liền thổ tính theo m² đất."
+  sources: [cbre, cbre_all]
+  rows:
+    - {name: "Căn hộ Hà Nội, sơ cấp", price: 86, q: -9, y: -6}
+    - {name: "Căn hộ Hà Nội, thứ cấp", price: 60, q: -5, y: -8}
+    - {name: "Căn hộ TP.HCM, sơ cấp", price: 75, q: -2.3, y: 1}
+    - {name: "Căn hộ TP.HCM, thứ cấp", price: 60, q: -4, y: 0}
+    - {name: "Biệt thự, liền kề Hà Nội, sơ cấp", price: 247, q: 18, y: 33}
+    - {name: "Biệt thự, liền kề Hà Nội, thứ cấp", price: 183, q: -6, y: -4}
+  compare: "Mỗi đơn vị khảo sát một rổ dự án khác nhau nên con số tuyệt đối không giống nhau. Cùng quý III, Savills ghi nhận giá sơ cấp Hà Nội khoảng 107 triệu đồng/m², Bộ Xây dựng nêu bình quân căn hộ khoảng 123 triệu đồng/m² ở Hà Nội và 108 triệu đồng/m² ở TP.HCM. Trang dùng một nguồn xuyên suốt để so các quý với nhau."
+  compare_sources: [savills, bxd_price]
+deals:                                   # số giao dịch thành công cả nước
+  - {period: "Quý IV/2025", value: 151382, source: bxd_q4}
+  - {period: "Quý I/2026", value: 139855, source: bxd_q1}
+  - {period: "Quý II/2026", value: 100005, source: bxd_q2}
+  - {period: "Quý III/2026", value: 92004, source: bxd_q3}
+supply:
+  sources: [vtv, cbre_hcm]
+  head: ["Quý III/2026", "Hà Nội", "TP.HCM"]
+  rows:
+    - ["Căn hộ mở bán mới", "khoảng 6.200 căn", "3.267 căn"]
+    - ["So với quý trước", "−28%", "chưa có số"]
+    - ["So với cùng kỳ", "chưa có số", "−53%"]
+    - ["Sức hấp thụ", "bán hơn 3.900 căn, −66% so với cùng kỳ", "45% hàng mới, giảm 24 điểm % theo quý"]
+loans:
+  sources: [promo, promo2, horea]
+  rows:                                  # khoảng lãi suất, %/năm
+    - {name: "Ưu đãi giai đoạn đầu", lo: 3.99, hi: 11.9, text: "Cố định 6–36 tháng, mức thấp nhất kèm điều kiện về tuổi và sản phẩm"}
+    - {name: "Thả nổi, ngân hàng nhà nước", lo: 10.5, hi: 12.5, text: "Mức phổ biến sau ưu đãi"}
+    - {name: "Thả nổi, một số ngân hàng tư nhân", lo: 13, hi: 16, text: "Cá biệt có nơi tới 18,7%/năm"}
+  extra: "Dư nợ tín dụng bất động sản đạt khoảng 5,21 triệu tỷ đồng cuối tháng 8/2026, tăng 9,5% so với cuối năm 2025. Lãi suất trái phiếu riêng lẻ của nhóm địa ốc bình quân 12,5%/năm trong tháng 10, cùng kỳ là 9,6%."
+  extra_sources: [vietstock10]
+industrial:
+  sources: [cw, shs]
+  head: ["Quý III/2026", "Miền Bắc", "Miền Nam"]
+  rows:
+    - ["Tỷ lệ lấp đầy đất công nghiệp", "khoảng 65%", "khoảng 75,8%"]
+    - ["Giá thuê đất so với cùng kỳ", "+0,8%", "+1,5%"]
+  text: "Phân khúc này theo nhịp riêng: nhu cầu thuê vẫn tăng nhờ vốn đầu tư nước ngoài, nhưng miền Bắc có thêm gần 1.500 ha mới trong chín tháng nên tỷ lệ lấp đầy giảm. Giá thuê tăng chậm hẳn so với mức 7–10% mỗi năm của giai đoạn 2021–2024."
+policy:
+  - {when: "1/1/2026", title: "Áp dụng bảng giá đất mới", text: "Đất vườn, ao chuyển sang đất ở được giảm tiền sử dụng đất, phần trong hạn mức chỉ nộp 30%.", source: vietstock10}
+  - {when: "1/3/2026", title: "Cấp mã định danh điện tử cho nhà ở", text: "Theo Nghị định 357/2025/NĐ-CP, mỗi mã gắn với thửa đất, dự án và vị trí căn nhà.", source: vietstock10}
+  - {when: "24/4/2026", title: "Nghị quyết 29/2026/QH16 gỡ dự án tồn đọng", text: "Đến hết tháng 11 đã xử lý 3.783 trong hơn 5.000 dự án, vốn khoảng 2,68 triệu tỷ đồng.", source: vietstock10}
+  - {when: "1/7/2026", title: "Luật Thuế thu nhập cá nhân mới có hiệu lực", text: "Thuế chuyển nhượng vẫn là 2% giá bán. Người chỉ có một nhà, đất ở duy nhất và sở hữu từ 183 ngày được miễn khi bán.", source: vietstock10}
+  - {when: "21/11/2026", title: "Quốc hội thông qua ba luật bất động sản", text: "Luật Đất đai, Nhà ở và Kinh doanh bất động sản. Tiền cọc nhà hình thành trong tương lai tối đa 5%, cấm thu tiền giữ chỗ khi chưa đủ điều kiện kinh doanh.", source: vietstock10}
+  - {when: "1/7/2027", title: "Ba luật mới bắt đầu có hiệu lực", text: "Luật Đất đai có một số quy định áp dụng theo mốc khác.", source: policy, next: true}
+  - {when: "1/1/2028", title: "Bảng giá đất theo cơ chế mới", text: "Bảng giá kèm hệ số điều chỉnh do Hội đồng nhân dân cấp tỉnh quyết định, theo chu kỳ ba năm.", source: policy, next: true}
