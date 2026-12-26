@@ -1,8 +1,10 @@
 {% import "_chrome.html" as chrome %}
 <!DOCTYPE html>
-<html lang="vi" data-build="{{ build_id }}">
+<html lang="vi" data-build="{{ build_id }}"{{ ' data-live="api/live"' | safe if mode == 'preview' and not standalone else '' }}>
 <head>
 {{ chrome.head(site.name ~ ' | ' ~ site.tagline, site.description, '' if standalone else site.url, root, site, build_id, has_vendor, money) }}
+{% if weekly and not standalone %}<link rel="alternate" type="application/rss+xml" title="Tổng kết tuần" href="feed.xml">{% endif %}
+
 {% if has_thumb %}<link rel="artifact-thumbnail" href="thumb.jpg">{% endif %}
 </head>
 <body>
@@ -19,6 +21,16 @@
     <noscript><p class="empty">Trang cần bật JavaScript để hiện bảng số liệu và biểu đồ.</p></noscript>
     {% else %}
     <noscript><p class="empty">Trang cần bật JavaScript để hiện bảng số liệu và biểu đồ. Các bài kiến thức bên dưới đọc được không cần JavaScript.</p></noscript>
+    {% if weekly %}
+    <section class="sec">
+      <h2>Tổng kết tuần</h2>
+      <div class="alist">
+        {% for w in weekly[:12] %}
+        <a href="tuan/{{ w.slug }}.html"><b>{{ w.title }}</b><span>{{ w.summary }}</span></a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
     <section class="sec">
       <h2>Kiến thức đầu tư</h2>
       <div class="alist">

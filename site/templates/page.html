@@ -3,11 +3,11 @@
 <html lang="vi">
 <head>
 {% set desc = item.summary if item.summary is defined and item.summary else (item.text[:155] if item.text is defined else site.description) %}
-{% set path = ('kien-thuc/' if kind == 'article' else '') ~ item.slug ~ '.html' %}
+{% set path = ('kien-thuc/' if kind == 'article' else 'tuan/' if kind == 'weekly' else '') ~ item.slug ~ '.html' %}
 {{ chrome.head(item.title ~ ' | ' ~ site.name, desc, site.url ~ path, root, site, build_id, has_vendor, money) }}
-{% if kind == 'article' %}
+{% if kind in ('article', 'weekly') %}
 <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Article", "headline": item.title, "description": desc,
-  "inLanguage": "vi", "dateModified": item.updated, "author": {"@type": "Person", "name": site.author},
+  "inLanguage": "vi", "dateModified": item.updated, "datePublished": item.updated, "author": {"@type": "Person", "name": site.author},
   "mainEntityOfPage": site.url ~ path} | tojson }}</script>
 {% endif %}
 </head>
@@ -17,12 +17,14 @@
   <article class="view">
     {% if kind == 'article' %}<p class="small"><a href="{{ root }}index.html#kien-thuc">‹ Kiến thức đầu tư</a></p>{% endif %}
 
+    {% if kind == 'weekly' %}<p class="small"><a href="{{ root }}index.html#tong-ket-tuan">‹ Tổng kết tuần</a></p>{% endif %}
+
     <header>
       <h1>{{ item.title }}</h1>
       {% if item.summary is defined and item.summary %}<p class="lede">{{ item.summary }}</p>{% endif %}
 
     </header>
-    <div class="prose">
+    <div class="prose{{ ' weekly' if kind == 'weekly' else '' }}">
 {{ item.html | safe }}
     </div>
     {% if item.updated is defined %}<p class="note" style="margin-top:18px">Cập nhật {{ item.updated[8:10] }}/{{ item.updated[5:7] }}/{{ item.updated[0:4] }}.</p>{% endif %}
@@ -37,6 +39,17 @@
     </section>
     {% endif %}
 
+    {% if kind == 'weekly' %}
+    <section class="sec">
+      <h2>Các tuần khác</h2>
+      <div class="alist">
+        {% for w in weekly if w.slug != item.slug %}{% if loop.index <= 6 %}
+        <a href="{{ w.slug }}.html"><b>Tuần {{ w.span }}</b><span>{{ w.summary }}</span></a>
+        {% endif %}{% endfor %}
+        <a href="{{ root }}index.html#co-phieu"><b>Bộ lọc cổ phiếu</b><span>Tra cứu từng mã trong danh mục theo dõi.</span></a>
+      </div>
+    </section>
+    {% endif %}
   </article>
 </main>
 {{ chrome.footer(root, site, asof, false) }}

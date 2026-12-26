@@ -1,0 +1,19 @@
+# Bối cảnh và lịch tuần tới cho bài tổng kết tuần. Khoá = ngày thứ Sáu của tuần được tổng kết.
+#   context: việc đã xảy ra trong tuần;  ahead: việc đã có lịch của tuần sau.
+# Mỗi ý: text (một, hai câu tự viết, chỉ nêu sự kiện, không nhận định triển vọng), source (tên nguồn), url (https).
+# Không bắt buộc: tuần không có ghi chú thì bài chỉ gồm số liệu.
+"2026-12-25":
+  context:
+    - text: "Thứ Tư 23/12 là phiên giao dịch cuối cùng của cổ phiếu niêm yết trên HNX; các mã này tạm ngừng giao dịch hai ngày 24 và 25/12 để chuyển sang HOSE. Vì vậy mức thay đổi tuần của chúng chỉ tính đến 23/12."
+      source: "Thương Trường"
+      url: "https://thuongtruong.com.vn/news/tu-ngay-2812-toan-bo-co-phieu-niem-yet-tren-hnx-chuyen-sang-hose-172374.html"
+  ahead:
+    - text: "Thứ Hai 28/12: gần 300 cổ phiếu từ HNX có phiên đầu tiên trên HOSE. Giá tham chiếu là giá đóng cửa ngày 23/12, biên độ thu về ±7% và HNX-Index ngừng tính."
+      source: "Báo Pháp luật Việt Nam"
+      url: "https://doanhnhan.baophapluat.vn/gan-300-co-phieu-hnx-chuyen-sang-hose-tu-ngay-28-12-bien-do-giam-con-7-va-dung-tinh-hnx-index.html"
+    - text: "Trong phiên 28/12, nhóm cổ phiếu chuyển sàn chỉ khớp lệnh theo lô chẵn."
+      source: "Thời báo Tài chính Việt Nam"
+      url: "https://thoibaotaichinhvietnam.vn/giao-dich-khop-lenh-theo-lo-chan-trong-phien-28-12-208431.html"
+    - text: "Tháng 1/2027: HOSE xem xét đưa cổ phiếu chuyển sàn vào các bộ chỉ số tại kỳ đánh giá định kỳ, nếu đạt tiêu chí."
+      source: "Sài Gòn Giải Phóng"
+      url: "https://www.sggp.org.vn/tu-ngay-28-12-co-phieu-hnx-chinh-thuc-giao-dich-tren-san-hose-voi-loat-quy-dinh-moi-post886333.html"

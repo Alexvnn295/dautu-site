@@ -115,7 +115,7 @@
     var tiles = el("div", { class: "grid-auto" });
     board.indices.forEach(function (ix) {
       var rows = [
-        el("div", { class: "lab", text: ix.name + " · " + fmt.date(board.asof) }),
+        el("div", { class: "lab", text: ix.name + " · " + (ix.live ? DT.liveNote(board.live) : fmt.date(board.asof)) }),
         el("div", { class: "val", text: fmt.num(ix.last, 2) }),
         el("div", { class: "dl" }, [DT.delta(ix.chg_1d, 2), el("span", { class: "muted", text: "  ·  " + (ix.pts_1d >= 0 ? "+" : "−") + fmt.num(Math.abs(ix.pts_1d), 2) + " điểm" })])
       ];
@@ -131,6 +131,10 @@
     // Mỗi ô lấy phiên gần nhất có đúng số đó (có phiên chỉ đối chiếu được một phần), và ghi ngày của chính số ấy.
     var lastOf = function (k) { return sess.filter(function (r) { return r[k] != null; }).slice(-1)[0]; };
     var lv = lastOf("value"), lf = lastOf("foreign"), lb = lastOf("adv"), today = [];
+    if (board.live && board.live.vn.adv != null) {
+      today.push(el("div", { class: "tile" }, [el("div", { class: "lab", text: "Độ rộng HOSE · " + DT.liveNote(board.live) }), breadthBar(board.live.vn)]));
+      if (board.live.vn.value) today.push(el("div", { class: "tile" }, [el("div", { class: "lab", text: "Khớp lệnh HOSE · " + DT.liveNote(board.live) }), el("div", { class: "val num", text: bn(board.live.vn.value) })]));
+    }
     if (lv) {
       var avg = sess.filter(function (r) { return r.value != null; }), avgV = avg.reduce(function (a, r) { return a + r.value; }, 0) / avg.length;
       today.push(el("div", { class: "tile" }, [el("div", { class: "lab", text: "Giá trị khớp lệnh HOSE · " + fmt.date(lv.date) }), el("div", { class: "val num", text: bn(lv.value) }),
@@ -141,7 +145,7 @@
       el("div", { class: "dl muted", text: lf.foreign > 0 ? "Mua ròng" : lf.foreign < 0 ? "Bán ròng" : "Cân bằng" })]));
     if (lb) today.push(el("div", { class: "tile" }, [el("div", { class: "lab", text: "Độ rộng HOSE · " + fmt.date(lb.date) }), breadthBar(lb)]));
     if (today.length) sec.appendChild(el("div", { class: "grid-auto", id: "session-today", style: { "margin-top": "14px" } }, today));
-    sec.appendChild(el("p", { class: "note", style: { "margin-top": "12px" }, text: "Giá đóng cửa phiên " + fmt.date(board.asof) + ". Biên độ 52 tuần, bảng mã và quỹ sẽ hiện khi trang chạy dữ liệu tự động hằng ngày." }));
+    sec.appendChild(el("p", { class: "note", style: { "margin-top": "12px" }, text: (board.live ? "Chỉ số " + DT.liveNote(board.live).toLowerCase() + ", nguồn VNDirect, có thể trễ vài phút. Các ô còn lại là số chốt phiên " : "Giá đóng cửa phiên ") + fmt.date(board.asof) + "." }));
     return sec;
   }
 
@@ -282,7 +286,10 @@
       var root = el("section", { class: "view" });
       if (DT.isHidden("channels")) {
         root.appendChild(landingHero());
-        root.appendChild(marketSection(market));
+        var ms = marketSection(DT.market || market);
+        root.appendChild(ms);
+        DT.liveListeners.push(function () { var x = marketSection(DT.market || market); ms.replaceWith(x); ms = x; });
+        var wk = DT.weeklyCard(); if (wk) root.appendChild(wk);
         if (market.board) [sessionsSection(market.board), goldSection(market.board)].forEach(function (x) { if (x) root.appendChild(x); });
         root.appendChild(featureSection());
         var tail = el("div");

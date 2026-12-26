@@ -17,8 +17,8 @@ import sys
 import yaml
 from pathlib import Path
 
-from . import compliance, demo, pipeline, sitegen, stocks_live, validate, snapshot
-from .http import Fetcher
+from . import compliance, demo, pipeline, sitegen, stocks_live, validate, snapshot, weekly
+from .http import FetchError, Fetcher
 
 
 def cmd_build(args) -> int:
@@ -74,7 +74,16 @@ def cmd_build(args) -> int:
                 print("[dautu] BỎ QUA danh mục cổ phiếu:", "; ".join(bad[:8]))
             else:
                 extra = stocks_live.apply(packs, pack)
-    stats = sitegen.build_site(packs, cfg, root, out, extra)
+    reports = []
+    if args.weekly and Path(args.weekly).exists():
+        store = json.loads(Path(args.weekly).read_text(encoding="utf-8"))["reports"]
+        bad = weekly.check(store)
+        if bad:
+            print("[dautu] KHÔNG XUẤT BẢN: tổng kết tuần lệch:", "; ".join(bad))
+            return 2
+        reports = weekly.items(store, weekly.load_notes(root))
+        extra[weekly.STORE] = json.dumps({"reports": store}, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    stats = sitegen.build_site(packs, cfg, root, out, extra, reports)
     hits = compliance.scan_dir(out)
     links = sitegen.check_links(out)
     for h in hits:
@@ -184,6 +193,29 @@ def cmd_stocks_fetch(args) -> int:
     return code
 
 
+def cmd_weekly(args) -> int:
+    """Tạo bài tổng kết các tuần đã khép từ snapshot và gói cổ phiếu; nối với các tuần đã đăng trên website."""
+    from datetime import date as _date
+    from .sources import live
+    root = Path(args.root)
+    try:
+        store = weekly.previous(Fetcher(budget_seconds=60), args.base_url) if args.base_url else []
+    except FetchError as e:
+        print(f"[dautu] KHÔNG ĐỌC ĐƯỢC các tuần đã đăng ({e}); dừng để không làm mất bài cũ", file=sys.stderr)
+        return 5
+    pack = json.loads(Path(args.stocks).read_text(encoding="utf-8")) if args.stocks and Path(args.stocks).exists() else None
+    new = weekly.update(store, snapshot.load(root), pack, _date.fromisoformat(args.today) if args.today else live.today_vn())
+    errs = weekly.check(new)
+    if errs:
+        print("[dautu] tổng kết tuần mới KHÔNG ĐẠT, giữ các tuần cũ: " + "; ".join(errs), file=sys.stderr)
+        new = store
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"reports": new}, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+    print(f"[dautu] tổng kết tuần: {len(new)} bài" + (f", mới nhất: {weekly.title(new[0])}" if new else "") + f" → {out}")
+    return 0
+
+
 def cmd_snapshot_update(args) -> int:
     """Nạp bản vá JSON vào config/snapshot.yaml; chỉ ghi khi qua mọi bước đối chiếu."""
     root = Path(args.root)
@@ -207,6 +239,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--hide-demo", action="store_true",
                    help="bỏ toàn bộ dữ liệu mẫu, ẩn mục Kênh đầu tư, Quỹ mở, Cổ phiếu (dùng kèm --snapshot cho bản xem trước)")
     b.add_argument("--stocks", help="tệp JSON do stocks-fetch tạo: đưa danh mục cổ phiếu thật vào bản dựng (dùng kèm --hide-demo)")
+    b.add_argument("--weekly", help="tệp JSON do lệnh weekly tạo: đưa các bài tổng kết tuần vào bản dựng")
     b.add_argument("--standalone", action="store_true",
                    help="chỉ dựng ứng dụng một trang (index.html + assets + data), dùng khi xuất bản làm Artifact")
     b.add_argument("--no-repo-link", action="store_true", help="bỏ liên kết “Mã nguồn” ở chân trang")
@@ -234,6 +267,13 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument("--budget", type=float, default=300, help="số giây tối đa cho việc gọi mạng")
     st.add_argument("--base-url", help="URL website đang chạy: lấy lại danh mục cũ khi lượt mới không đạt")
     st.set_defaults(fn=cmd_stocks_fetch)
+    w = sub.add_parser("weekly", help="tạo bài tổng kết tuần từ config/snapshot.yaml và gói cổ phiếu, ghi ra tệp JSON cho bước build --weekly")
+    w.add_argument("--root", default=str(pipeline.ROOT))
+    w.add_argument("--stocks", default="build/stocks_pack.json")
+    w.add_argument("--base-url", help="URL website đang chạy: đọc lại các tuần đã đăng")
+    w.add_argument("--today", help="ngày coi là hôm nay (YYYY-MM-DD)")
+    w.add_argument("--out", default="build/weekly.json")
+    w.set_defaults(fn=cmd_weekly)
     args = ap.parse_args(argv)
     return args.fn(args)
 

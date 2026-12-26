@@ -266,7 +266,7 @@ def test_standalone_build_is_a_single_page_app(packs, cfg, tmp_path):
     assert sitegen.check_links(out) == [] and compliance.scan_dir(out) == []
     files = sorted(str(p.relative_to(out)) for p in out.rglob("*") if p.is_file())
     assert files == ["assets/app.css", "assets/app.js"] + sorted(f"data/{p.name}" for p in (out / "data").glob("*.json")) + ["index.html"] + thumb
-    assert len(files) == 15 + len(thumb)                                               # không mang theo tệp nào của bên thứ ba
+    assert len(files) == 16 + len(thumb)                                               # không mang theo tệp nào của bên thứ ba
     # Thư viện biểu đồ: đúng một thẻ script ngoài, ghim phiên bản, có mã băm toàn vẹn khớp bản đã kiểm thử
     ext = re.findall(r'<(?:script|link)[^>]+(?:src|href)="(https://[^"]+)"[^>]*>', html)
     assert len(ext) == 1 and re.fullmatch(r"https://cdn\.jsdelivr\.net/npm/echarts@\d+\.\d+\.\d+/dist/echarts\.min\.js", ext[0])

@@ -40,6 +40,7 @@ def url(tmp_path_factory, browser):
 @pytest.fixture(params=[(1280, 900), (390, 844)], ids=["desktop", "mobile"])
 def page(browser, request):
     ctx = browser.new_context(viewport={"width": request.param[0], "height": request.param[1]})
+    ctx.route("**/api/live*", lambda r: r.fulfill(json={}))   # máy chủ tĩnh không có Worker
     p = ctx.new_page()
     p.errors = []
     p.on("pageerror", lambda e: p.errors.append(str(e)))

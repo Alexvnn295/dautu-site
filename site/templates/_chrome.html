@@ -59,7 +59,7 @@
       <a href="{{ pre }}#tong-quan">Tổng quan thị trường</a><a href="{{ pre }}#theo-doi">Theo dõi và cảnh báo</a>
       <a href="{{ pre }}#cong-cu">Công cụ tính</a><a href="{{ pre }}#danh-muc">Danh mục của tôi</a><a href="{{ pre }}#bang-gia">Bảng giá</a></nav>
     <nav aria-label="Tài nguyên"><h2 class="ftr-h">Tài nguyên</h2>
-      <a href="{{ pre }}#kien-thuc">Kiến thức đầu tư</a><a href="{{ pre }}#phuong-phap">Phương pháp và nguồn dữ liệu</a>
+      <a href="{{ pre }}#tong-ket-tuan">Tổng kết tuần</a><a href="{{ pre }}#kien-thuc">Kiến thức đầu tư</a><a href="{{ pre }}#phuong-phap">Phương pháp và nguồn dữ liệu</a>
       <a href="{{ pre }}#du-lieu">Trạng thái dữ liệu</a><a href="{{ pre }}#hoi-dap">Câu hỏi thường gặp</a>
       {% if site.repo %}<a href="{{ site.repo }}" rel="noopener">Mã nguồn</a>{% endif %}</nav>
     <nav aria-label="Về chúng tôi"><h2 class="ftr-h">Về chúng tôi</h2>
@@ -69,7 +69,7 @@
       {% if site.channel_url %}<a href="{{ site.channel_url }}" rel="noopener">Kênh {{ site.channel_name }}</a>{% endif %}</nav>
   </div>
   <div class="wrap ftr-legal">
-    <p>{{ site.name }} cung cấp dữ liệu, công cụ và kiến thức để tham khảo; không phải khuyến nghị mua bán hay tư vấn đầu tư. Số liệu là giá cuối ngày, có thể chậm hoặc sai sót; kết quả quá khứ không báo trước tương lai. Bạn tự chịu trách nhiệm với quyết định của mình.</p>
+    <p>{{ site.name }} cung cấp dữ liệu, công cụ và kiến thức để tham khảo; không phải khuyến nghị mua bán hay tư vấn đầu tư. Số liệu là giá cuối ngày, hoặc giá trong phiên khi có ghi giờ, có thể chậm hoặc sai sót; kết quả quá khứ không báo trước tương lai. Bạn tự chịu trách nhiệm với quyết định của mình.</p>
     {% if site.owner and site.owner.legal_name %}<p class="ftr-owner">Chủ sở hữu: {{ site.owner.legal_name }} (cá nhân){% if site.contact %} · Email: <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>{% endif %}{% if site.owner.phone %} · Điện thoại: {{ site.owner.phone }}{% endif %}. Trang không bán hàng, không thu tiền.</p>{% endif %}
     <p>Số liệu cập nhật đến <span id="asof">{{ asof[8:10] }}/{{ asof[5:7] }}/{{ asof[0:4] }}</span>. © {{ asof[0:4] }} {{ site.author }}{% if site.owner %} · <a href="{{ site.owner.url }}" rel="noopener">{{ site.owner.url | replace('https://', '') }}</a>{% endif %}.</p>
   </div>

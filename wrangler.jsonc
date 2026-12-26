@@ -10,7 +10,9 @@
     "html_handling": "auto-trailing-slash"
   },
   "routes": [{ "pattern": "dautu.dulieuphantich.com", "custom_domain": true }],
-  // Giờ UTC. 03:15 = 10:15 (giữa phiên, giá vàng/tỷ giá), 09:45 = 16:45 (sau đóng cửa), 14:15 = 21:15 (khối ngoại chốt) — thứ Hai–thứ Sáu (ghi MON-FRI: Cloudflare đếm 1 = Chủ nhật)
-  "triggers": { "crons": ["15 3 * * MON-FRI", "45 9 * * MON-FRI", "15 14 * * MON-FRI"] },
+  // Giờ UTC. 03:15 = 10:15 (giữa phiên, giá vàng/tỷ giá), 09:45 = 16:45 (sau đóng cửa), 14:15 = 21:15 (khối ngoại chốt) — thứ Hai–thứ Sáu;
+  // 01:15 = 08:15 thứ Bảy (đăng bài tổng kết tuần) và Chủ nhật (bù nếu thứ Bảy lỗi). Ghi tên ngày: Cloudflare đếm 1 = Chủ nhật.
+  // Trong phiên, số liệu trực tiếp đi qua /api/live, không cần dựng lại
+  "triggers": { "crons": ["15 3,14 * * MON-FRI", "45 9 * * MON-FRI", "15 1 * * SAT,SUN"] },
   "observability": { "enabled": true }
 }

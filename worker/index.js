@@ -3,8 +3,12 @@
 // Lịch (wrangler.jsonc > triggers.crons) gọi Deploy Hook của Workers Builds → Cloudflare dựng lại từ nhánh main;
 // bước dựng (tools/cloudflare_build.sh) lấy số liệu cuối ngày thẳng từ API công khai rồi mới tạo trang.
 // DEPLOY_HOOK_URL là secret (Settings > Variables and secrets), không nằm trong repo.
+// Trong phiên, trang đang mở hỏi /api/live mỗi phút (worker/live.js) nên không cần dựng lại để có giá mới.
+import { handleLive } from "./live.js";
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
+    if (new URL(request.url).pathname === "/api/live") return handleLive(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 

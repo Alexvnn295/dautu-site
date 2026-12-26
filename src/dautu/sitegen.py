@@ -12,15 +12,16 @@ import json
 import re
 import shutil
 from datetime import datetime, timezone
+from email.utils import format_datetime
 from pathlib import Path
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-JS_ORDER = ["finance.js", "commerce-core.js", "core.js", "ambient.js", "art.js", "charts.js", "account.js", "search.js", "view-home.js", "view-channels.js", "view-funds.js",
-            "view-stocks.js", "view-tools.js", "view-portfolio.js", "view-info.js", "view-commerce.js", "main.js"]
+JS_ORDER = ["finance.js", "commerce-core.js", "core.js", "ambient.js", "art.js", "charts.js", "account.js", "live.js", "search.js", "view-home.js", "view-channels.js", "view-funds.js",
+            "view-stocks.js", "view-tools.js", "view-portfolio.js", "view-info.js", "view-weekly.js", "view-commerce.js", "main.js"]
 NAV = [("tong-quan", "Tổng quan"), ("theo-doi", "Theo dõi"), ("kenh-dau-tu", "Kênh đầu tư"), ("quy-mo", "Quỹ mở"),
-       ("co-phieu", "Cổ phiếu"), ("cong-cu", "Công cụ"), ("danh-muc", "Danh mục"), ("kien-thuc", "Kiến thức"), ("bang-gia", "Bảng giá")]
+       ("co-phieu", "Cổ phiếu"), ("tong-ket-tuan", "Tổng kết tuần"), ("cong-cu", "Công cụ"), ("danh-muc", "Danh mục"), ("kien-thuc", "Kiến thức"), ("bang-gia", "Bảng giá")]
 
 
 def dump_json(obj, path: Path) -> None:
@@ -135,7 +136,19 @@ def echarts_cdn(root: Path) -> dict | None:
     return out
 
 
-def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_files: dict[str, str] | None = None) -> dict:
+def rss(site: dict, weekly: list[dict]) -> str:
+    """Nguồn cấp RSS cho các bài tổng kết tuần (20 bài mới nhất)."""
+    base, e = site["url"].rstrip("/") + "/", html.escape
+    item = lambda w: (f"<item><title>{e(w['title'])}</title><link>{e(base)}tuan/{w['slug']}.html</link>"                 # noqa: E731
+                      f"<guid>{e(base)}tuan/{w['slug']}.html</guid><description>{e(w['summary'])}</description>"
+                      f"<pubDate>{format_datetime(datetime.fromisoformat(w['updated'] + 'T08:00:00+07:00'))}</pubDate></item>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+            f"<title>{e(site['name'])}: Tổng kết tuần</title><link>{e(base)}</link><description>{e(site['tagline'])}</description>"
+            f"<language>vi</language>{''.join(map(item, weekly[:20]))}</channel></rss>\n")
+
+
+def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_files: dict[str, str] | None = None,
+               weekly: list[dict] | None = None) -> dict:
     """Dựng toàn bộ website vào ``out``. Trả về thống kê (số tệp, dung lượng, mã bản dựng)."""
     site_dir = root / "site"
     if out.exists():
@@ -150,6 +163,12 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
         raise ValueError("commerce.forms_endpoint phải là URL https")
     packs["meta.json"] = {**packs["meta.json"], "affiliates": money["affiliates"], "forms_endpoint": forms}
     packs["commerce.json"] = content["commerce"]
+    weekly = weekly or []
+    packs["weekly.json"] = {"reports": [{k: w[k] for k in ("slug", "title", "summary", "span", "chg", "last", "updated")} for w in weekly]}
+    for w in weekly:
+        packs[f"tuan-{w['slug']}.json"] = {k: w[k] for k in ("slug", "title", "summary", "html", "updated")}
+    if weekly:
+        packs["meta.json"]["weekly"] = {k: weekly[0][k] for k in ("slug", "title", "summary", "span")}
     packs["knowledge.json"] = {
         "articles": [{k: a[k] for k in ("slug", "title", "summary", "html", "updated") if k in a} for a in content["articles"]],
         "pages": [{k: p[k] for k in ("slug", "title", "html", "updated") if k in p} for p in content["pages"]],
@@ -184,7 +203,7 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
     meta = packs["meta.json"]
     ctx = {"site": cfg["site"], "nav": NAV, "build_id": build_id, "mode": "preview" if meta.get("hidden") else meta["mode"], "asof": meta["asof"],
            "has_vendor": has_vendor, "year": meta["asof"][:4], "features": cfg["features"], "money": money,
-           "articles": content["articles"], "pages": content["pages"]}
+           "articles": content["articles"], "pages": content["pages"], "weekly": weekly}
     # Bản "một ứng dụng" (dùng làm Artifact trong Claude): chỉ index.html + assets + data, không có trang tĩnh phụ.
     ctx["standalone"] = standalone
     ctx["cdn_echarts"] = cdn_echarts
@@ -205,6 +224,12 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
             (out / "kien-thuc" / f"{a['slug']}.html").write_text(
                 page_tpl.render(root="../", item=a, kind="article", **ctx), encoding="utf-8")
             urls.append(f"kien-thuc/{a['slug']}.html")
+        if weekly:
+            (out / "tuan").mkdir()
+            for w in weekly:
+                (out / "tuan" / f"{w['slug']}.html").write_text(page_tpl.render(root="../", item=w, kind="weekly", **ctx), encoding="utf-8")
+                urls.append(f"tuan/{w['slug']}.html")
+            (out / "feed.xml").write_text(rss(cfg["site"], weekly), encoding="utf-8")
         (out / "404.html").write_text(page_tpl.render(root="", kind="page", item={
             "slug": "404", "title": "Không tìm thấy trang",
             "html": '<p>Đường dẫn này không tồn tại. Quay về <a href="index.html">trang chủ</a>.</p>'}, **ctx), encoding="utf-8")
@@ -212,7 +237,8 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
         base = cfg["site"]["url"].rstrip("/") + "/"
         today = meta["asof"]
         sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-        sitemap += [f"  <url><loc>{html.escape(base + u)}</loc><lastmod>{today}</lastmod></url>" for u in urls]
+        fixed = {f"tuan/{w['slug']}.html": w["updated"] for w in weekly}
+        sitemap += [f"  <url><loc>{html.escape(base + u)}</loc><lastmod>{fixed.get(u, today)}</lastmod></url>" for u in urls]
         (out / "sitemap.xml").write_text("\n".join(sitemap + ["</urlset>"]) + "\n", encoding="utf-8")
         (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
         (out / ".nojekyll").write_text("", encoding="utf-8")

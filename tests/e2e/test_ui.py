@@ -841,7 +841,7 @@ def test_preview_build_shows_only_real_numbers(browser, tmp_path):
             import yaml
             from tests.e2e.fmt_vn import vn_num
             vni = yaml.safe_load(open("config/snapshot.yaml", encoding="utf-8"))["indices"][0]["last"]
-            assert "Bản xem trước" in body and f"{vni:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") in body
+            assert "Số liệu thật, đã đối chiếu" in body and f"{vni:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") in body
             snap = yaml.safe_load(open("config/snapshot.yaml", encoding="utf-8"))
             det = [r for r in snap["sessions"] if "foreign" in r]                # phiên có số khối ngoại (cột khác có thể trống)
             rows = page.locator("#sessions table tbody tr")                     # bảng các phiên: mới nhất ở trên

@@ -44,7 +44,7 @@
       var names = { indices: "Chỉ số thị trường", stocks: "Giá cổ phiếu", funds: "NAV quỹ mở", channels: "So sánh kênh" };
       var SETS = { prices: "Giá cổ phiếu", indices: "Chỉ số", navs: "NAV quỹ", cross: "Đối chiếu nguồn", packs: "Gói dữ liệu", gold: "Vàng", usd: "Tỷ giá" };
       root.appendChild(el("header", {}, [el("h1", { text: "Trạng thái dữ liệu" }),
-        el("p", { class: "lede", text: (m.hidden && m.hidden.length ? "Bản xem trước: chưa chạy lượt lấy dữ liệu tự động; chỉ có số liệu thật nhập tay" + (m.snapshot ? " ngày " + fmt.date(m.snapshot.asof) : "") + ". " : m.mode === "demo" ? "Trang đang chạy bằng dữ liệu mẫu (mô phỏng). " : "") + "Lượt cập nhật gần nhất: " + fmt.date(m.asof) + ". Bảng dưới cho biết mỗi bộ số liệu mới đến ngày nào và lấy từ đâu." })]));
+        el("p", { class: "lede", text: (m.hidden && m.hidden.length ? "Số liệu thật lấy tự động từ API công khai" + (m.snapshot ? ", chốt đến phiên " + fmt.date(m.snapshot.asof) : "") + ". " : m.mode === "demo" ? "Trang đang chạy bằng dữ liệu mẫu (mô phỏng). " : "") + "Lượt cập nhật gần nhất: " + fmt.date(m.asof) + ". Bảng dưới cho biết mỗi bộ số liệu mới đến ngày nào và lấy từ đâu." })]));
       root.appendChild(DT.plainTable({ text: true, head: ["Bộ dữ liệu", "Số liệu đến ngày", "Số mục", "Nguồn"], rows: Object.keys(m.datasets).map(function (k) {
         var d = m.datasets[k]; return [names[k] || k, fmt.date(d.asof), String(m.counts[k] != null ? m.counts[k] : "—"), d.source || (m.mode === "demo" ? "Mô phỏng" : "—")];
       }) }));

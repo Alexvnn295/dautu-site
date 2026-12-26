@@ -12,4 +12,4 @@ def _jsonc(path):
 
 def test_crons_are_weekdays_by_name():
     crons = _jsonc(ROOT / "wrangler.jsonc")["triggers"]["crons"]
-    assert crons and all(c.split()[4] == "MON-FRI" for c in crons)   # Cloudflare đếm 1 = Chủ nhật: không dùng 1-5
+    assert crons and {c.split()[4] for c in crons} == {"MON-FRI", "SAT,SUN"}   # Cloudflare đếm 1 = Chủ nhật: không dùng 1-5

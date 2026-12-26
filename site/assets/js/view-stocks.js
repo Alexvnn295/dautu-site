@@ -53,7 +53,7 @@
         return el("span", { class: "symcell" }, [DT.watchToggle(r.symbol), el("span", {}, [el("a", { class: "sym", href: "#co-phieu-" + r.symbol, text: r.symbol }), r.stale ? el("span", { class: "tag", text: "Giá " + fmt.date(r.date) }) : null, el("span", { class: "sub2", text: r.name })])]); } },
       { key: "sec", label: "Ngành", align: "l", val: function (r) { return r.sector; } },
       { key: "px", label: "Giá (₫)", val: function (r) { return r.price; }, cell: function (r) { return fmt.num(r.price); } },
-      { key: "d1", label: "1 ngày", val: function (r) { return r.chg_1d; }, cell: function (r) { return DT.delta(r.chg_1d, 1, { arrow: false }); } },
+      { key: "d1", label: "1 ngày", val: function (r) { return r.chg_1d; }, cell: function (r) { return r.limit ? el("span", {}, [DT.delta(r.chg_1d, 1, { arrow: false }), el("span", { class: "tag", text: r.limit > 0 ? "Trần" : "Sàn" })]) : DT.delta(r.chg_1d, 1, { arrow: false }); } },
       { key: "m1", label: "1 tháng", val: function (r) { return r.ret["1M"]; }, cell: function (r) { return DT.delta(r.ret["1M"], 1, { arrow: false }); } },
       { key: "y1", label: "1 năm", val: function (r) { return r.ret["1Y"]; }, cell: function (r) { return DT.delta(r.ret["1Y"], 1, { arrow: false }); } },
       { key: "pe", label: "P/E", firstDir: "asc", title: "Giá trên lợi nhuận mỗi cổ phiếu", val: function (r) { return r.pe; }, cell: function (r) { return ratio(r.pe); } },
@@ -91,6 +91,7 @@
       el("label", { class: "check" }, [el("input", { id: "st-ma", type: "checkbox", onchange: function (e) { st.ma = e.target.checked; update(); } }), "Giá trên trung bình 200 phiên"])
     ]));
     box.appendChild(count); box.appendChild(table); update();
+    DT.liveListeners.push(update);
     return box;
   }
 
@@ -153,6 +154,7 @@
       DT.chips(Object.keys(BY).map(function (k) { return [k, BY[k][0]]; }), st.by, function (v) { st.by = v; draw(); }, "Kỳ biến động"),
       DT.chips(Object.keys(SIZE).map(function (k) { return [k, "Ô theo " + SIZE[k][2]]; }), st.size, function (v) { st.size = v; draw(); }, "Cỡ ô")]));
     box.appendChild(holder); draw();
+    DT.liveListeners.push(function () { if (st.by === "chg_1d") draw(); });
     return box;
   }
 
@@ -207,6 +209,9 @@
         el("p", { class: "lede", text: data.rows.length ? data.rows.length + " mã trong danh mục theo dõi, giá đóng cửa đến " + fmt.date(data.asof) + "." +
           (cur ? "" : " Mỗi cột là một phép đo trên số liệu quá khứ. Bốn cột cuối cho biết mã đứng ở đâu trong nhóm (0 thấp nhất, 100 cao nhất) theo từng tiêu chí.") : "" })
       ]));
+      var liveP = el("p", { class: "live-note" });
+      function liveText() { liveP.hidden = !data.live; if (data.live) liveP.textContent = DT.liveNote(data.live) + ": giá và mức thay đổi 1 ngày lấy từ VNDirect, có thể trễ vài phút. Các cột khác theo giá đóng cửa " + fmt.date(data.asof) + "."; }
+      liveText(); DT.liveListeners.push(liveText); root.appendChild(liveP);
       if (!data.rows.length) { root.appendChild(DT.emptyState("Chưa lấy được dữ liệu cổ phiếu trong lượt cập nhật gần nhất.")); return root; }
       root.appendChild(el("nav", { class: "chips subtabs", "aria-label": "Cách xem cổ phiếu" }, TABS.map(function (t) {
         return el("a", { class: "chip", href: "#co-phieu" + (t[0] ? "-" + t[0] : ""), text: t[1], "aria-current": t[0] === cur ? "page" : null });
@@ -232,8 +237,11 @@
       if (!row) { root.appendChild(el("h1", { text: "Không có mã " + sym })); root.appendChild(DT.emptyState("Mã này không nằm trong danh mục theo dõi hiện tại.")); return root; }
       root.appendChild(el("header", {}, [el("div", { class: "row" }, [el("h1", { text: row.symbol }), DT.watchToggle(row.symbol)]), el("p", { class: "lede", text: row.name }),
         el("div", { class: "row", style: { "margin-top": "10px" } }, [row.exchange ? el("span", { class: "tag", text: row.exchange }) : null, el("span", { class: "tag", text: row.sector }), row.vn30 ? el("span", { class: "tag", text: "VN30" }) : null])]));
+      function priceTile() { return DT.tile(row.live ? DT.liveNote(data.live) : "Giá đóng cửa · " + fmt.date(row.date), fmt.num(row.price) + " ₫", DT.delta(row.chg_1d, 2)); }
+      var pt = priceTile();
+      DT.liveListeners.push(function () { var x = priceTile(); pt.replaceWith(x); pt = x; });
       root.appendChild(el("div", { class: "tiles" }, [
-        DT.tile("Giá đóng cửa · " + fmt.date(row.date), fmt.num(row.price) + " ₫", DT.delta(row.chg_1d, 2)),
+        pt,
         DT.tile("1 năm", fmt.pct(row.ret["1Y"])), DT.tile("P/E", ratio(row.pe)), DT.tile("P/B", ratio(row.pb)), DT.tile("ROE", share(row.roe)),
         DT.tile("Cổ tức trên giá", share(row.div_yield)),
         DT.tile("Vốn hoá", row.mcap == null ? "—" : fmt.money(row.mcap * 1e9)), DT.tile("GTGD bình quân 20 phiên", row.adv_20 == null ? "—" : fmt.num(row.adv_20, 1) + " tỷ"),

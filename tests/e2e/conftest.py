@@ -81,6 +81,7 @@ class Session:
         opts.update(ctx)
         self.base = base_url
         self.context = browser.new_context(**opts)
+        self.context.route("**/api/live*", lambda r: r.fulfill(json={}))   # máy chủ tĩnh không có Worker
         self.page = self.context.new_page()
         self.problems: list[str] = []
         self.page.on("console", lambda m: self.problems.append(f"console: {m.text}") if m.type == "error" else None)
