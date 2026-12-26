@@ -49,7 +49,7 @@
       return [x.to == null ? "Từ " + fmt.num(x.from || 0) + unit(x) : !x.from ? "Dưới " + fmt.num(x.to) + unit(x) : fmt.num(x.from) + " đến dưới " + fmt.num(x.to) + unit(x), x.fee ? fmt.num(x.fee, 2) + "%" : "Miễn phí"];
     });
     return el("section", { class: "sec" }, [el("h2", { text: "Phí khi bán" }), DT.plainTable({ head: ["Thời gian nắm giữ", "Phí bán"], rows: rows }),
-      el("p", { class: "note", style: { "margin-top": "8px" }, text: "Biểu phí theo Fmarket; mua qua nơi khác có thể khác. Phí này tách riêng với thuế 0,1% khi bán." })]);
+      el("p", { class: "note", style: { "margin-top": "8px" }, text: "Biểu phí theo Fmarket; mua qua nơi khác có thể khác. Phí này tách riêng với thuế 0,1% trên giá trị bán; nắm giữ từ 2 năm được miễn thuế từ 01/7/2026." })]);
   }
 
   DT.views.funds = function () {
@@ -148,7 +148,7 @@
           series = [{ name: row.code, color: 1, t: s.t, v: rebased(s).v }, { name: "VN-Index", color: "muted", t: b.t, v: rebased(b).v }];
         } else series = [{ name: row.code, color: 1, t: s.t, v: s.v }];
         chartBox.replaceChildren(DT.lineFigure({
-          title: st.vs ? row.code + " so với VN-Index" : "NAV mỗi chứng chỉ quỹ", sub: st.vs ? "Cả hai quy về 100 tại " + fmt.day(s.t[0]) + ", ngày sớm nhất có đủ hai chuỗi" : "Đồng, số liệu cuối tuần",
+          title: st.vs ? row.code + " so với VN-Index" : "NAV mỗi chứng chỉ quỹ", sub: st.vs ? "Cả hai quy về 100 tại " + fmt.day(s.t[0]) + ", ngày sớm nhất có đủ hai chuỗi" : data.step === "month" ? "Đồng, số liệu cuối tháng, bốn năm gần nhất" : "Đồng, số liệu cuối tuần; cũ hơn 5 năm là cuối tháng",
           series: series, endLabels: st.vs, refLine: st.vs ? 100 : null,
           yFmt: function (v) { return fmt.num(v, 0); }, tipFmt: function (v) { return fmt.num(v, st.vs ? 1 : 2); },
           table: function () { return DT.monthlyTable(series, function (v) { return fmt.num(v, st.vs ? 1 : 2); }); }

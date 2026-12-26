@@ -63,7 +63,7 @@ def parse_funds(payload) -> pd.DataFrame:
             "type": _classify(r),
             "manager": str(owner.get("shortName") or owner.get("name") or "").strip(),
             "mgmt_fee": r.get("managementFee"),
-            "inception": _ms_to_date(r.get("firstIssueAt")),
+            "inception": first if (first := _ms_to_date(r.get("firstIssueAt"))) and first > "2000" else None,      # Fmarket để 0 khi chưa có ngày
             "nav": r.get("nav"),
             "nav_date": _ms_to_date(chg.get("updateAt")),
             "min_buy": r.get("buyMinValue"),
