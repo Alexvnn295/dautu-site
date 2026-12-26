@@ -18,7 +18,7 @@ def test_file_is_valid_and_neutral():
     assert not compliance.scan_text(h, is_html=True) and "<script" not in h and "None" not in h
     for i, _ in realty.SECTIONS:
         assert f'id="{i}"' in h and f'href="#{i}"' in h
-    assert "92.004" in h and "−9%" in h
+    assert all(t["value"] in h for t in d["tiles"]) and f'{d["deals"][-1]["value"]:,}'.replace(",", ".") in h and d["period"] in h
 
 
 @pytest.mark.parametrize("change", [lambda d: d["deals"][0].update(source="la"), lambda d: d["loans"]["rows"][0].update(hi=99), lambda d: d["deals"].pop()])
