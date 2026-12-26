@@ -1,11 +1,11 @@
-"""Bài tổng kết tuần, tạo tự động từ số liệu đã đối chiếu (``config/snapshot.yaml`` + gói cổ phiếu).
+"""Bài đánh giá thị trường theo tuần, tạo tự động từ số liệu đã đối chiếu (``config/snapshot.yaml`` + gói cổ phiếu).
 
 Mỗi tuần một bản ghi thô (chỉ có số và ghi chú có nguồn), lưu ở ``data/store/weekly.json`` trên website; HTML kết xuất
 lại từ bản ghi thô ở mỗi lần dựng. Bản dựng không ghi ngược vào repo nên các tuần cũ được đọc lại từ website đang chạy.
 
 - Tuần được viết từ thứ Bảy. Trong lúc chưa có phiên của tuần sau, mỗi lần dựng tính lại (bù phiên lấy chậm);
   khi đã có phiên tuần sau thì giữ nguyên.
-- Chỉ mô tả việc đã xảy ra. Không nhận định triển vọng, không khuyến nghị; thiếu số liệu thì bỏ mục đó.
+- Bảng tiêu chí, sự kiện và phần viết tay lấy từ ``review.py``. Chỉ đánh giá việc đã xảy ra, không khuyến nghị; thiếu số liệu thì bỏ mục đó.
 """
 from __future__ import annotations
 
@@ -13,12 +13,9 @@ import html
 import re
 from bisect import bisect_left, bisect_right
 from datetime import date, timedelta
-from pathlib import Path
 from statistics import median
 
-import yaml
-
-from . import snapshot
+from . import review, snapshot
 from .http import FetchError, Fetcher
 
 EPOCH = date(1970, 1, 1)
@@ -63,11 +60,11 @@ def _indices(rows: list[dict], before: list[dict]) -> list[dict]:
     return out
 
 
-def _stocks(pack: dict | None, end: date) -> dict | None:
-    """Biến động tuần từng mã. Mốc so sánh là giá đóng cửa cuối cùng trước tuần; mã không có phiên nào trong tuần thì bỏ."""
+def movers(pack: dict | None, start: date, end: date, *, week: bool = True) -> dict | None:
+    """Biến động từng mã trong kỳ. Mốc so sánh là giá đóng cửa cuối cùng trước kỳ; mã không có mốc hoặc không có phiên nào trong kỳ thì bỏ."""
     if not pack:
         return None
-    lo, hi = _day(end - timedelta(days=4)), _day(end)
+    lo, hi = _day(start), _day(end)
     rows = []
     for meta in pack["stocks"]["rows"]:
         s = pack["series"].get(meta["symbol"])
@@ -82,7 +79,7 @@ def _stocks(pack: dict | None, end: date) -> dict | None:
         prior = [s["vol"][k - off] for k in range(max(off, i - 20), i)]
         rec = {"symbol": meta["symbol"], "name": meta["name"], "sector": meta["sector"], "price": px, "chg": px / base - 1.0,
                "value": round(sum(val) / len(val), 1) if val else None}
-        if len(prior) >= 15 and sum(prior):
+        if week and len(prior) >= 15 and sum(prior):
             vols = [s["vol"][k - off] for k in range(i, j) if k >= off]
             rec["vol_x"] = round((sum(vols) / len(vols)) / (sum(prior) / len(prior)), 2)
         year = s["v"][bisect_left(s["t"], hi - 365):j]
@@ -157,7 +154,7 @@ def report(end: date, rows: list[dict], before: list[dict], pack: dict | None, s
             if bef and last_week and bef["n"] == len(last_week):
                 out[key + "_prev"] = bef
     fresh = pack and str(pack["stocks"].get("asof") or "") >= rows[-1]["date"]                 # gói giá chậm hơn phiên cuối: chờ lượt sau
-    st = _stocks(pack, end) if fresh else (old or {}).get("stocks")
+    st = movers(pack, end - timedelta(days=4), end) if fresh else (old or {}).get("stocks")
     if st:
         out["stocks"] = st
     return out
@@ -209,23 +206,6 @@ def previous(f: Fetcher, base_url: str) -> list[dict]:
     return got["reports"]
 
 
-def load_notes(root: Path) -> dict[str, dict]:
-    """``config/weekly_notes.yaml``: bối cảnh và lịch tuần sau do người (hoặc lượt chạy cuối tuần) soạn, mỗi ý phải có nguồn."""
-    p = Path(root) / "config" / "weekly_notes.yaml"
-    raw = (yaml.safe_load(p.read_text(encoding="utf-8")) if p.exists() else None) or {}
-    out = {}
-    for slug, w in raw.items():
-        slug = str(slug)
-        if date.fromisoformat(slug).weekday() != 4:
-            raise ValueError(f"weekly_notes: {slug} không phải thứ Sáu")
-        for part in ("context", "ahead"):
-            for x in w.get(part) or []:
-                if not x.get("text") or not x.get("source") or not str(x.get("url") or "").startswith("https://"):
-                    raise ValueError(f"weekly_notes {slug}: mỗi ý cần text, source và url https")
-        out[slug] = w
-    return out
-
-
 # ---------------------------------------------------------------- kết xuất chữ
 def num(x: float, d: int = 0) -> str:
     return f"{x:,.{d}f}".replace(",", " ").replace(".", ",").replace(" ", ".")
@@ -259,8 +239,8 @@ def _flow(x: float) -> str:
 
 def title(r: dict) -> str:
     x = r["indices"][0]
-    return f"Tổng kết tuần {span(r)}: VN-Index {_move(x['pts'])} {num(abs(x['chg']) * 100, 2)}%, còn {num(x['last'], 2)} điểm" if x["pts"] < 0 else \
-        f"Tổng kết tuần {span(r)}: VN-Index {_move(x['pts'])} {num(abs(x['chg']) * 100, 2)}%, đạt {num(x['last'], 2)} điểm"
+    return f"Đánh giá thị trường tuần {span(r)}: VN-Index {_move(x['pts'])} {num(abs(x['chg']) * 100, 2)}%, còn {num(x['last'], 2)} điểm" if x["pts"] < 0 else \
+        f"Đánh giá thị trường tuần {span(r)}: VN-Index {_move(x['pts'])} {num(abs(x['chg']) * 100, 2)}%, đạt {num(x['last'], 2)} điểm"
 
 
 def bullets(r: dict) -> list[str]:
@@ -338,21 +318,39 @@ def _sectors(gs: list[dict]) -> str:
     return '<ul class="wk-bars">' + "".join(map(row, gs)) + "</ul>"
 
 
-def _notes(xs: list[dict]) -> str:
-    li = lambda x: (f'<li>{html.escape(x["text"])} <a href="{html.escape(x["url"])}" rel="noopener nofollow">{html.escape(x["source"])}</a></li>')  # noqa: E731
-    return "<ul>" + "".join(map(li, xs)) + "</ul>"
-
-
 def _syms(xs: list[str]) -> str:
     return ", ".join(xs[:20]) + (f" và {len(xs) - 20} mã khác" if len(xs) > 20 else "")
 
 
-def render(r: dict, note: dict | None = None) -> str:
-    note, H = note or {}, []
+def _sym(x: dict) -> str:
+    short = re.sub(r"^(Tổng )?(Công ty|Ngân hàng)( Thương mại)?( Cổ phần| TNHH)?( Tập đoàn)? ", "", x["name"])                 # cột tên hẹp trên điện thoại
+    return f'<a href="../index.html#co-phieu-{x["symbol"]}" data-sym="{x["symbol"]}"><b>{x["symbol"]}</b></a> <span class="sub2">{html.escape(short)}</span>'
+
+
+def movers_html(st: dict, col: str) -> str:
+    return "".join(f"<h3>{head} trong danh mục theo dõi</h3>" + _table(["Mã", col, "Giá (₫)", "GTGD/phiên (tỷ)"], [
+        [_sym(s), _c(s["chg"]), num(s["price"]), num(s["value"], 1)] for s in st[key]])
+        for key, head in (("gain", "Tăng nhiều nhất"), ("loss", "Giảm nhiều nhất")) if st[key])
+
+
+def render(r: dict, ctx: dict | None = None) -> str:
+    """``ctx`` = {history, events, notes, pack}: thêm bảng tiêu chí, phần đánh giá viết tay và sự kiện."""
+    ctx, H = ctx or {}, []
+    rows, events = ctx.get("history") or [], ctx.get("events") or []
+    i = next((k for k, x in enumerate(rows) if x["date"] == r["from"]), 0)
+    n = len(r["sessions"])
+    if i and rows[i:i + n] and rows[i + n - 1:i + n] and rows[i + n - 1]["date"] == r["to"]:
+        prev = [x for x in rows[:i] if friday(date.fromisoformat(x["date"])).isoformat() == (date.fromisoformat(r["slug"]) - timedelta(days=7)).isoformat()]
+        H.append("<h2>Đánh giá nhanh</h2>" + review.card_html(review.scorecard(review.stats(rows, i, n, prev), "week")))
     H.append("<h2>Những điểm chính</h2><ul>" + "".join(f"<li>{html.escape(b)}</li>" for b in bullets(r)) + "</ul>")
     H.append(_line(r))
-    if note.get("context"):
-        H.append("<h2>Bối cảnh trong tuần</h2>" + _notes(note["context"]))
+    said = review.comment_html((ctx.get("notes") or {}).get(r["slug"]))
+    if said:
+        H.append("<h2>Điều gì chi phối thị trường</h2>" + said)
+    monday = (date.fromisoformat(r["slug"]) - timedelta(days=4)).isoformat()
+    seen = [e for e in events if monday <= e["date"] <= (date.fromisoformat(r["slug"]) + timedelta(days=2)).isoformat()]
+    if seen:
+        H.append("<h2>Sự kiện trong tuần</h2>" + review.events_html(seen, rows, ctx.get("pack")))
     H.append("<h2>Các chỉ số</h2>" + _table(["Chỉ số", "Cuối tuần", "Thay đổi", "Điểm", "Tuần trước"], [
         [i["name"] + (f" <small>(đến {dm(i['date'])})</small>" if i["date"] != r["to"] else ""), num(i["last"], 2), _c(i["chg"], 2), _signed(i["pts"], 2), num(i["prev"], 2)]
         for i in r["indices"]]))
@@ -363,20 +361,14 @@ def render(r: dict, note: dict | None = None) -> str:
          f"{s['adv']} / {s['dec']}" if s.get("adv") is not None else dash] for s in r["sessions"]]))
     st = r.get("stocks")
     if st:
-        def sym(x):
-            short = re.sub(r"^(Tổng )?(Công ty|Ngân hàng)( Thương mại)?( Cổ phần| TNHH)?( Tập đoàn)? ", "", x["name"])     # cột tên hẹp trên điện thoại
-            return f'<a href="../index.html#co-phieu-{x["symbol"]}" data-sym="{x["symbol"]}"><b>{x["symbol"]}</b></a> <span class="sub2">{html.escape(short)}</span>'
         if st["sectors"]:
             H.append("<h2>Theo nhóm ngành</h2><p>Mức thay đổi trung vị trong tuần của các mã theo dõi, chỉ gồm nhóm có từ 3 mã.</p>" + _sectors(st["sectors"]))
-        for key, head in (("gain", "Tăng nhiều nhất"), ("loss", "Giảm nhiều nhất")):
-            if st[key]:
-                H.append(f"<h2>{head} trong danh mục theo dõi</h2>" + _table(["Mã", "Cả tuần", "Giá (₫)", "GTGD/phiên (tỷ)"], [
-                    [sym(s), _c(s["chg"]), num(s["price"]), num(s["value"], 1)] for s in st[key]]))
+        H.append(movers_html(st, "Cả tuần"))
         if st["fbuy"] or st["fsell"]:
             H.append("<h2>Khối ngoại theo mã</h2>")
             for key, head in (("fbuy", "Mua ròng (tỷ)"), ("fsell", "Bán ròng (tỷ)")):
                 if st[key]:
-                    H.append(_table(["Mã", head, "Giá cả tuần"], [[sym(s), num(abs(s["foreign"]), 1), _c(s["chg"])] for s in st[key]]))
+                    H.append(_table(["Mã", head, "Giá cả tuần"], [[_sym(s), num(abs(s["foreign"]), 1), _c(s["chg"])] for s in st[key]]))
         facts = []
         if st["volume"]:
             facts.append("<li>Khối lượng khớp lệnh bình quân phiên cao hơn hẳn 20 phiên trước đó: " + ", ".join(f"{s['symbol']} ({num(s['vol_x'], 1)} lần)" for s in st["volume"]) + ".</li>")
@@ -389,19 +381,22 @@ def render(r: dict, note: dict | None = None) -> str:
     sp = r.get("spot") or {}
     lab = (("gold", "Vàng SJC, bán ra", lambda v: num(v / 1e6, 1) + " triệu/lượng"), ("gold_world", "Vàng thế giới", lambda v: num(v) + " USD/ounce"),
            ("usd", "USD, Vietcombank bán", lambda v: num(v) + " ₫"))
-    rows = [[n, _c(sp[k]["chg"], 2) if sp[k].get("chg") is not None else dash, f(sp[k]["value"]), dm(sp[k]["date"], True)] for k, n, f in lab if k in sp]
-    if rows:
-        H.append("<h2>Vàng và đô la</h2>" + _table(["", "Cả tuần", "Giá", "Ngày"], rows))
-    if note.get("ahead"):
-        H.append("<h2>Lịch tuần tới</h2>" + _notes(note["ahead"]))
+    spots = [[n, _c(sp[k]["chg"], 2) if sp[k].get("chg") is not None else dash, f(sp[k]["value"]), dm(sp[k]["date"], True)] for k, n, f in lab if k in sp]
+    if spots:
+        H.append("<h2>Vàng và đô la</h2>" + _table(["", "Cả tuần", "Giá", "Ngày"], spots))
+    last = rows[-1]["date"] if rows else ""
+    if r["to"] == last:                                                                       # chỉ bài mới nhất có lịch sắp tới
+        ahead = [e for e in events if (date.fromisoformat(r["slug"]) + timedelta(days=2)).isoformat() < e["date"] <= (date.fromisoformat(last) + timedelta(days=review.AHEAD["week"])).isoformat()]
+        if ahead:
+            H.append("<h2>Lịch sự kiện sắp tới</h2>" + review.events_html(ahead, rows, None, len(seen) + 1))
     H.append('<h2>Cách tính</h2><p class="note">Số liệu lấy từ VNDirect, đối chiếu với DNSE; vàng từ GiaVang.net và gold-api.com; tỷ giá từ Vietcombank. '
              "Biến động mã tính trên giá đã điều chỉnh, so với giá đóng cửa cuối cùng của tuần trước. "
              + (f"Danh mục theo dõi không phải toàn thị trường; bảng tăng, giảm chỉ gồm mã có giá trị giao dịch từ {num(MIN_VALUE)} tỷ đồng mỗi phiên. " if st else "")
-             + "Bài được tạo tự động từ số liệu và chỉ mô tả việc đã xảy ra, không phải khuyến nghị mua bán hay dự báo.</p>")
+             + (review.method("week") if rows else "") + "Bài đánh giá việc đã xảy ra, không phải khuyến nghị mua bán hay dự báo.</p>")
     return "\n".join(x for x in H if x)
 
 
-def items(store: list[dict], notes: dict[str, dict] | None = None) -> list[dict]:
+def items(store: list[dict], ctx: dict | None = None) -> list[dict]:
     """Mục bài cho website: slug, tiêu đề, tóm tắt, HTML; mới nhất trước."""
     out = []
     for r in store:
@@ -409,6 +404,6 @@ def items(store: list[dict], notes: dict[str, dict] | None = None) -> list[dict]
         s = bullets(r)[0]
         if f and f["n"] == len(r["sessions"]):
             s += f" Khối ngoại {_flow(f['sum'])} trên HOSE."
-        out.append({"slug": r["slug"], "title": title(r), "summary": s, "html": render(r, (notes or {}).get(r["slug"])),
+        out.append({"slug": r["slug"], "title": title(r), "summary": s, "html": render(r, ctx), "kind": "week", "path": f"tuan/{r['slug']}.html", "route": f"tuan-{r['slug']}", "open": False,
                     "updated": (date.fromisoformat(r["slug"]) + timedelta(days=1)).isoformat(), "span": span(r), "chg": x["chg"], "last": x["last"]})
     return out

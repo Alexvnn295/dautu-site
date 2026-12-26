@@ -5,7 +5,8 @@
   var PAGES = [
     ["tong-quan", "Tổng quan thị trường", "trang chu chi so vang do la phien"],
     ["theo-doi", "Theo dõi và cảnh báo", "watchlist danh sach theo doi canh bao nguong gia"],
-    ["tong-ket-tuan", "Tổng kết tuần", "bai tuan tong ket nhan lai thi truong weekly", "weekly"],
+    ["danh-gia-thi-truong", "Đánh giá thị trường", "bai danh gia tuan thang quy nam tong ket nhan lai thi truong weekly", "weekly"],
+    ["su-kien", "Sự kiện quan trọng", "lich su kien fed thue nang hang ftse moc tin", "weekly"],
     ["cong-cu", "Công cụ tính", "lai kep phi thue muc tieu tich luy calculator"],
     ["danh-muc", "Danh mục của tôi", "portfolio so danh muc ty trong lai lo"],
     ["kien-thuc", "Kiến thức đầu tư", "bai viet hoc"],

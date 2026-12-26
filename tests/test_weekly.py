@@ -1,4 +1,4 @@
-"""Bài tổng kết tuần: tính đúng, giữ bài cũ, không khuyến nghị."""
+"""Bài đánh giá tuần: tính đúng, giữ bài cũ, không khuyến nghị."""
 import copy
 import json
 from datetime import date
@@ -77,16 +77,9 @@ def test_previous_distinguishes_missing_from_broken():
 
 def test_text_is_clean_and_descriptive(snap, pack):
     snap["sessions"][-1]["vnindex"] = 1500.0
-    for it in weekly.items(weekly.update([], snap, pack, date(2026, 12, 26)), weekly.load_notes(ROOT)):
+    for it in weekly.items(weekly.update([], snap, pack, date(2026, 12, 26))):
         assert not compliance.scan_text(it["html"], is_html=True) and "None" not in it["html"] and "nan" not in it["html"].lower().replace("finan", "")
-        assert it["title"].startswith("Tổng kết tuần ") and "<script" not in it["html"]
-
-
-def test_notes_need_sources(tmp_path):
-    (tmp_path / "config").mkdir()
-    (tmp_path / "config" / "weekly_notes.yaml").write_text('"2026-12-25": {ahead: [{text: "x"}]}', encoding="utf-8")
-    with pytest.raises(ValueError):
-        weekly.load_notes(tmp_path)
+        assert it["title"].startswith("Đánh giá thị trường tuần ") and "<script" not in it["html"]
 
 
 def test_build_with_weekly_pages(tmp_path, snap, pack):
@@ -95,9 +88,9 @@ def test_build_with_weekly_pages(tmp_path, snap, pack):
     out = tmp_path / "site"
     assert cli.main(["build", "--mode", "demo", "--snapshot", "--hide-demo", "--weekly", str(tmp_path / "w.json"), "--out", str(out)]) == 0
     page = (out / "tuan" / "2026-12-25.html").read_text(encoding="utf-8")
-    assert "<h1>Tổng kết tuần 21–24/12/2026" in page and 'href="../index.html#tong-ket-tuan"' in page and "wk-line" in page
+    assert "<h1>Đánh giá thị trường tuần 21–24/12/2026" in page and 'href="../index.html#danh-gia-thi-truong"' in page and "wk-line" in page
     assert json.loads((out / weekly.STORE).read_text(encoding="utf-8"))["reports"][0]["slug"] == "2026-12-25"
     assert "tuan/2026-12-25.html" in (out / "sitemap.xml").read_text(encoding="utf-8") and "<rss" in (out / "feed.xml").read_text(encoding="utf-8")
-    assert json.loads((out / "data" / "meta.json").read_text(encoding="utf-8"))["weekly"]["slug"] == "2026-12-25"
+    assert json.loads((out / "data" / "meta.json").read_text(encoding="utf-8"))["weekly"][0]["slug"] == "2026-12-25"
     index = (out / "index.html").read_text(encoding="utf-8")
     assert 'data-live="api/live"' in index and 'href="feed.xml"' in index

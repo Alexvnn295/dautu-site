@@ -1,0 +1,184 @@
+# Sự kiện quan trọng của thị trường, dùng cho bài tuần, tháng, quý, năm và trang Sự kiện.
+#   date: ngày xảy ra (mốc chưa chốt ngày: đặt ngày ước chừng và ghi "when" để hiện chữ thay ngày)
+#   level: 3 = chi phối cả thị trường, 2 = đáng chú ý trong quý, 1 = chỉ hiện ở bài tuần, tháng và trang Sự kiện
+#   group: Thị trường | Chính sách | Vĩ mô | Quốc tế | Doanh nghiệp
+#   after_close: true khi tin ra sau giờ giao dịch (tính phản ứng từ phiên kế tiếp)
+#   symbol: mã cổ phiếu, khi phản ứng cần đo trên mã đó thay vì VN-Index
+# Mức phản ứng do mã tính, không ghi tay. Câu chữ tự viết, chỉ nêu sự việc, không khuyến nghị; bắt buộc có nguồn đã mở đọc.
+- date: 2026-01-13
+  title: "VN-Index lập đỉnh 1.902,93 điểm"
+  text: "Chỉ số vượt 1.900 điểm và đặt mức đóng cửa cao nhất tới lúc đó. Mốc này đứng vững tới ngày 7/5."
+  group: Thị trường
+  level: 2
+  source: "Sài Gòn Giải Phóng"
+  url: "https://www.sggp.org.vn/vn-index-lap-dinh-lich-su-post851497.html"
+- date: 2026-02-03
+  title: "Lãi suất liên ngân hàng qua đêm lên 16,39%/năm"
+  text: "Mức cao nhất năm. Ngân hàng Nhà nước cấp thêm thanh khoản qua thị trường mở và hoán đổi ngoại tệ."
+  group: Vĩ mô
+  level: 2
+  source: "Vietstock"
+  url: "https://vietstock.vn/2026/12/lai-suat-nam-2026-bai-toan-can-bang-giua-ap-luc-ty-gia-va-muc-tieu-ho-tro-tang-truong-757-1525731.htm"
+- date: 2026-03-09
+  title: "VN-Index mất 115 điểm trong một phiên"
+  text: "Mức giảm theo điểm lớn nhất từ trước tới nay, trong bối cảnh chiến sự Trung Đông nổ ra đầu tháng 3."
+  group: Thị trường
+  level: 3
+  source: "VnExpress"
+  url: "https://vnexpress.net/vn-index-giam-gan-11-mot-thang-5056828.html"
+- date: 2026-03-23
+  title: "VN-Index mất mốc 1.600 điểm"
+  text: "Lệnh gọi ký quỹ xuất hiện sau phiên giảm sâu 20/3; trên HOSE có 317 mã giảm và 33 mã tăng."
+  group: Thị trường
+  level: 2
+  source: "Sài Gòn Đầu tư Tài chính"
+  url: "https://dttc.sggp.org.vn/vn-index-thung-moc-1600-diem-post132458.html"
+- date: 2026-05-07
+  title: "VN-Index vượt đỉnh cũ, đóng cửa ở 1.909 điểm"
+  text: "Riêng VHM và VIC đóng góp gần 17 trong gần 18 điểm tăng; số mã giảm nhiều hơn số mã tăng."
+  group: Thị trường
+  level: 3
+  source: "Sài Gòn Giải Phóng"
+  url: "https://www.sggp.org.vn/vn-index-lap-dinh-lich-su-post851497.html"
+- date: 2026-07-02
+  title: "Khởi tố nguyên giám đốc P-Lab, công ty con của PNJ"
+  text: "Vụ án liên quan buôn lậu kim cương. Công an tỉnh Thanh Hóa sau đó cho biết PNJ có đầy đủ hồ sơ nhập khẩu với hàng hóa là kim cương."
+  group: Doanh nghiệp
+  level: 2
+  symbol: PNJ
+  after_close: true
+  source: "Người Quan Sát"
+  url: "https://nguoiquansat.vn/vu-an-kim-cuong-duoc-lam-ro-co-phieu-pnj-van-tham-nhat-gan-1-thap-ky-320487.html"
+- date: 2026-07-24
+  title: "Mỹ áp thuế bổ sung 12,5% với hàng Việt Nam"
+  text: "Thuế theo Mục 301, thay mức tạm thời 10% vừa hết hiệu lực. Một phần hàng xuất khẩu được miễn trừ."
+  group: Quốc tế
+  level: 3
+  source: "VietnamPlus"
+  url: "https://www.vietnamplus.vn/hoa-ky-ap-thue-bo-sung-thi-truong-chung-khoan-da-phan-anh-phan-lon-thong-tin-post1127193.vnp"
+- date: 2026-08-06
+  title: "Điện Máy Xanh (DMX) niêm yết hơn 1,26 tỷ cổ phiếu"
+  text: "Một trong các thương vụ niêm yết lớn của năm, trong đợt nguồn cung cổ phiếu mới tăng mạnh."
+  group: Doanh nghiệp
+  level: 1
+  source: "Tin nhanh Chứng khoán"
+  url: "https://www.tinnhanhchungkhoan.vn/nhung-dau-an-cua-thi-truong-chung-khoan-nam-2026-post403555.html"
+- date: 2026-09-16
+  title: "Fed tăng lãi suất lần đầu kể từ năm 2023"
+  text: "Lãi suất điều hành của Mỹ lên vùng 3,75–4%/năm, làm tăng sức ép lên tỷ giá và dòng vốn vào thị trường mới nổi."
+  group: Quốc tế
+  level: 2
+  after_close: true
+  source: "Vietstock"
+  url: "https://vietstock.vn/2026/12/lai-suat-nam-2026-bai-toan-can-bang-giua-ap-luc-ty-gia-va-muc-tieu-ho-tro-tang-truong-757-1525731.htm"
+- date: 2026-09-21
+  title: "FTSE Russell nâng hạng Việt Nam lên mới nổi thứ cấp"
+  text: "Quyết định chuyển từ thị trường cận biên bắt đầu có hiệu lực. Vốn từ các quỹ mô phỏng được giải ngân nhiều đợt tới tháng 9/2027."
+  group: Chính sách
+  level: 3
+  source: "Tin nhanh Chứng khoán"
+  url: "https://www.tinnhanhchungkhoan.vn/nhung-dau-an-cua-thi-truong-chung-khoan-nam-2026-post403555.html"
+- date: 2026-10-03
+  title: "GDP quý III tăng 9,95%, chín tháng tăng 9,01%"
+  text: "Quý sau cao hơn quý trước: quý I 8,15%, quý II 8,81%. CPI bình quân chín tháng tăng 4,52%."
+  group: Vĩ mô
+  level: 2
+  source: "Vietnam.vn"
+  url: "https://www.vietnam.vn/gdp-quy-iii-tang-9-95-lam-phat-co-ban-tang-4-26"
+- date: 2026-10-08
+  title: "R&I đưa Việt Nam lên mức Đầu tư"
+  text: "Tổ chức xếp hạng tín nhiệm của Nhật Bản nâng Việt Nam lên nhóm Đầu tư theo thang điểm của mình."
+  group: Vĩ mô
+  level: 1
+  source: "VnEconomy"
+  url: "https://vneconomy.vn/moodys-dua-viet-nam-tien-sat-nguong-xep-hang-dau-tu.htm"
+- date: 2026-11-13
+  title: "Quốc hội thông qua Luật Chứng khoán sửa đổi"
+  text: "Luật số 26/2026/QH16 có hiệu lực từ 1/3/2027, sửa điều kiện kinh doanh chứng khoán và thêm cơ chế thử nghiệm có kiểm soát."
+  group: Chính sách
+  level: 2
+  source: "Hà Nội Mới"
+  url: "https://hanoimoi.vn/hoan-thien-khung-phap-ly-tao-du-dia-phat-trien-thi-truong-chung-khoan-hien-dai-1765692.html"
+- date: 2026-11-25
+  title: "Mỹ đề xuất thuế bổ sung tới 35%"
+  text: "Kết luận sơ bộ điều tra Mục 301 với 14 nền kinh tế, trong đó có Việt Nam, công bố tối 25/11 giờ Việt Nam. Đây chưa phải quyết định cuối cùng."
+  group: Quốc tế
+  level: 3
+  after_close: true
+  source: "Bnews"
+  url: "https://bnews.vn/chung-khoan-tuan-da-u-tha-ng-cuoi-nam-truoc-thu-thach-phuc-hoi/446017.html"
+- date: 2026-11-27
+  title: "Moody's nâng tín nhiệm Việt Nam lên Ba1"
+  text: "Từ Ba2 lên Ba1, triển vọng ổn định, còn cách nhóm Đầu tư một bậc."
+  group: Vĩ mô
+  level: 3
+  after_close: true
+  source: "Thời báo Tài chính Việt Nam"
+  url: "https://thoibaotaichinhvietnam.vn/moodys-nang-xep-hang-tin-nhiem-quoc-gia-cua-viet-nam-len-muc-ba1-trien-vong-on-dinh-207656.html"
+- date: 2026-12-09
+  title: "Fed tăng lãi suất lần thứ hai, lên 4–4,25%/năm"
+  text: "Quyết định công bố rạng sáng 10/12 giờ Việt Nam, kèm dự báo còn ít nhất hai lần tăng trong năm 2027."
+  group: Quốc tế
+  level: 3
+  after_close: true
+  source: "Thời báo Tài chính Việt Nam"
+  url: "https://thoibaotaichinhvietnam.vn/fed-tang-lai-suat-chung-khoan-viet-nam-tung-phan-ung-ra-sao-208294.html"
+- date: 2026-12-23
+  title: "Phiên giao dịch cuối cùng của cổ phiếu trên HNX"
+  text: "Các mã niêm yết trên HNX nghỉ giao dịch ngày 24 và 25/12 để chuyển sang HOSE."
+  group: Thị trường
+  level: 1
+  source: "Thương Trường"
+  url: "https://thuongtruong.com.vn/news/tu-ngay-2812-toan-bo-co-phieu-niem-yet-tren-hnx-chuyen-sang-hose-172374.html"
+- date: 2026-12-24
+  title: "VN-Index xuống 1.571,11 điểm, thấp nhất 16 tháng"
+  text: "Toàn thị trường có 443 mã giảm và 110 mã tăng; ngân hàng, chứng khoán và bất động sản đều giảm."
+  group: Thị trường
+  level: 3
+  source: "Znews"
+  url: "https://znews.vn/hon-400-co-phieu-do-lua-vn-index-chinh-thuc-thung-day-nam-2026-post1705641.html"
+- date: 2026-12-28
+  title: "Gần 300 cổ phiếu HNX có phiên đầu tiên trên HOSE"
+  text: "Giá tham chiếu là giá đóng cửa ngày 23/12, biên độ thu về ±7%, phiên đầu chỉ khớp lệnh lô chẵn. HNX-Index ngừng tính."
+  group: Thị trường
+  level: 3
+  source: "Báo Pháp luật Việt Nam"
+  url: "https://doanhnhan.baophapluat.vn/gan-300-co-phieu-hnx-chuyen-sang-hose-tu-ngay-28-12-bien-do-giam-con-7-va-dung-tinh-hnx-index.html"
+- date: 2027-01-20
+  title: "HOSE công bố rổ VN30 mới và hạn báo cáo tài chính quý IV"
+  text: "Theo Mirae Asset, danh mục VN30 mới có hiệu lực từ 1/2/2027. Cùng dịp này các doanh nghiệp công bố kết quả quý IV/2026."
+  group: Thị trường
+  level: 2
+  source: "Thương Trường"
+  url: "https://thuongtruong.com.vn/news/ky-tai-co-cau-quy-i2027-ro-vn30-du-kien-thay-doi-the-nao-173672.html"
+- date: 2027-02-04
+  when: "4–10/2/2027 (dự kiến)"
+  title: "Thị trường nghỉ Tết Đinh Mùi"
+  text: "Lịch dự kiến theo kỳ nghỉ của khối nhà nước; Sở Giao dịch chưa công bố lịch chính thức tại thời điểm tra cứu."
+  group: Thị trường
+  level: 1
+  source: "Review Chứng khoán"
+  url: "https://reviewchungkhoan.com/lich-nghi-le-chung-khoan/"
+- date: 2027-02-28
+  when: "Tháng 2 hoặc 3/2027"
+  title: "Mỹ ra quyết định cuối cùng về thuế Mục 301"
+  text: "Theo lộ trình dự kiến. Bộ Công Thương cho biết mức đề xuất 35% có thể còn 20% nếu hai nước đạt hiệp định thương mại đối ứng."
+  group: Quốc tế
+  level: 3
+  source: "Index.vn"
+  url: "https://index.vn/tin-tuc/khoi-ngoai-tiep-tuc-ban-rong-hon-11-400-ty-dong-trong-thang-11"
+- date: 2027-03-01
+  title: "Luật Chứng khoán sửa đổi có hiệu lực"
+  text: "Luật số 26/2026/QH16 bắt đầu áp dụng."
+  group: Chính sách
+  level: 2
+  source: "LuatVietnam"
+  url: "https://luatvietnam.vn/chung-khoan/luat-chung-khoan-sua-doi-2026-so-26-2026-qh16-459431-d1.html"
+- date: 2027-03-19
+  when: "Tháng 3/2027"
+  title: "Đợt phân bổ thứ hai của quỹ mô phỏng FTSE"
+  text: "SSI Research ước tính đợt này chiếm 20% tổng phân bổ, sau 10% của tháng 9/2026; hai đợt 35% còn lại vào tháng 6 và tháng 9/2027."
+  group: Thị trường
+  level: 2
+  source: "Tin nhanh Chứng khoán"
+  url: "https://www.tinnhanhchungkhoan.vn/nhung-dau-an-cua-thi-truong-chung-khoan-nam-2026-post403555.html"

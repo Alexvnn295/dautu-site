@@ -17,7 +17,7 @@ import sys
 import yaml
 from pathlib import Path
 
-from . import compliance, demo, pipeline, sitegen, stocks_live, validate, snapshot, weekly
+from . import compliance, demo, pipeline, review, sitegen, stocks_live, validate, snapshot, weekly
 from .http import FetchError, Fetcher
 
 
@@ -74,16 +74,23 @@ def cmd_build(args) -> int:
                 print("[dautu] BỎ QUA danh mục cổ phiếu:", "; ".join(bad[:8]))
             else:
                 extra = stocks_live.apply(packs, pack)
-    reports = []
+    reports, events, pages = [], [], []
     if args.weekly and Path(args.weekly).exists():
-        store = json.loads(Path(args.weekly).read_text(encoding="utf-8"))["reports"]
-        bad = weekly.check(store)
+        got = json.loads(Path(args.weekly).read_text(encoding="utf-8"))
+        store, hist = got["reports"], review.merge(review.unpack_rows(got["history"])) if got.get("history") else []
+        bad = weekly.check(store) + review.check(hist)
         if bad:
-            print("[dautu] KHÔNG XUẤT BẢN: tổng kết tuần lệch:", "; ".join(bad))
+            print("[dautu] KHÔNG XUẤT BẢN: bài đánh giá lệch:", "; ".join(bad))
             return 2
-        reports = weekly.items(store, weekly.load_notes(root))
+        pk = json.loads(Path(args.stocks).read_text(encoding="utf-8")) if args.stocks and Path(args.stocks).exists() else None
+        evs, notes = review.load_events(root), review.load_commentary(root)
+        reports = weekly.items(store, {"history": hist, "events": evs, "notes": notes, "pack": pk})
+        if hist:
+            reports += review.items(hist, pk, evs, notes)
+            events, pages = review.events_pack(evs, hist, pk), [review.events_page(evs, hist, pk)]
+            extra[review.STORE] = json.dumps(review.pack_rows(hist), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         extra[weekly.STORE] = json.dumps({"reports": store}, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    stats = sitegen.build_site(packs, cfg, root, out, extra, reports)
+    stats = sitegen.build_site(packs, cfg, root, out, extra, reports, events, pages)
     hits = compliance.scan_dir(out)
     links = sitegen.check_links(out)
     for h in hits:
@@ -194,25 +201,28 @@ def cmd_stocks_fetch(args) -> int:
 
 
 def cmd_weekly(args) -> int:
-    """Tạo bài tổng kết các tuần đã khép từ snapshot và gói cổ phiếu; nối với các tuần đã đăng trên website."""
+    """Bản ghi các tuần đã khép và lịch sử phiên, nối với phần đã đăng trên website; bài tháng, quý, năm dựng từ lịch sử này."""
     from datetime import date as _date
     from .sources import live
     root = Path(args.root)
     try:
         store = weekly.previous(Fetcher(budget_seconds=60), args.base_url) if args.base_url else []
+        hist = review.previous(Fetcher(budget_seconds=60), args.base_url) if args.base_url else []
     except FetchError as e:
-        print(f"[dautu] KHÔNG ĐỌC ĐƯỢC các tuần đã đăng ({e}); dừng để không làm mất bài cũ", file=sys.stderr)
+        print(f"[dautu] KHÔNG ĐỌC ĐƯỢC các bài và lịch sử phiên đã đăng ({e}); dừng để không làm mất bài cũ", file=sys.stderr)
         return 5
     pack = json.loads(Path(args.stocks).read_text(encoding="utf-8")) if args.stocks and Path(args.stocks).exists() else None
-    new = weekly.update(store, snapshot.load(root), pack, _date.fromisoformat(args.today) if args.today else live.today_vn())
+    snap = snapshot.load(root)
+    hist = review.merge(review.load_seed(root), hist, snapshot.sessions(snap))
+    new = weekly.update(store, snap, pack, _date.fromisoformat(args.today) if args.today else live.today_vn())
     errs = weekly.check(new)
     if errs:
-        print("[dautu] tổng kết tuần mới KHÔNG ĐẠT, giữ các tuần cũ: " + "; ".join(errs), file=sys.stderr)
+        print("[dautu] bài tuần mới KHÔNG ĐẠT, giữ các tuần cũ: " + "; ".join(errs), file=sys.stderr)
         new = store
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"reports": new}, ensure_ascii=False, allow_nan=False), encoding="utf-8")
-    print(f"[dautu] tổng kết tuần: {len(new)} bài" + (f", mới nhất: {weekly.title(new[0])}" if new else "") + f" → {out}")
+    out.write_text(json.dumps({"reports": new, "history": review.pack_rows(hist)}, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+    print(f"[dautu] đánh giá tuần: {len(new)} bài, {len(hist)} phiên lịch sử" + (f", mới nhất: {weekly.title(new[0])}" if new else "") + f" → {out}")
     return 0
 
 

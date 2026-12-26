@@ -29,7 +29,7 @@ pages:
         <li><b>Lãi suất tiền gửi và lạm phát theo năm:</b> World Bank Open Data, giấy phép CC BY 4.0.</li>
         <li><b>Bitcoin:</b> dữ liệu thị trường công khai của Binance.</li>
         <li><b>Số liệu trong phiên:</b> chỉ số và giá cổ phiếu từ VNDirect, làm mới mỗi phút trong giờ giao dịch và có thể trễ vài phút; chưa đối chiếu với nguồn thứ hai cho tới khi chốt phiên.</li>
-        <li><b>Tổng kết tuần:</b> tạo tự động mỗi thứ Bảy từ số liệu đã chốt. Mức thay đổi của mã so với giá đóng cửa cuối cùng của tuần trước, trên giá đã điều chỉnh. Phần bối cảnh và lịch tuần tới (nếu có) được soạn riêng và ghi nguồn từng ý.</li>
+        <li><b>Đánh giá thị trường:</b> bài theo tuần, tháng, quý, năm. Năm tiêu chí (xu hướng, xu hướng dài, độ lan tỏa, thanh khoản, khối ngoại) tính bằng ngưỡng cố định ghi ở cuối mỗi bài. Phần “Điều gì chi phối thị trường” và các sự kiện do người soạn, dẫn nguồn khi dùng tin bên ngoài; mức phản ứng của chỉ số do máy tính. Kỳ chưa khép ghi rõ tính đến ngày nào.</li>
         <li><b>Chỉ số từng phiên:</b> chỉ số, giá trị khớp lệnh, khối ngoại và độ rộng lấy từ VNDirect, đối chiếu với DNSE; mỗi lần cập nhật được kiểm tra chéo tự động (đóng cửa phiên sau trừ phiên trước phải khớp điểm thay đổi đã công bố, không phiên nào vượt biên độ ±7%). Lệch là không xuất bản.</li>
         <li><b>Vàng thế giới quy đổi:</b> giá USD/ounce × 1,20565 ounce mỗi lượng (37,5 g ÷ 31,1035 g) × giá bán USD của ngân hàng; chưa gồm thuế, phí gia công, vận chuyển.</li>
         <li><b>Thời tiết cho giao diện:</b> dự báo của Viện Khí tượng Na Uy (MET Norway), giấy phép CC BY 4.0. Chỉ dùng để chọn màu giao diện, không dùng trong bất kỳ phép tính nào.</li>
@@ -47,7 +47,7 @@ pages:
       <p>Màu nhấn và nền trang đổi theo mùa của miền bạn chọn (miền Bắc: xuân, hạ, thu, đông; miền Nam: mùa khô tháng 12–4, mùa mưa tháng 5–11; dịp Tết từ 14 ngày trước mùng 1 tới Rằm tháng Giêng) và theo dự báo ban ngày (6–18 giờ) của TP.HCM hoặc Hà Nội: có dông thì là dông, mưa từ 1 mm trở lên là mưa, quá nửa số giờ trời quang là nắng, còn lại là nhiều mây. Không có dự báo cho đúng hôm nay thì chỉ đổi theo mùa.</p>
       <p>Màu tăng, màu giảm, màu từng chuỗi trên biểu đồ và màu bảng điện không bao giờ đổi theo giao diện, để cùng một con số luôn được đọc theo cùng một cách. Mọi bộ màu đều được kiểm tra tự động đạt độ tương phản tối thiểu 4,5:1 theo chuẩn WCAG AA. Bạn có thể chuyển về giao diện cổ điển bằng nút ở góc trên trang.</p>
       <h2>Lịch cập nhật</h2>
-      <p>Trong giờ giao dịch, chỉ số và giá cổ phiếu tự làm mới mỗi phút khi trang đang mở. Số chốt phiên được lấy lại ba lần mỗi ngày làm việc (khoảng 10:15, 16:45, 21:15); bài tổng kết tuần đăng sáng thứ Bảy. Trước khi xuất bản, mỗi lượt chạy tự kiểm tra thứ tự ngày, giá âm, khoảng trống, độ mới và cấu trúc tệp; lượt nào không đạt thì trang giữ nguyên bản trước đó.</p>
+      <p>Trong giờ giao dịch, chỉ số và giá cổ phiếu tự làm mới mỗi phút khi trang đang mở. Số chốt phiên được lấy lại ba lần mỗi ngày làm việc (khoảng 10:15, 16:45, 21:15); bài đánh giá tháng, quý, năm được tính lại sau mỗi phiên, bài tuần đăng sáng thứ Bảy. Trước khi xuất bản, mỗi lượt chạy tự kiểm tra thứ tự ngày, giá âm, khoảng trống, độ mới và cấu trúc tệp; lượt nào không đạt thì trang giữ nguyên bản trước đó.</p>
 
   - slug: mien-tru
     title: Miễn trừ trách nhiệm

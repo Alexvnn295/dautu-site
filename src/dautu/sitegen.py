@@ -21,7 +21,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 JS_ORDER = ["finance.js", "commerce-core.js", "core.js", "ambient.js", "art.js", "charts.js", "account.js", "live.js", "search.js", "view-home.js", "view-channels.js", "view-funds.js",
             "view-stocks.js", "view-tools.js", "view-portfolio.js", "view-info.js", "view-weekly.js", "view-commerce.js", "main.js"]
 NAV = [("tong-quan", "Tổng quan"), ("theo-doi", "Theo dõi"), ("kenh-dau-tu", "Kênh đầu tư"), ("quy-mo", "Quỹ mở"),
-       ("co-phieu", "Cổ phiếu"), ("tong-ket-tuan", "Tổng kết tuần"), ("cong-cu", "Công cụ"), ("danh-muc", "Danh mục"), ("kien-thuc", "Kiến thức"), ("bang-gia", "Bảng giá")]
+       ("co-phieu", "Cổ phiếu"), ("danh-gia-thi-truong", "Đánh giá thị trường"), ("cong-cu", "Công cụ"), ("danh-muc", "Danh mục"), ("kien-thuc", "Kiến thức"), ("bang-gia", "Bảng giá")]
 
 
 def dump_json(obj, path: Path) -> None:
@@ -137,18 +137,18 @@ def echarts_cdn(root: Path) -> dict | None:
 
 
 def rss(site: dict, weekly: list[dict]) -> str:
-    """Nguồn cấp RSS cho các bài tổng kết tuần (20 bài mới nhất)."""
+    """Nguồn cấp RSS cho các bài đánh giá thị trường (20 bài mới nhất, không gồm kỳ chưa khép)."""
     base, e = site["url"].rstrip("/") + "/", html.escape
-    item = lambda w: (f"<item><title>{e(w['title'])}</title><link>{e(base)}tuan/{w['slug']}.html</link>"                 # noqa: E731
-                      f"<guid>{e(base)}tuan/{w['slug']}.html</guid><description>{e(w['summary'])}</description>"
+    item = lambda w: (f"<item><title>{e(w['title'])}</title><link>{e(base)}{w['path']}</link>"                 # noqa: E731
+                      f"<guid>{e(base)}{w['path']}</guid><description>{e(w['summary'])}</description>"
                       f"<pubDate>{format_datetime(datetime.fromisoformat(w['updated'] + 'T08:00:00+07:00'))}</pubDate></item>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
-            f"<title>{e(site['name'])}: Tổng kết tuần</title><link>{e(base)}</link><description>{e(site['tagline'])}</description>"
-            f"<language>vi</language>{''.join(map(item, weekly[:20]))}</channel></rss>\n")
+            f"<title>{e(site['name'])}: Đánh giá thị trường</title><link>{e(base)}</link><description>{e(site['tagline'])}</description>"
+            f"<language>vi</language>{''.join(map(item, sorted((w for w in weekly if not w['open']), key=lambda w: w['updated'], reverse=True)[:20]))}</channel></rss>\n")
 
 
 def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_files: dict[str, str] | None = None,
-               weekly: list[dict] | None = None) -> dict:
+               weekly: list[dict] | None = None, events: list[dict] | None = None, more_pages: list[dict] | None = None) -> dict:
     """Dựng toàn bộ website vào ``out``. Trả về thống kê (số tệp, dung lượng, mã bản dựng)."""
     site_dir = root / "site"
     if out.exists():
@@ -164,11 +164,13 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
     packs["meta.json"] = {**packs["meta.json"], "affiliates": money["affiliates"], "forms_endpoint": forms}
     packs["commerce.json"] = content["commerce"]
     weekly = weekly or []
-    packs["weekly.json"] = {"reports": [{k: w[k] for k in ("slug", "title", "summary", "span", "chg", "last", "updated")} for w in weekly]}
+    head = ("slug", "kind", "route", "title", "summary", "span", "chg", "last", "open", "updated")
+    packs["weekly.json"] = {"reports": [{k: w[k] for k in head} for w in weekly], "events": events or []}
     for w in weekly:
-        packs[f"tuan-{w['slug']}.json"] = {k: w[k] for k in ("slug", "title", "summary", "html", "updated")}
+        packs[f"{w['route']}.json"] = {k: w[k] for k in ("slug", "kind", "title", "summary", "html", "updated")}
     if weekly:
-        packs["meta.json"]["weekly"] = {k: weekly[0][k] for k in ("slug", "title", "summary", "span")}
+        packs["meta.json"]["weekly"] = [{k: w[k] for k in head} for kd in ("week", "month", "quarter", "year") for w in [next((x for x in weekly if x["kind"] == kd), None)] if w]
+        packs["meta.json"]["events"] = [{k: e[k] for k in ("date", "when", "title") if e.get(k)} for e in reversed(events or []) if "react" not in e and e["date"] > str(packs["meta.json"]["asof"])][:3]
     packs["knowledge.json"] = {
         "articles": [{k: a[k] for k in ("slug", "title", "summary", "html", "updated") if k in a} for a in content["articles"]],
         "pages": [{k: p[k] for k in ("slug", "title", "html", "updated") if k in p} for p in content["pages"]],
@@ -203,7 +205,7 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
     meta = packs["meta.json"]
     ctx = {"site": cfg["site"], "nav": NAV, "build_id": build_id, "mode": "preview" if meta.get("hidden") else meta["mode"], "asof": meta["asof"],
            "has_vendor": has_vendor, "year": meta["asof"][:4], "features": cfg["features"], "money": money,
-           "articles": content["articles"], "pages": content["pages"], "weekly": weekly}
+           "articles": content["articles"], "pages": content["pages"], "weekly": weekly, "has_events": any(p["slug"] == "su-kien" for p in more_pages or [])}
     # Bản "một ứng dụng" (dùng làm Artifact trong Claude): chỉ index.html + assets + data, không có trang tĩnh phụ.
     ctx["standalone"] = standalone
     ctx["cdn_echarts"] = cdn_echarts
@@ -225,10 +227,13 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
                 page_tpl.render(root="../", item=a, kind="article", **ctx), encoding="utf-8")
             urls.append(f"kien-thuc/{a['slug']}.html")
         if weekly:
-            (out / "tuan").mkdir()
             for w in weekly:
-                (out / "tuan" / f"{w['slug']}.html").write_text(page_tpl.render(root="../", item=w, kind="weekly", **ctx), encoding="utf-8")
-                urls.append(f"tuan/{w['slug']}.html")
+                (out / w["path"]).parent.mkdir(exist_ok=True)
+                (out / w["path"]).write_text(page_tpl.render(root="../", item=w, kind="weekly", **ctx), encoding="utf-8")
+                urls.append(w["path"])
+            for p in more_pages or []:
+                (out / f"{p['slug']}.html").write_text(page_tpl.render(root="", item=p, kind="events", **ctx), encoding="utf-8")
+                urls.append(f"{p['slug']}.html")
             (out / "feed.xml").write_text(rss(cfg["site"], weekly), encoding="utf-8")
         (out / "404.html").write_text(page_tpl.render(root="", kind="page", item={
             "slug": "404", "title": "Không tìm thấy trang",
@@ -237,7 +242,7 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
         base = cfg["site"]["url"].rstrip("/") + "/"
         today = meta["asof"]
         sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-        fixed = {f"tuan/{w['slug']}.html": w["updated"] for w in weekly}
+        fixed = {w["path"]: w["updated"] for w in weekly}
         sitemap += [f"  <url><loc>{html.escape(base + u)}</loc><lastmod>{fixed.get(u, today)}</lastmod></url>" for u in urls]
         (out / "sitemap.xml").write_text("\n".join(sitemap + ["</urlset>"]) + "\n", encoding="utf-8")
         (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")

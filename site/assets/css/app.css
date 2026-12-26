@@ -531,7 +531,7 @@ a.feature:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .board .cell.live.on .v::before { background: var(--b-up); }
 .live-note { font-size: 14px; color: var(--ink-2); margin: 0 0 14px; padding-left: 12px; border-left: 3px solid var(--accent-2); }
 
-/* Tổng kết tuần */
+/* Bài đánh giá thị trường */
 .wk-list { display: grid; }
 .wk-list a { display: grid; gap: 2px; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
 .wk-list a:hover b { text-decoration: underline; }
@@ -565,3 +565,39 @@ a.feature:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .wk-bars i b.p { left: 50%; background: var(--pos); border-radius: 0 3px 3px 0; }
 .wk-bars i b.n { right: 50%; background: var(--neg); border-radius: 3px 0 0 3px; }
 .wk-bars em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Đánh giá thị trường: bảng tiêu chí, sự kiện, thẻ kỳ */
+.rv-tabs { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; border-bottom: 1px solid var(--line); margin: 0 0 20px; }
+.rv-tabs a { padding: 10px 0; color: var(--ink-2); text-decoration: none; border-bottom: 3px solid transparent; }
+.rv-tabs a:hover { color: var(--ink); }
+.rv-tabs a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--accent); }
+.rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 32px; }
+.rv-grid a { display: grid; gap: 4px; align-content: start; padding: 16px 0; border-top: 2px solid var(--ink); color: var(--ink); text-decoration: none; }
+.rv-grid a:hover b { text-decoration: underline; }
+.rv-grid b { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rv-grid a > span:last-child { font-size: 15px; color: var(--ink-2); }
+.prose .rv-verdict { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+.prose .rv-cards { list-style: none; padding: 0; margin: 0 0 18px; }
+.rv-cards li { display: grid; grid-template-columns: 104px 128px minmax(0, 1fr); gap: 2px 12px; padding: 9px 0; margin: 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.rv-cards span { color: var(--ink-2); font-size: 14.5px; }
+.rv-cards b::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--muted-series); }
+.rv-cards .good b::before { background: var(--pos); border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.rv-cards .bad b::before { background: var(--neg); border-radius: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.rv-cards em { font-style: normal; font-size: 15px; }
+@media (max-width: 560px) { .rv-cards li { grid-template-columns: minmax(0, 1fr) auto; } .rv-cards em { grid-column: 1 / -1; color: var(--ink-2); } }
+.prose .rv-events, .rv-events { list-style: none; padding: 0; margin: 0 0 18px; }
+.rv-events li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding: 14px 0; margin: 0; border-bottom: 1px solid var(--line); }
+.rv-events.plain li { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 400px) { .rv-tabs { gap: 15px; font-size: 15px; } }
+.rv-n { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--plane); font-size: 13px; font-weight: 600; display: grid; place-items: center; }
+.rv-events p { margin: 2px 0 0; font-size: 15px; }
+.rv-events .rv-when { margin: 0; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.rv-when i { font-style: normal; margin-left: 8px; }
+.rv-events .rv-react { font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.rv-react span { white-space: nowrap; }
+.wk-line.thin { stroke-width: 2; }
+.rv-stem { stroke: var(--ink-2); stroke-width: 1; }
+.rv-pin { fill: var(--ink); stroke: var(--plane); stroke-width: 1.5; }
+.wk-fig .rv-num { fill: var(--plane); font-size: 10px; font-weight: 600; }
+.rv-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.rv-next { list-style: none; margin: 8px 0 0; padding: 0; font-size: 15px; display: grid; gap: 4px; }
