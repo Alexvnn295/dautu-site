@@ -858,14 +858,18 @@ def test_preview_build_shows_only_real_numbers(browser, tmp_path):
             assert "Số liệu thật, đã đối chiếu" in body and f"{vni:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") in body
             snap = yaml.safe_load(open("config/snapshot.yaml", encoding="utf-8"))
             det = [r for r in snap["sessions"] if "foreign" in r]                # phiên có số khối ngoại (cột khác có thể trống)
-            rows = page.locator("#sessions table tbody tr")                     # bảng các phiên: mới nhất ở trên
+            rows = page.locator("#sessions .fp-more table tbody tr")                     # bảng các phiên: mới nhất ở trên
             assert rows.count() == len(det)
+            assert page.locator(".fp-more").get_attribute("open") is None         # bảng chi tiết gấp lại, bấm mới mở
+            page.locator(".fp-more summary").click()
             first = rows.nth(0).inner_text()
             last = det[-1]
             assert last["date"][8:10] + "/" + last["date"][5:7] in first and vn_num(last["vnindex"], 2) in first
             assert ("mua ròng" if last["foreign"] > 0 else "bán ròng") + " " + vn_num(abs(last["foreign"])) + " tỷ" in first
             assert page.locator("#sessions canvas").count() >= 2                 # đường VN-Index và cột khối ngoại đã vẽ
             assert f"{last['adv']} tăng" in s.text("#session-today") and f"{last['dec']} giảm" in s.text("#session-today")
+            assert "Nửa số ngân hàng trả" in s.text("#rate-hist")   # khối nào thiếu số thì không hiện
+            assert page.locator("#fund-strip, #crypto-card").count() == 0 and "triệu/m²" in s.text("#realty-card").lower()
             gold = s.text("#gold")
             world = snap["gold_world"]["usd_oz"] * 37.5 / 31.1034768 * snap["usd"]["sell"]
             assert vn_num(round(world / 1e6, 1), 1) + " triệu/lượng" in gold

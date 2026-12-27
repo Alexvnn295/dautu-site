@@ -176,7 +176,7 @@
               itemStyle: { color: col, borderRadius: !top ? 0 : v >= 0 ? [4, 4, 0, 0] : [0, 0, 4, 4],
                 borderColor: tk.surface, borderWidth: o.stack ? 1 : 0 } };
           }),
-          label: few ? { show: true, position: "top", color: tk["ink-2"], fontSize: 11.5,
+          label: few && o.labels !== false ? { show: true, position: "top", color: tk["ink-2"], fontSize: 11.5,
             formatter: function (p) { return p.value == null ? "" : o.yFmt(p.value); } } : { show: false },
           emphasis: { itemStyle: { opacity: 0.82 } }
         };

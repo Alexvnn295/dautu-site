@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-JS_ORDER = ["finance.js", "commerce-core.js", "core.js", "ambient.js", "art.js", "charts.js", "account.js", "live.js", "search.js", "view-home.js", "view-channels.js", "view-funds.js",
+JS_ORDER = ["finance.js", "commerce-core.js", "core.js", "ambient.js", "art.js", "charts.js", "account.js", "live.js", "search.js", "view-home.js", "view-front.js", "view-channels.js", "view-funds.js",
             "view-stocks.js", "view-tools.js", "view-portfolio.js", "view-info.js", "view-weekly.js", "view-realty.js", "view-crypto.js", "view-groups.js", "view-commerce.js", "main.js"]
 # Menu theo việc người xem cần làm: xem thị trường → tìm hiểu kênh → tính và quản lý tiền của mình → học.
 # Mục đơn: (đường dẫn, nhãn). Nhóm: (nhãn, [(đường dẫn, nhãn, mô tả)]). Đường dẫn chỉ xuất hiện một lần trong cả menu.
@@ -222,6 +222,12 @@ def build_site(packs: dict[str, dict], cfg: dict, root: Path, out: Path, extra_f
         more_pages = [*(more_pages or []), {**page, "html": page["html"] + more("crypto", "more_static")}]
     if ch:
         more_pages = [*(more_pages or []), *ch["static"]]
+    if packs["meta.json"].get("hidden"):                                                # trang chủ của bản số thật
+        from .home import build as home_build
+        from .channels import references
+        coins = (crypto or {}).get("pack")
+        packs["home.json"] = home_build(packs, hist=ref_hist, crypto=crypto, realty=realty, channels=channels,
+                                        refs=references(channels, ref_hist, coins, board.get("spot"), packs.get("funds.json")) if channels else None)
     packs["knowledge.json"] = {
         "articles": [{k: a[k] for k in ("slug", "group", "title", "summary", "html", "updated") if k in a} for a in content["articles"]],
         "pages": [{k: p[k] for k in ("slug", "title", "html", "updated") if k in p} for p in content["pages"]],

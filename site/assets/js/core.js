@@ -62,6 +62,7 @@
   // Biến động có dấu + mũi tên, không dựa riêng vào màu.
   DT.delta = function (x, d, opts) {
     if (bad(x)) return el("span", { class: "muted", text: "—" });
+    if (+(Math.abs(x) * 100).toFixed(d == null ? 1 : d) === 0) return el("span", { class: "num muted", text: fmt.pct(x, d) });   // làm tròn về 0: không tô màu, không mũi tên
     var arrow = (opts && opts.arrow === false) ? "" : (x > 0 ? "▲ " : x < 0 ? "▼ " : "");
     return el("span", { class: "num " + (x > 0 ? "up" : x < 0 ? "down" : "muted"), text: arrow + fmt.pct(x, d) });
   };
