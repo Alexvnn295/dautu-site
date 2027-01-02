@@ -145,12 +145,26 @@
   source: "Znews"
   url: "https://znews.vn/hon-400-co-phieu-do-lua-vn-index-chinh-thuc-thung-day-nam-2026-post1705641.html"
 - date: 2026-12-28
-  title: "Gần 300 cổ phiếu HNX có phiên đầu tiên trên HOSE"
-  text: "Giá tham chiếu là giá đóng cửa ngày 23/12, biên độ thu về ±7%, phiên đầu chỉ khớp lệnh lô chẵn. HNX-Index ngừng tính."
+  title: "299 cổ phiếu HNX có phiên đầu tiên trên HOSE"
+  text: "Nhiều mã mới chuyển sang bị bán mạnh và giảm hết biên độ, VN-Index đóng cửa ở mức thấp nhất năm. HNX-Index cùng bảy chỉ số khác của HNX ngừng tính."
   group: Thị trường
   level: 3
-  source: "Báo Pháp luật Việt Nam"
-  url: "https://doanhnhan.baophapluat.vn/gan-300-co-phieu-hnx-chuyen-sang-hose-tu-ngay-28-12-bien-do-giam-con-7-va-dung-tinh-hnx-index.html"
+  source: "Sài Gòn Đầu tư Tài chính"
+  url: "https://dttc.sggp.org.vn/hose-do-san-ngay-chao-don-299-co-phieu-tu-hnx-post140384.html"
+- date: 2026-12-28
+  title: "HOSE chia cổ phiếu thành hai bảng Prime và Standard"
+  text: "Trong 712 mã được phân loại, 153 mã vào bảng Prime, còn lại ở bảng Standard; nhóm chuyển từ HNX có 22 mã vào Prime. Mã đang bị cảnh báo, kiểm soát hoặc hạn chế ký quỹ vẫn giữ nguyên tình trạng."
+  group: Thị trường
+  level: 2
+  source: "Vietstock"
+  url: "https://vietstock.vn/2026/12/hose-cong-bo-153-ma-chinh-thuc-vao-prime-board-830-1527927.htm"
+- date: 2027-01-01
+  title: "Thuế giá trị gia tăng trở lại mức 10%"
+  text: "Chính sách giảm 2 điểm phần trăm, từ 10% xuống 8%, hết hạn. Theo ví dụ của VnExpress, món hàng giá chưa thuế 1 triệu đồng đắt thêm 20.000 đồng nếu người bán giữ nguyên giá gốc."
+  group: Chính sách
+  level: 2
+  source: "VnExpress"
+  url: "https://vnexpress.net/nhung-thay-doi-ve-thue-phi-tu-nam-2027-5160976.html"
 - date: 2027-01-20
   title: "HOSE công bố rổ VN30 mới và hạn báo cáo tài chính quý IV"
   text: "Theo Mirae Asset, danh mục VN30 mới có hiệu lực từ 1/2/2027. Cùng dịp này các doanh nghiệp công bố kết quả quý IV/2026."
@@ -158,6 +172,22 @@
   level: 2
   source: "Thương Trường"
   url: "https://thuongtruong.com.vn/news/ky-tai-co-cau-quy-i2027-ro-vn30-du-kien-thay-doi-the-nao-173672.html"
+- date: 2027-01-25
+  title: "Mỹ bắt đầu điều trần về thuế Mục 301"
+  text: "Bộ Công Thương cho biết sẽ đăng ký tham dự và gửi bình luận phản biện. Kết luận sơ bộ đề xuất thuế bổ sung tối đa 35% với hàng Việt Nam, miễn trừ 2.121 dòng hàng."
+  group: Quốc tế
+  level: 2
+  source: "Bộ Công Thương"
+  url: "https://moit.gov.vn/tin-tuc/hoa-ky-ban-hanh-ket-luan-so-bo-trong-vu-viec-dieu-tra-theo-muc-301-ve-du-thua-cong-suat.html"
+- date: 2027-01-27
+  when: "26–27/1/2027"
+  title: "Fed họp lần đầu trong năm 2027"
+  text: "Biên bản cuộc họp tháng 12 cho thấy gần như toàn bộ thành viên dự họp ủng hộ tiếp tục nâng lãi suất. Lãi suất điều hành đang ở 4–4,25%/năm."
+  group: Quốc tế
+  level: 2
+  after_close: true
+  source: "Index.vn"
+  url: "https://index.vn/tin-tuc/fed-phat-tin-hieu-tiep-tuc-tang-lai-suat-co-the-hanh-dong-ngay-trong-thang-1"
 - date: 2027-02-04
   when: "4–10/2/2027 (dự kiến)"
   title: "Thị trường nghỉ Tết Đinh Mùi"
@@ -166,14 +196,6 @@
   level: 1
   source: "Review Chứng khoán"
   url: "https://reviewchungkhoan.com/lich-nghi-le-chung-khoan/"
-- date: 2027-02-28
-  when: "Tháng 2 hoặc 3/2027"
-  title: "Mỹ ra quyết định cuối cùng về thuế Mục 301"
-  text: "Theo lộ trình dự kiến. Bộ Công Thương cho biết mức đề xuất 35% có thể còn 20% nếu hai nước đạt hiệp định thương mại đối ứng."
-  group: Quốc tế
-  level: 3
-  source: "Index.vn"
-  url: "https://index.vn/tin-tuc/khoi-ngoai-tiep-tuc-ban-rong-hon-11-400-ty-dong-trong-thang-11"
 - date: 2027-03-01
   title: "Luật Chứng khoán sửa đổi có hiệu lực"
   text: "Luật số 26/2026/QH16 bắt đầu áp dụng."
@@ -181,6 +203,14 @@
   level: 2
   source: "LuatVietnam"
   url: "https://luatvietnam.vn/chung-khoan/luat-chung-khoan-sua-doi-2026-so-26-2026-qh16-459431-d1.html"
+- date: 2027-03-11
+  when: "Chậm nhất 11/3/2027"
+  title: "Mỹ ra quyết định cuối cùng về thuế Mục 301"
+  text: "Dự kiến không sớm hơn tháng 2. Theo Bộ Công Thương, mức đề xuất 35% có thể còn 20% nếu hai nước đạt hiệp định thương mại đối ứng."
+  group: Quốc tế
+  level: 3
+  source: "Bộ Công Thương"
+  url: "https://moit.gov.vn/tin-tuc/hoa-ky-ban-hanh-ket-luan-so-bo-trong-vu-viec-dieu-tra-theo-muc-301-ve-du-thua-cong-suat.html"
 - date: 2027-03-19
   when: "Tháng 3/2027"
   title: "Đợt phân bổ thứ hai của quỹ mô phỏng FTSE"

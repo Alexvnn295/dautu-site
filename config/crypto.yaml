@@ -1,7 +1,7 @@
 # Mục Crypto. Giá, vốn hóa và các thẻ trạng thái tính tự động ở mỗi lần dựng (src/dautu/crypto.py); tệp này chỉ giữ
 # danh sách đồng theo dõi và phần người soạn viết, mỗi khối ghi nguồn đã mở đọc. Chỉ nêu sự việc: không khuyến nghị,
 # không dự báo giá, không giới thiệu hay dẫn liên kết tới sàn giao dịch (Nghị định 284/2026 phạt quảng cáo sàn chưa được cấp phép).
-updated: "2026-12-26"
+updated: "2027-01-02"
 coins:                                   # coingecko: mã trên CoinGecko, dùng lấy vốn hóa. Bỏ TON: đã ngừng trên Binance từ 6/2026
   - {symbol: BTC, name: "Bitcoin", group: "Thanh toán", coingecko: bitcoin, about: "Đồng đầu tiên, nguồn cung tối đa 21 triệu"}
   - {symbol: ETH, name: "Ethereum", group: "Nền tảng", coingecko: ethereum, about: "Nền tảng hợp đồng thông minh lớn nhất"}
@@ -31,18 +31,24 @@ sources:
   lvn: {name: "LuatVietnam", url: "https://luatvietnam.vn/linh-vuc-khac/mo-san-giao-dich-tai-san-ma-hoa-khi-chua-duoc-cap-phep-bi-phat-bao-nhieu-883-113049-article.html"}
   tax: {name: "VnBusiness", url: "https://vnbusiness.vn/ca-nhan-chuyen-nhuong-tai-san-ma-hoa-se-chiu-thue-01.html"}
   ttx: {name: "Báo Tin tức, 19/12/2026", url: "https://baotintuc.vn/thi-diem-san-tai-san-ma-hoa-dua-giao-dich-vao-khuon-kho-minh-bach-post1412352.html"}
+  lic: {name: "Bnews, 28/12/2026", url: "https://bnews.vn/viet-nam-cap-giay-phep-dau-tien-cho-san-giao-dich-tai-san-ma-hoa/469033.html"}
+  dtri: {name: "Dân trí, 30/12/2026", url: "https://dantri.com.vn/kinh-doanh/san-tien-so-dau-tien-duoc-cap-phep-nha-dau-tu-can-luu-y-dieu-gi-20261230133808405.htm"}
+  etf: {name: "HedgeCo.Net, số liệu SoSoValue", url: "https://hedgeco.net/news/us-spot-bitcoin-etfs-close-2026-with-first-year-of-net-outflows-after-about-7-3-billion-in-withdrawals"}
 state:                                   # thẻ do người soạn đánh giá; các thẻ còn lại do máy tính. mark: 1 thuận lợi, 0 trung tính, −1 bất lợi
-  - {name: "Dòng vốn ETF", word: "Rút ròng", mark: -1, text: "Quỹ ETF bitcoin ở Mỹ bị rút khoảng 7 tỷ USD trong năm 2026, tính đến giữa tháng 12"}
-  - {name: "Pháp lý Việt Nam", word: "Đang chờ", mark: 0, text: "Khung thí điểm đã có, chưa sàn nào được cấp phép"}
+  - {name: "Dòng vốn ETF", word: "Rút ròng", mark: -1, text: "Quỹ ETF bitcoin ở Mỹ bị rút khoảng 7,3 tỷ USD trong năm 2026, tính đến 30/12; đây là năm âm đầu tiên"}
+  - {name: "Pháp lý Việt Nam", word: "Chuyển tiếp", mark: 0, text: "Sàn đầu tiên có giấy phép từ 24/12/2026; nhà đầu tư trong nước có 6 tháng chuyển tiếp, đến 24/6/2027"}
 points:
-  - head: "Năm giảm giá, và giảm trên diện rộng"
-    text: "Bitcoin lên hơn 97.000 USD ngày 14/1, hồi lại quanh 86.600 USD trong tháng 9 rồi rơi xuống 40.782 USD ngày 5/12. Vốn hóa toàn thị trường từ hơn 3.000 tỷ USD trong quý III còn khoảng 1.790 tỷ USD giữa tháng 12."
+  - head: "Việt Nam có giấy phép đầu tiên, đồng hồ 6 tháng bắt đầu chạy"
+    text: "Ngày 24/12/2026, Bộ Tài chính cấp giấy phép đầu tiên cho một sàn tài sản mã hóa trong nước. Mốc này mở ra thời hạn chuyển tiếp: sau ngày 24/6/2027, nhà đầu tư trong nước giao dịch ngoài tổ chức được cấp phép có thể bị xử phạt. Chi tiết ở phần Pháp lý bên dưới."
+    sources: [lic, dtri]
+  - head: "Năm 2026 giảm giá trên diện rộng"
+    text: "Bitcoin lên hơn 97.000 USD ngày 14/1/2026, hồi lại quanh 86.600 USD trong tháng 9 rồi rơi xuống 40.782 USD ngày 5/12. Vốn hóa toàn thị trường từ hơn 3.000 tỷ USD trong quý III còn khoảng 1.790 tỷ USD giữa tháng 12."
     sources: [year, bnews]
   - head: "Dòng tiền tổ chức đảo chiều"
-    text: "Các quỹ ETF bitcoin giao ngay ở Mỹ bị rút 4,5 tỷ USD trong tháng 6 và 6,2 tỷ USD trong tháng 11, mức cao nhất từ trước tới nay của một tháng. Cùng lúc, Fed tăng lãi suất hai lần, ngày 16/9 và 9/12, khiến tài sản không sinh lãi kém hấp dẫn hơn."
-    sources: [year, bnews]
+    text: "Năm 2026, các quỹ ETF bitcoin giao ngay ở Mỹ bị rút 4,5 tỷ USD trong tháng 6, 6,2 tỷ USD trong tháng 11, mức cao nhất từ trước tới nay của một tháng, và thêm khoảng 1,5 tỷ USD trong tháng 12. Cùng lúc, Fed tăng lãi suất hai lần, ngày 16/9 và 9/12, khiến tài sản không sinh lãi kém hấp dẫn hơn."
+    sources: [year, bnews, etf]
   - head: "An ninh là chuyện của cả năm"
-    text: "Ngày 29/10, Binance mất khoảng 6,3 tỷ USD, vụ trộm lớn nhất trong lịch sử ngành. Tháng 12, cơ quan an ninh Mỹ thúc giục chuyển sang mật mã chống máy tính lượng tử, dù cho biết chưa có đe dọa tức thời; bitcoin mất khoảng 30% trong ba ngày sau đó."
+    text: "Ngày 29/10/2026, Binance mất khoảng 6,3 tỷ USD, vụ trộm lớn nhất trong lịch sử ngành. Tháng 12, cơ quan an ninh Mỹ thúc giục chuyển sang mật mã chống máy tính lượng tử, dù cho biết chưa có đe dọa tức thời; bitcoin mất khoảng 30% trong ba ngày sau đó."
     sources: [year, bnews]
 events:                                  # mức phản ứng của Bitcoin do máy tính từ giá đóng cửa theo giờ UTC; có "when" thì không tính
   - {date: 2026-01-14, title: "Bitcoin lập mức cao nhất năm, trên 97.000 USD", text: "Căng thẳng giữa Nhà Trắng và Fed đẩy nhu cầu với tài sản khan hiếm.", source: year}
@@ -53,17 +59,19 @@ events:                                  # mức phản ứng của Bitcoin do m
   - {date: 2026-11-30, when: "Tháng 11/2026", title: "ETF bitcoin bị rút kỷ lục 6,2 tỷ USD", text: "Khoảng 85% đến từ quỹ IBIT của BlackRock.", source: year}
   - {date: 2026-12-05, title: "Bitcoin chạm 40.782 USD, thấp nhất năm", text: "Khoảng 4,3 tỷ USD vị thế dùng đòn bẩy bị thanh lý.", source: year}
   - {date: 2026-12-09, title: "Fed tăng lãi suất lần thứ hai trong năm", text: "Lãi suất điều hành lên 4–4,25%.", source: bnews}
+  - {date: 2026-12-24, when: "24/12/2026, công bố ngày 28/12", title: "Việt Nam cấp giấy phép đầu tiên cho sàn tài sản mã hóa", text: "Giấy phép số 01/GP-BTC của Bộ Tài chính, có hiệu lực từ ngày cấp.", source: lic}
   - {date: 2027-01-03, title: "Hạn chót của Đạo luật CLARITY", text: "Không thông qua trước ngày này, dự luật phải làm lại từ đầu ở Quốc hội khóa mới.", source: bnews}
   - {date: 2027-01-18, title: "Quy định thi hành Đạo luật GENIUS có hiệu lực", text: "Áp dụng với đơn vị phát hành stablecoin ở Mỹ.", source: bnews}
 legal:
-  checked: "25/12/2026"
-  short: "Việt Nam chưa cấp phép sàn giao dịch nào."      # câu cuối phần tóm tắt; đổi khi có giấy phép đầu tiên
-  lead: "Việt Nam đang thí điểm thị trường tài sản mã hóa trong 5 năm, từ tháng 9/2025. Đến nay chưa có sàn trong nước nào được cấp phép hoạt động."
-  sources: [vne, ttx]
+  checked: "30/12/2026"
+  short: "Việt Nam cấp phép sàn giao dịch đầu tiên ngày 24/12/2026."      # câu cuối phần tóm tắt; đổi khi có thêm giấy phép hoặc hết hạn chuyển tiếp
+  lead: "Việt Nam đang thí điểm thị trường tài sản mã hóa trong 5 năm, từ tháng 9/2025. Giấy phép đầu tiên được cấp ngày 24/12/2026, khởi động 6 tháng chuyển tiếp để nhà đầu tư trong nước chuyển sang giao dịch qua tổ chức được cấp phép."
+  sources: [lic, dtri, ttx]
   rows:                                  # câu hỏi thường gặp nhất, trả lời ngắn
-    - {q: "Sàn nào đã được cấp phép?", a: "Chưa có. Năm đơn vị đang hoàn tất điều kiện: CAEX, TCEX, SCEX, VIXEX và Moonbase. Vốn điều lệ tối thiểu là 10.000 tỷ đồng.", sources: [vne]}
-    - {q: "Giao dịch qua sàn nước ngoài có bị phạt không?", a: "Nghị quyết 05 đặt mốc 6 tháng kể từ khi tổ chức đầu tiên được cấp phép; sau mốc đó, giao dịch ngoài tổ chức được cấp phép có thể bị xử lý. Vì chưa có giấy phép nào, thời hạn này chưa bắt đầu tính.", sources: [ttx]}
-    - {q: "Mức phạt là bao nhiêu?", a: "Nghị định 284/2026 nêu khung 30–50 triệu đồng cho nhà đầu tư trong nước giao dịch không qua tổ chức được cấp phép. Mức phạt trong nghị định quy định cho tổ chức, cá nhân chịu một nửa.", sources: [tatc, lvn]}
+    - {q: "Sàn nào đã được cấp phép?", a: "Một đơn vị: Công ty cổ phần Sàn Giao dịch Tài sản mã hóa Sacom (SCEX), giấy phép số 01/GP-BTC ngày 24/12/2026, vốn điều lệ 10.000 tỷ đồng. Theo Dân trí, công ty thông báo cung cấp dịch vụ từ ngày 5/1/2027. Bốn đơn vị khác là CAEX, TCEX, VIXEX và Moonbase còn đang hoàn tất điều kiện, theo tin ngày 25/12.", sources: [lic, dtri, vne]}
+    - {q: "Giao dịch qua sàn nước ngoài có bị phạt không?", a: "Mốc cần nhớ là 24/6/2027. Nghị quyết 05 cho 6 tháng chuyển tiếp kể từ khi tổ chức đầu tiên được cấp phép, tức từ 24/12/2026; sau đó, giao dịch ngoài tổ chức được cấp phép có thể bị xử phạt. Đại diện Ủy ban Chứng khoán Nhà nước cho biết việc giữ tài sản trong ví cá nhân không bị phạt.", sources: [dtri, ttx]}
+    - {q: "Mức phạt là bao nhiêu?", a: "Nghị định 284/2026 nêu khung 30–50 triệu đồng cho nhà đầu tư trong nước giao dịch không qua tổ chức được cấp phép. Đây là mức với tổ chức; cá nhân chịu một nửa, tức 15–25 triệu đồng.", sources: [tatc, lvn, dtri]}
+    - {q: "Chưa có crypto thì mở tài khoản trong nước được không?", a: "Theo Dân trí, Nghị quyết 05 chỉ cho nhà đầu tư trong nước đang nắm giữ tài sản mã hóa mở tài khoản, và giao dịch đầu tiên phải là nạp tài sản từ ví đã xác minh. Người chưa có thì chưa thể nạp tiền đồng để mua trực tiếp.", sources: [dtri]}
     - {q: "Thuế thế nào?", a: "Cá nhân chuyển nhượng qua tổ chức cung cấp dịch vụ chịu thuế thu nhập cá nhân 0,1% trên giá chuyển nhượng từng lần, theo Thông tư 32/2026.", sources: [tax]}
   timeline:
     - {when: "9/2025", title: "Nghị quyết 05/2025/NQ-CP", text: "Mở thí điểm 5 năm. Chào bán, giao dịch và thanh toán bằng đồng Việt Nam.", source: ttx}
@@ -71,7 +79,8 @@ legal:
     - {when: "5/2026", title: "Năm hồ sơ qua vòng đầu", text: "Bộ Tài chính xác nhận đáp ứng hồ sơ giai đoạn 1.", source: vneco5}
     - {when: "1/9/2026", title: "Nghị định 284/2026/NĐ-CP có hiệu lực", text: "Quy định xử phạt; cung cấp hoặc quảng cáo dịch vụ sàn khi chưa có phép bị phạt 180–200 triệu đồng.", source: tatc}
     - {when: "18/12/2026", title: "Thông tư 165/2026/TT-BTC có hiệu lực", text: "Sàn phải báo cáo giao dịch hằng ngày, công bố trước ít nhất 7 ngày khi niêm yết hoặc hủy niêm yết.", source: ttx}
-    - {when: "Chưa định ngày", title: "Giấy phép đầu tiên", text: "Khởi động thời hạn 6 tháng để nhà đầu tư trong nước chuyển sang tổ chức được cấp phép.", source: ttx, next: true}
+    - {when: "24/12/2026", title: "Giấy phép đầu tiên", text: "Giấy phép số 01/GP-BTC do Bộ Tài chính cấp cho SCEX, công bố ngày 28/12.", source: lic}
+    - {when: "24/6/2027", title: "Hết 6 tháng chuyển tiếp", text: "Tính từ ngày cấp giấy phép đầu tiên. Sau mốc này, nhà đầu tư trong nước phải giao dịch qua tổ chức được cấp phép.", source: dtri, next: true}
 risks:
   - head: "Tài khoản ngân hàng có thể bị phong tỏa"
     text: "Mua bán trực tiếp với người lạ có thể dính dòng tiền phạm pháp mà bạn không biết. Trong một vụ ở Hải Phòng, 2.003 tài khoản tại 36 ngân hàng bị phong tỏa."

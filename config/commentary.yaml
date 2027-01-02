@@ -4,21 +4,27 @@
 "2026":
   points:
     - head: "Hai nửa năm trái chiều"
-      text: "VN-Index bắt đầu từ 1.784,49 điểm, chịu cú sốc tháng 3 rồi lên mức đóng cửa cao nhất 1.927,94 điểm ngày 18/5. Từ đó chỉ số yếu dần và ngày 24/12 xuống 1.571,11 điểm, thấp hơn đỉnh 18,5%. Nhịp tăng giữa năm dựa nhiều vào vài mã vốn hóa lớn nên phần đông cổ phiếu không tăng cùng chỉ số."
+      text: "VN-Index bắt đầu từ 1.784,49 điểm, chịu cú sốc tháng 3 rồi lên mức đóng cửa cao nhất 1.927,94 điểm ngày 18/5. Từ đó chỉ số yếu dần, ngày 28/12 xuống 1.556,94 điểm, thấp hơn đỉnh 19,2%, và khép năm ở 1.579,95 điểm. Nhịp tăng giữa năm dựa nhiều vào vài mã vốn hóa lớn nên phần đông cổ phiếu không tăng cùng chỉ số; tính cả năm, khoảng bốn phần năm số mã theo dõi giảm giá."
     - head: "Được nâng hạng nhưng vốn ngoại vẫn rút"
-      text: "Khối ngoại bán ròng trong cả 12 tháng trên HOSE. Tháng 10, ngay sau khi FTSE Russell nâng hạng, lại là tháng bán mạnh nhất với khoảng 24.000 tỷ đồng. Nâng hạng mở đường cho quỹ mô phỏng chỉ số, còn quyết định của quỹ chủ động vẫn theo lãi suất đô la, tỷ giá và nhu cầu cơ cấu danh mục."
+      text: "Khối ngoại bán ròng trong cả 12 tháng trên HOSE, tổng cộng 139.349 tỷ đồng, vượt kỷ lục của năm 2025 theo VFS. Tháng 10, ngay sau khi FTSE Russell nâng hạng, lại là tháng bán mạnh nhất với khoảng 24.000 tỷ đồng. Nâng hạng mở đường cho quỹ mô phỏng chỉ số, còn quyết định của quỹ chủ động vẫn theo lãi suất đô la, tỷ giá và nhu cầu cơ cấu danh mục."
+      sources:
+        - {name: "Bnews, VFS", url: "https://bnews.vn/vfs-du-bao-kich-ban-vn-index-trong-thang-1-2027/469574.html"}
     - head: "Lãi suất cao kéo tiền khỏi cổ phiếu"
       text: "Tiết kiệm kỳ hạn dài có lúc lên khoảng 7–8%/năm, còn Fed tăng lãi suất hai lần. Giá trị khớp lệnh trên HOSE giảm từ khoảng 31.500 tỷ đồng mỗi phiên trong tháng 1 xuống khoảng 8.800 tỷ đồng trong tháng 12. Chuyên gia KBSV coi mặt bằng lãi suất là yếu tố quan trọng nhất phía sau đợt yếu cuối năm."
       sources:
         - {name: "Vietstock, lãi suất 2026", url: "https://vietstock.vn/2026/12/lai-suat-nam-2026-bai-toan-can-bang-giua-ap-luc-ty-gia-va-muc-tieu-ho-tro-tang-truong-757-1525731.htm"}
         - {name: "Vietstock, KBSV", url: "https://vietstock.vn/2026/11/vn-index-giam-gan-58-diem-vi-thue-my-chuyen-gia-du-bao-ap-luc-ban-sap-ha-nhiet-145-1518316.htm"}
     - head: "Kinh tế tăng nhanh, định giá co lại"
-      text: "GDP chín tháng tăng 9,01% trong khi chỉ số giảm, nên P/E thị trường lùi về khoảng 10,35 lần theo VNDirect. Định giá thấp cho biết giá đã giảm so với lợi nhuận; nó không cho biết khi nào giá ngừng giảm."
+      text: "GDP chín tháng tăng 9,01% trong khi chỉ số giảm, nên P/E của VN-Index lùi về 9,89 lần ngày 31/12, so với bình quân mười năm là 15,1 lần, theo dữ liệu FiinX do VFS dẫn. Định giá thấp cho biết giá đã giảm so với lợi nhuận; nó không cho biết khi nào giá ngừng giảm."
       sources:
-        - {name: "Tin nhanh Chứng khoán", url: "https://www.tinnhanhchungkhoan.vn/nhung-dau-an-cua-thi-truong-chung-khoan-nam-2026-post403555.html"}
+        - {name: "Bnews, VFS", url: "https://bnews.vn/vfs-du-bao-kich-ban-vn-index-trong-thang-1-2027/469574.html"}
         - {name: "Thời báo Tài chính Việt Nam", url: "https://thoibaotaichinhvietnam.vn/gdp-9-thang-tang-9-01-12-dia-phuong-tang-truong-hai-con-so-204791.html"}
     - head: "Ba câu hỏi mang sang năm 2027"
-      text: "Mức thuế cuối cùng của Mỹ theo Mục 301, đường đi của lãi suất Fed, và việc vốn ngoại có quay lại qua các đợt phân bổ của quỹ mô phỏng FTSE hay không."
+      text: "Thứ nhất là mức thuế cuối cùng của Mỹ theo Mục 301, dự kiến có chậm nhất ngày 11/3. Thứ hai là đường đi của lãi suất Fed, với cuộc họp đầu năm ngày 26–27/1. Thứ ba là vốn ngoại có quay lại hay không, khi quỹ mô phỏng FTSE còn ba đợt phân bổ trong tháng 3, tháng 6 và tháng 9."
+      sources:
+        - {name: "Bộ Công Thương", url: "https://moit.gov.vn/tin-tuc/hoa-ky-ban-hanh-ket-luan-so-bo-trong-vu-viec-dieu-tra-theo-muc-301-ve-du-thua-cong-suat.html"}
+        - {name: "Index.vn", url: "https://index.vn/tin-tuc/fed-phat-tin-hieu-tiep-tuc-tang-lai-suat-co-the-hanh-dong-ngay-trong-thang-1"}
+        - {name: "Tin nhanh Chứng khoán", url: "https://www.tinnhanhchungkhoan.vn/goc-nhin-chuyen-gia-chung-khoan-tuan-moi-cau-chuyen-khoi-ngoai-va-dong-luc-tai-dinh-gia-thi-truong-post403857.html"}
 "2026-q1":
   points:
     - head: "Đi từ đỉnh sang cú sốc trong ba tháng"
@@ -52,11 +58,15 @@
 "2026-q4":
   points:
     - head: "Tin tốt về vĩ mô không đổi được dòng tiền"
-      text: "GDP quý III tăng 9,95%, R&I và Moody's nâng tín nhiệm, nhưng chỉ số vẫn giảm cả ba tháng. Sức ép đến từ phía vốn: khối ngoại bán ròng khoảng 42.700 tỷ đồng tính đến 25/12 và khớp lệnh thấp nhất trong bốn quý."
+      text: "GDP quý III tăng 9,95%, R&I và Moody's nâng tín nhiệm, nhưng chỉ số vẫn giảm cả ba tháng. Sức ép đến từ phía vốn: khối ngoại bán ròng 41.447 tỷ đồng, hơn một nửa trong tháng 10, và khớp lệnh thấp nhất trong bốn quý."
     - head: "Thuế Mỹ và lãi suất cùng tác động"
       text: "Phiên 26/11 giảm gần 58 điểm sau đề xuất thuế tới 35%. KBSV cho rằng đây là sự nối dài của đà yếu có từ giữa tháng 11, trong đó mặt bằng lãi suất cao là yếu tố quan trọng nhất."
       sources:
         - {name: "Vietstock", url: "https://vietstock.vn/2026/11/vn-index-giam-gan-58-diem-vi-thue-my-chuyen-gia-du-bao-ap-luc-ban-sap-ha-nhiet-145-1518316.htm"}
+    - head: "Định giá xuống vùng thấp nhất từ cuối năm 2022"
+      text: "P/E của VN-Index có lúc còn 9,70 lần trong phiên 28/12, thấp nhất từ tháng 11/2022, và ở mức 9,89 lần khi khép quý, theo dữ liệu FiinX do VFS dẫn. VFS lưu ý định giá thấp chưa đồng nghĩa thị trường đã tạo đáy, vì thanh khoản và xu hướng giá chưa xác nhận."
+      sources:
+        - {name: "Bnews, VFS", url: "https://bnews.vn/vfs-du-bao-kich-ban-vn-index-trong-thang-1-2027/469574.html"}
 "2026-03":
   points:
     - head: "Cú sốc từ bên ngoài, khuếch đại từ bên trong"
@@ -90,12 +100,21 @@
         - {name: "Index.vn", url: "https://index.vn/tin-tuc/khoi-ngoai-tiep-tuc-ban-rong-hon-11-400-ty-dong-trong-thang-11"}
 "2026-12":
   points:
-    - head: "Giảm trong thanh khoản mỏng"
-      text: "Khớp lệnh trên HOSE còn khoảng 8.800 tỷ đồng mỗi phiên, thấp nhất năm. Khi ít người mua, một lượng bán vừa phải cũng đủ kéo giá xuống nhanh, như phiên 24/12."
+    - head: "Giảm tháng thứ tư liên tiếp trong thanh khoản mỏng"
+      text: "Khớp lệnh trên HOSE còn khoảng 8.800 tỷ đồng mỗi phiên, thấp nhất năm. Khi ít người mua, một lượng bán vừa phải cũng đủ kéo giá xuống nhanh, như phiên 24/12. Sức ép từ khối ngoại thì nhẹ đi: bán ròng 6.080 tỷ đồng, tháng trước là 11.345 tỷ đồng, và cả bốn phiên cuối tháng đều mua ròng."
     - head: "Quyết định của Fed không gây bất ngờ"
-      text: "TCBS đánh giá lần tăng lãi suất ngày 9/12 ít tác động trực tiếp vì đã vào giá từ trước, nhưng sức ép tỷ giá có thể tăng dần trong quý I/2027."
+      text: "TCBS đánh giá lần tăng lãi suất ngày 9/12 ít tác động trực tiếp vì đã vào giá từ trước, nhưng sức ép tỷ giá có thể tăng dần trong quý I/2027. Phiên 10/12, ngay sau quyết định, VN-Index gần như đứng yên."
       sources:
         - {name: "Thương Trường, TCBS", url: "https://thuongtruong.com.vn/news/fed-phat-tin-hieu-tang-lai-suat-ty-gia-va-chung-khoan-viet-nam-chiu-them-suc-ep-173104.html"}
+"2027-01-01":
+  points:
+    - head: "Phiên gộp sàn yếu nhất tuần, ba phiên sau lấy lại đủ"
+      text: "Ngày 28/12, khi 299 cổ phiếu từ HNX bắt đầu giao dịch trên HOSE, VN-Index mất 1,03%, xuống mức đóng cửa thấp nhất năm, rồi tăng trong cả ba phiên còn lại. Ông Vũ Duy Khánh, Chứng khoán Smart Invest, đã lưu ý từ trước rằng nhóm này nghỉ giao dịch ngày 24 và 25/12 nên có thể phải điều chỉnh bù. Ông cũng cho rằng thanh khoản và số mã trên HOSE tăng lên là do gộp sàn, không nên hiểu là dòng tiền mới."
+      sources:
+        - {name: "Sài Gòn Đầu tư Tài chính", url: "https://dttc.sggp.org.vn/hose-do-san-ngay-chao-don-299-co-phieu-tu-hnx-post140384.html"}
+        - {name: "Tin nhanh Chứng khoán, Smart Invest", url: "https://www.tinnhanhchungkhoan.vn/goc-nhin-chuyen-gia-chung-khoan-tuan-moi-cau-chuyen-khoi-ngoai-va-dong-luc-tai-dinh-gia-thi-truong-post403857.html"}
+    - head: "Khối ngoại mua ròng cả tuần, mã giảm vẫn nhiều hơn mã tăng"
+      text: "Khối ngoại mua ròng cả bốn phiên, tổng cộng 1.286 tỷ đồng, nhiều nhất ở TCB, VCB và SSI; tuần liền trước họ bán ròng 966 tỷ đồng. Chỉ số tăng nhưng trong 103 mã theo dõi có 57 mã giảm, riêng nhóm bất động sản dân dụng giảm trung vị 3,8%. Bốn phiên mua vẫn là quãng rất ngắn so với mức bán ròng 139.349 tỷ đồng của cả năm 2026."
 "2026-12-25":
   points:
     - head: "Hai phiên giảm sâu quyết định cả tuần"

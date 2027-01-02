@@ -1,9 +1,9 @@
 # Sáu nhóm kênh đầu tư: trang tổng hợp (#kenh) và các trang nhóm chưa có mục riêng.
 # Số liệu nhập tay từ nguồn đã mở đọc, mỗi khối ghi nguồn; thiếu thì bỏ. Chỉ mô tả, so sánh: không khuyến nghị, không giới thiệu
 # sản phẩm hay nhận tiền giới thiệu. Lãi suất ngân hàng (rates) soát mỗi thứ Bảy, các số khác soát khi có kỳ mới.
-updated: "2026-12-26"
+updated: "2027-01-02"
 sources:
-  cafef: {name: "CafeF, 26/12/2026", url: "https://cafef.vn/lai-suat-ngan-hang-26-12-tai-mb-vpbanktechcombank-sacombank-hdbank-agribank-vietcombank-bidv-vietinbank-188261226184356887.chn"}
+  cafef: {name: "CafeF, 28/12/2026", url: "https://cafef.vn/lai-suat-ngan-hang-28-12-tai-mb-vpbanktechcombank-sacombank-hdbank-agribank-vietcombank-bidv-vietinbank-188261228183153234.chn"}
   div: {name: "Báo Đầu tư", url: "https://baodautu.vn/nang-han-muc-tra-bao-hiem-tien-gui-toi-da-len-350-trieu-dong-tu-ngay-1372026-d645595.html"}
   divlaw: {name: "VnBusiness", url: "https://vnbusiness.vn/vi-sao-han-muc-bao-hiem-tien-gui-duoc-an-dinh-o-350-trieu-dong.html"}
   nab: {name: "Người Quan Sát", url: "https://nguoiquansat.vn/nam-a-bank-phat-hanh-5-000-ty-dong-chung-chi-tien-gui-lai-suat-cao-nhat-8-9-335222.html"}
@@ -20,6 +20,7 @@ sources:
   dnnhan: {name: "Nhân Dân", url: "https://nhandan.vn/special/inforgraphics-tinh-hinh-dang-ky-doanh-nghiep-11-thang-n-m-2026/index.html"}
   hkd: {name: "Báo Chính phủ", url: "https://baochinhphu.vn/ba-van-de-ve-thue-ho-kinh-doanh-can-luu-y-khi-buoc-sang-nam-2027-102261215101516502.htm"}
   hkdtl: {name: "MISA", url: "https://helpeshop.misa.vn/kb/cach-tinh-thue-ho-kinh-doanh-2026-moi-nhat-theo-luat-thue-tncn-thue-gtgt-sua-doi"}
+  thue27: {name: "VnExpress, 30/12/2026", url: "https://vnexpress.net/nhung-thay-doi-ve-thue-phi-tu-nam-2027-5160976.html"}
   fx: {name: "Luật sư X", url: "https://luatsux.vn/choi-forex-o-viet-nam-co-bi-phat-tu-theo-quy-dinh-phap-luat-khong/"}
   fxgov: {name: "Báo Chính phủ, qua Báo Mới", url: "https://baomoi.com/cac-muc-phat-vi-pham-hanh-chinh-trong-hoat-dong-ngoai-hoi-co-hieu-luc-tu-thang-2-2026-c54151057.epi"}
   sgt: {name: "Thời báo Kinh tế Sài Gòn", url: "https://thesaigontimes.vn/saigontimes/nha-dau-tu-nop-thue-01-tinh-tren-gia-chuyen-nhuong-tai-san-ma-hoa/"}
@@ -27,6 +28,7 @@ sources:
   sjc24: {name: "Báo Lâm Đồng", url: "https://baolamdong.vn/gia-vang-hom-nay-31-12-vang-mieng-vang-nhan-va-vang-the-gioi-luc-9h30-414908.html"}
   sjc25: {name: "VnEconomy, giá vàng", url: "https://vneconomy.vn/chenh-lech-gia-mua-va-ban-vang-sjc-gan-70-trieu-dongluong-trong-mot-nam.htm"}
   usd25: {name: "VnEconomy, tỷ giá", url: "https://vneconomy.vn/gia-vang-giu-moc-4300-usdoz-khi-ket-thuc-nam-2025.htm"}
+  usd26: {name: "VnEconomy, tỷ giá cuối năm 2026", url: "https://vneconomy.vn/gia-vang-va-usd-dong-loat-tang-manh-trong-phien-cuoi-nam-2026.htm"}
   dep26: {name: "DNSE", url: "https://www.dnse.com.vn/senses/tin-tuc/lai-suat-ngan-hang-hom-nay-712026-big4-tang-manh-ky-han-ngan-len-toi-5nam-35178397"}
   cbre4: {name: "CBRE, qua CafeF", url: "https://cafef.vn/gia-chung-cu-moi-ha-noi-dien-bien-la-188260115070114045.chn"}
   cbre3: {name: "CBRE, qua Tiền Phong", url: "https://tienphong.vn/gia-binh-quan-can-ho-thu-cap-ha-noi-tphcm-giam-ve-60-trieum2-post1898829.tpo"}
@@ -40,7 +42,7 @@ hub:
     - {key: bat-dong-san, name: "Bất động sản", text: "Nhà phố, căn hộ, đất, cho thuê", start: "Từ hàng tỷ đồng, thường phải vay", exit: "Vài tháng hoặc lâu hơn", swing: "Trung bình, giá đổi chậm", earn: "Tiền thuê và giá tăng", tax: "2% giá bán khi chuyển nhượng, có trường hợp miễn", guard: "Quyền sở hữu có giấy chứng nhận; rủi ro nằm ở pháp lý dự án", links: [[bat-dong-san, "Báo cáo theo quý", "realty"]]}
     - {key: bao-hiem-huu-tri, name: "Bảo hiểm liên kết đầu tư và quỹ hưu trí", text: "Bảo vệ và tích lũy đường dài", start: "Phí đóng hằng năm, kéo dài nhiều năm", exit: "Rất chậm; hủy sớm thường lỗ nặng", swing: "Thấp đến cao, tùy quỹ", earn: "Kết quả quỹ sau khi trừ các loại phí", tax: "Được trừ tới 3 triệu đồng mỗi tháng khi tính thuế thu nhập", guard: "Có 21 ngày cân nhắc sau khi nhận hợp đồng", links: [[bao-hiem-huu-tri, "Phí, quyền lợi, thuế", ""]]}
     - {key: kinh-doanh, name: "Kinh doanh và khởi nghiệp", text: "Lợi nhuận từ công sức và vốn của mình", start: "Tùy mô hình", exit: "Khó; tài sản thanh lý thấp hơn giá mua", swing: "Rất cao, có thể mất hết vốn", earn: "Lợi nhuận hoạt động", tax: "Hộ kinh doanh doanh thu đến 1 tỷ đồng mỗi năm không phải nộp", guard: "Chủ hộ chịu trách nhiệm bằng toàn bộ tài sản; công ty chịu trong phần vốn góp", links: [[kinh-doanh, "Thuế, số liệu, điểm hòa vốn", ""]]}
-    - {key: ngoai-hoi, name: "Ngoại hối và tài sản số", text: "Dao động mạnh, pháp lý chưa hoàn chỉnh", start: "Từ vài trăm nghìn đồng", exit: "Nhanh, nhưng đường tiền ra vào có rủi ro", swing: "Rất cao, đòn bẩy có thể xóa sạch vốn", earn: "Chênh lệch giá", tax: "Crypto: 0,1% khi chuyển nhượng qua tổ chức được phép", guard: "Chưa có sàn forex hay sàn crypto nào được cấp phép trong nước", links: [[ngoai-hoi, "Ngoại hối", ""], [crypto, "Thị trường crypto", "crypto"]]}
+    - {key: ngoai-hoi, name: "Ngoại hối và tài sản số", text: "Dao động mạnh, pháp lý chưa hoàn chỉnh", start: "Từ vài trăm nghìn đồng", exit: "Nhanh, nhưng đường tiền ra vào có rủi ro", swing: "Rất cao, đòn bẩy có thể xóa sạch vốn", earn: "Chênh lệch giá", tax: "Crypto: 0,1% khi chuyển nhượng qua tổ chức được phép", guard: "Chưa sàn forex nào được cấp phép; sàn crypto đầu tiên có giấy phép từ 24/12/2026", links: [[ngoai-hoi, "Ngoại hối", ""], [crypto, "Thị trường crypto", "crypto"]]}
   questions:
     - ["Khi nào cần lại số tiền này?", "Dưới 1 năm thì bất động sản, bảo hiểm và kinh doanh đều khó kịp quay về tiền mặt."]
     - ["Mất bao nhiêu thì cuộc sống bị ảnh hưởng?", "Lấy nhịp giảm sâu nhất từng xảy ra của kênh đó nhân với số tiền định bỏ vào, rồi tự hỏi có chịu được không."]
@@ -69,7 +71,7 @@ channels:                                # điểm 1–5 do người soạn ch�
   - {key: bao-hiem, page: bao-hiem-huu-tri, cls: "Bảo hiểm và hưu trí", name: "Bảo hiểm liên kết đầu tư", scores: [2, 1, 1, 2, 4, 4], years: 10, min: 10, why: "Giá trị chính là bảo vệ rủi ro; phần đầu tư chịu nhiều lớp phí và lỗ nặng khi hủy sớm."}
   - {key: huu-tri, page: bao-hiem-huu-tri, cls: "Bảo hiểm và hưu trí", name: "Quỹ hưu trí bổ sung", scores: [3, 1, 1, 3, 5, 4], years: 10, min: 0.1, why: "Có ưu đãi thuế, tự động tích lũy; tiền khóa dài hạn và chỉ tham gia qua công ty."}
   - {key: kinh-doanh, page: kinh-doanh, cls: "Kinh doanh", name: "Kinh doanh riêng", scores: [1, 1, 4, 5, 1, 4], years: 3, min: 50, why: "Trần lợi nhuận cao nhất và bạn kiểm soát được; đổi bằng thời gian, có thể mất hết vốn."}
-  - {key: crypto, page: crypto, cls: "Crypto", name: "Crypto", scores: [1, 4, 1, 5, 3, 1], past: btc, years: 3, min: 0.5, why: "Mua bán suốt ngày đêm, tăng giảm nhiều lần; chưa có sàn trong nước được cấp phép.", model: {in: 0.1, hold: 0, yield: 0, out: 0.2}, drop: {ref: btc}, drop_note: "nhịp giảm của Bitcoin, đồng nhỏ thường sâu hơn"}
+  - {key: crypto, page: crypto, cls: "Crypto", name: "Crypto", scores: [1, 4, 1, 5, 3, 2], past: btc, years: 3, min: 0.5, why: "Mua bán suốt ngày đêm, tăng giảm nhiều lần; trong nước mới có một sàn được cấp phép, từ cuối tháng 12/2026.", model: {in: 0.1, hold: 0, yield: 0, out: 0.2}, drop: {ref: btc}, drop_note: "nhịp giảm của Bitcoin, đồng nhỏ thường sâu hơn"}
   - {key: forex, page: ngoai-hoi, cls: "Ngoại tệ", name: "Forex có đòn bẩy", scores: [1, 2, 1, 2, 1, 1], years: 0, min: 1, why: "Đòn bẩy xóa vốn chỉ với biến động nhỏ; chưa sàn nào được cấp phép, rút tiền không được bảo vệ."}
 references:                              # auto: tính ở mỗi lần dựng. base = giá bán ra cuối từng năm, đầu năm mới phải thêm năm vừa khép (thiếu thì dòng tự ẩn); ret = % cả năm nhập tay
   - {key: vnindex, name: "VN-Index", auto: history, col: vnindex, page: chung-khoan}
@@ -78,13 +80,13 @@ references:                              # auto: tính ở mỗi lần dựng. b
   - {key: quy-tp, name: "Quỹ mở trái phiếu", auto: funds, kind: BOND, page: chung-khoan}
   - {key: gold, name: "Vàng thế giới (USD)", auto: coin, symbol: PAXG, page: vang, note: "đo qua PAXG, đồng token bảo chứng bằng vàng"}
   - {key: sjc, name: "Vàng miếng SJC, giá bán ra", now: gold, base: {2024: 84200000, 2025: 153000000}, page: vang, sources: [sjc24, sjc25]}
-  - {key: usd, name: "USD Vietcombank, giá bán ra", now: usd, base: {2025: 26377}, page: ngoai-hoi, sources: [usd25]}
+  - {key: usd, name: "USD Vietcombank, giá bán ra", now: usd, base: {2025: 26377, 2026: 26200}, page: ngoai-hoi, sources: [usd25, usd26]}
   - {key: btc, name: "Bitcoin (USD)", auto: coin, symbol: BTC, page: crypto}
   - {key: eth, name: "Ethereum (USD)", auto: coin, symbol: ETH, page: crypto}
   - {key: deposit, name: "Gửi 12 tháng tại Vietcombank từ đầu năm", ret: {2026: 5.2}, page: tiet-kiem, sources: [dep26], note: "lãi nhận khi đáo hạn, không phải thay đổi giá"}
   - {key: hanoi, name: "Căn hộ thứ cấp Hà Nội, CBRE", ret: {2026: -3.2}, page: bat-dong-san, sources: [cbre4, cbre3], note: "62 xuống 60 triệu đồng/m², từ quý IV/2025 đến quý III/2026"}
 rates:                                   # lãi suất trực tuyến niêm yết, %/năm: 3, 6, 9, 12, 18 tháng; null = nguồn không có
-  date: "2026-12-26"
+  date: "2026-12-28"
   source: cafef
   rows:
     MBV: [4.75, 6.5, 6.5, 7, 7]
@@ -125,7 +127,7 @@ pages:                                   # khối: scores | refs (bảng tự d�
   - slug: so-sanh-kenh
     title: "So sánh nhiều kênh đầu tư"
     summary: "Đặt 12 kênh cạnh nhau, chỉnh theo ưu tiên và giả định của bạn, rồi lưu thành tỷ trọng mục tiêu trong danh mục."
-    updated: "2026-12-27"
+    updated: "2027-01-02"
     tiles: none
     blocks:
       - {slot: fit, title: "Theo ưu tiên của bạn", id: uu-tien}
@@ -136,7 +138,7 @@ pages:                                   # khối: scores | refs (bảng tự d�
   - slug: tiet-kiem
     title: "Gửi tiết kiệm và chứng chỉ tiền gửi"
     summary: "Lãi suất trực tuyến 34 ngân hàng, chứng chỉ tiền gửi khác sổ tiết kiệm ở đâu và phần tiền nào được bảo hiểm."
-    updated: "2026-12-26"
+    updated: "2027-01-02"
     tiles: rates                          # ba ô đầu tính từ bảng rates
     extra_tiles:
       - {label: "Bảo hiểm tiền gửi tối đa", value: "350", unit: "triệu đồng", text: "mỗi người tại một ngân hàng"}
@@ -146,7 +148,7 @@ pages:                                   # khối: scores | refs (bảng tự d�
       - title: "Chứng chỉ tiền gửi"
         id: chung-chi
         text: "Chứng chỉ tiền gửi thường trả lãi cao hơn sổ tiết kiệm cùng kỳ hạn, đổi lại khó lấy tiền ra sớm: nhiều loại không cho thanh toán trước hạn, muốn có tiền phải chuyển nhượng hoặc cầm cố. Mức cao nhất thường kèm điều kiện về số tiền."
-        table: {head: ["Ngân hàng", "Lãi suất cao nhất", "Điều kiện đã công bố"], rows: [["VPBank", "9,1%/năm", "kỳ hạn 184–389 ngày"], ["Nam A Bank", "8,9%/năm", "kỳ hạn 6–8 tháng, từ 100 triệu đồng"], ["Techcombank Bảo Lộc", "8,8%/năm", "giữ 6 tháng, ưu đãi 21–31/12/2026"]]}
+        table: {head: ["Ngân hàng", "Lãi suất cao nhất", "Điều kiện đã công bố"], rows: [["VPBank", "9,1%/năm", "kỳ hạn 184–389 ngày"], ["Nam A Bank", "8,9%/năm", "kỳ hạn 6–8 tháng, từ 100 triệu đồng"]]}
         sources: [vnn, nab, vcb]
       - title: "Tiền gửi được bảo vệ tới đâu"
         id: bao-ve
@@ -230,7 +232,7 @@ pages:                                   # khối: scores | refs (bảng tự d�
   - slug: kinh-doanh
     title: "Kinh doanh và khởi nghiệp"
     summary: "Số doanh nghiệp vào và ra, thuế hộ kinh doanh sau khi bỏ thuế khoán và cách tính điểm hòa vốn."
-    updated: "2026-12-26"
+    updated: "2027-01-02"
     tiles:
       - {label: "Doanh nghiệp lập mới, 11 tháng", value: "172.700", unit: "", text: "−3% so với cùng kỳ", dir: -1}
       - {label: "Rút lui khỏi thị trường", value: "194.900", unit: "", text: "−5,1% so với cùng kỳ", dir: 0}
@@ -252,14 +254,16 @@ pages:                                   # khối: scores | refs (bảng tự d�
           rows:
             - ["Đến 1 tỷ đồng", "Không phải nộp", "Không phải nộp"]
             - ["Trên 1 đến 3 tỷ đồng", "Theo % doanh thu", "Chọn: theo % doanh thu, hoặc 15% lợi nhuận"]
-            - ["Trên 3 đến 50 tỷ đồng", "Theo % doanh thu", "17% lợi nhuận"]
+            - ["Trên 3 đến 10 tỷ đồng", "Theo % doanh thu", "Từ kỳ thuế 2027 được chọn: theo % doanh thu, hoặc 17% lợi nhuận"]
+            - ["Trên 10 đến 50 tỷ đồng", "Theo % doanh thu", "17% lợi nhuận"]
             - ["Trên 50 tỷ đồng", "Theo % doanh thu", "20% lợi nhuận"]
-        sources: [hkdtl, hkd]
+        sources: [thue27, hkdtl, hkd]
       - title: "Mốc cần nhớ"
         id: moc-kinh-doanh
         policy:
+          - {when: "1/1/2027", title: "Mở rộng quyền chọn cách tính thuế", text: "Theo Luật số 33/2026/QH16, hộ có doanh thu trên 1 đến 10 tỷ đồng được chọn tính thuế theo doanh thu hoặc theo thu nhập; trước đây mức trên là 3 tỷ đồng.", source: thue27}
+          - {when: "1/1/2027", title: "Hết hạn giảm thuế giá trị gia tăng và một số lệ phí", text: "Nhóm hàng đang chịu thuế 8% trở lại mức 10%. Lệ phí đăng ký doanh nghiệp không còn được giảm một nửa.", source: thue27}
           - {when: "31/1/2027", title: "Hạn thông báo doanh thu năm 2026", text: "Áp dụng cả với hộ có doanh thu từ 1 tỷ đồng trở xuống.", source: hkd, next: true}
-          - {when: "Từ năm 2027", title: "Mở rộng quyền chọn cách tính thuế", text: "Hộ có doanh thu từ 1 đến 10 tỷ đồng được chọn tính thuế theo doanh thu hoặc theo thu nhập; trước đây mức trên là 3 tỷ đồng.", source: hkd, next: true}
       - title: "Trước khi bỏ vốn"
         id: truoc-khi-bo-von
         qa:
